@@ -11,9 +11,20 @@
 {{ banner(T.title, T.line, 'about', kind='split') }}
 
 <!-- ===== About: who we are ===== -->
-<!-- CLIENT COPY REQUIRED: founder and partner names (placeholders stay visible for this round, Varun's note) -->
+{#- The founders sit in the same cream band as the intro, so the page keeps its cream / plum / cream run. Names are
+    h3 for the outline but styled as cards, not t-h3: one heading size per band (site standard 7). -#}
 <section class="o-band -light o-aboutBlock -centred" aria-labelledby="who-title" data-header-theme="light">
   {{ intro('who-title', T.who_title, T.who_body, cls='-flush') }}
+  <div class="o-founders">
+    {%- for name, role, bio, note in T.founders %}
+    <article class="o-founders__item" aria-labelledby="founder-{{ loop.index }}" data-reveal-follow>
+      <h3 class="o-founders__name t-card" id="founder-{{ loop.index }}">{{ name }}</h3>
+      <p class="o-founders__role t-label">{{ role }}</p>
+      <p class="o-founders__bio">{{ bio }}</p>
+      <p class="o-founders__note"><em>{{ note }}</em></p>
+    </article>
+    {%- endfor %}
+  </div>
 </section>
 
 <!-- ===== About: clinical standards (photo and words, Sunspel) ===== -->

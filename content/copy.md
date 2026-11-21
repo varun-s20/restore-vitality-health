@@ -37,7 +37,7 @@ Compounded medications are not FDA-approved. A prescription is required, and a l
 Four statements, 16px caps over one muted line.
 1. **Reviewed by licensed providers**
    Every request is reviewed by a provider licensed in the state where you live.
-2. **All 50 states and DC**
+2. **All 50 states**
    Availability of each medication varies by state.
 3. **Prices shown up front**
    You see the price and billing period before you start.

@@ -30,7 +30,7 @@
     <p class="o-product__price"><span class="o-product__amount">{{ t.price }}</span> <span class="o-product__period">{{ t.period }}</span></p>
     <p class="o-product__text">{{ t.page }}</p>
     <div class="o-product__cta" data-sticky-stop>{{ button('Iniciar su consulta' if es else 'Start your consult', p.intake, ext=True, cls='-block') }}</div>
-    <p class="o-product__note">{{ 'Solo se le cobra al completar su formulario, y se le reembolsa el total si un profesional determina que el tratamiento no es adecuado para usted.' if es else 'You are charged only when you complete your intake, and refunded in full if a provider finds the treatment is not right for you.' }}</p>
+    <p class="o-product__note">{{ 'Solo se le cobra al completar su formulario, y se le reembolsa el total si un profesional determina que el tratamiento no es adecuado para usted. Por ahora, el formulario de admisión está disponible solo en inglés.' if es else 'You are charged only when you complete your intake, and refunded in full if a provider finds the treatment is not right for you.' }}</p>
     {{ safety() }}
     <p class="o-product__appearance">{{ S.disclaimer[1] }}</p>
     <div class="o-product__ingredients">

@@ -99,6 +99,10 @@ def linkify(value):
     s = str(escape(value))
     s = s.replace('support@rx.restorevitality.health',
                   '<a class="a-inline" href="mailto:support@rx.restorevitality.health">support@rx.restorevitality.health</a>')
+    # Privacy Policy: the client's verbatim "...Notice of Privacy Practices for OpenLoop Health which is available
+    # here." had its link lost in the copy; the words stay, "here" links to OpenLoop's notice (client, 19 Nov).
+    s = s.replace('for OpenLoop Health which is available here.',
+                  'for OpenLoop Health which is available <a class="a-inline" href="https://rx.restorevitality.health/notice-privacy" target="_blank" rel="noopener">here</a>.')
     return Markup(s)
 
 

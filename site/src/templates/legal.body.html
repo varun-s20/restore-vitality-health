@@ -105,7 +105,7 @@
         {%- elif r.role == 'optout' %}
         <p><button type="button" data-cookie-open>{{ r.t }}</button></p>
         {%- else %}
-        <p>{{ r.t }}</p>
+        <p>{{ r.t|linkify }}</p>
         {%- endif %}
         {%- endfor %}
       </div>

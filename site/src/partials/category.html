@@ -22,7 +22,16 @@
     </div>
   </div>
   {%- endfor %}
-  <!-- Peptides: held until the client confirms names, prices and intake links. CLIENT COPY REQUIRED. -->
+  {#- Coming soon (client, 19 Nov): the six peptides and hair-loss care wait on OpenLoop's supply chain. Generic
+      wording on purpose: no peptide is named until OpenLoop confirms it will be offered. The panel becomes a card
+      group like the ones above once names, prices and intake links arrive. -#}
+  <div class="o-cardGroup o-soon" id="group-soon">
+    <h3 class="o-cardGroup__label t-label">{{ 'Próximamente' if L == 'es' else 'Coming soon' }}</h3>
+    <div class="o-soon__panel">
+      <p class="o-soon__text t-lead">{{ 'Pronto llegarán nuevas terapias con péptidos y tratamientos para la caída del cabello. Deje su correo y le avisaremos cuando estén disponibles.' if L == 'es' else 'New peptide therapies and hair-loss care are on the way. Leave your email and we will let you know when they are available.' }}</p>
+      {{ newsletter('soon-newsletter', form_only=True) }}
+    </div>
+  </div>
   {%- else %}
   <div class="o-cardGrid{{ ' -four' if cat in ('mens', 'womens') }}">
     {%- for p in by_cat(cat) %}
@@ -33,6 +42,10 @@
   <div class="o-catGrid__notes">
     {{ safety() }}
     <p class="o-catGrid__appearance">{{ S.disclaimer[1] }}</p>
+    {%- if L == 'es' %}
+    {#- OpenLoop's intake is English only for now (client, 19 Nov); "Start" on every card opens it. -#}
+    <p class="o-catGrid__appearance">Por ahora, el formulario de admisión de cada tratamiento está disponible solo en inglés.</p>
+    {%- endif %}
   </div>
 </section>
 

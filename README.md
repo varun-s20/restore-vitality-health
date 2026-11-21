@@ -33,10 +33,12 @@ link (leave out `--prod` for a client preview). Never deploy `site/`: it also ho
 Preview links are unlisted, not private: anyone with the link can open them.
 
 ## Before launch
-- Placeholders still waiting for the client: HIPAA wording, phone number, founder and partner names, and the link
-  for "available here" on the Privacy page.
+- Placeholders still waiting for the client: HIPAA wording and phone number.
+- The callback and newsletter forms need `window.SITE_FORM_ENDPOINT` and an inbox to deliver to.
 - The display font is the trial Carbona: buy the licence before the site goes live.
-- The estradiol patch image is a stand-in until the client sends a photo.
-- `SITE_URL` in `site/tools/build.py` (used for the sitemap and canonical links) is unconfirmed.
+- `SITE_URL` in `site/tools/build.py` is `https://restorevitality.health`, the address agreed for launch (the
+  OpenLoop platform stays on `rx.restorevitality.health`).
+- Held for later, by the client's choice: the six peptides and hair-loss care (a "coming soon" panel stands in on
+  Shared treatments), real patient reviews (a "Patient stories" placeholder on the home page) and social links.
 - Photos are free-licence stock (Pexels and Unsplash licences); product photos are generic and the site says the
   medication received will look different.

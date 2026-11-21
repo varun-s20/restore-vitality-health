@@ -37,7 +37,7 @@ Los medicamentos compuestos no están aprobados por la FDA. Se requiere receta, 
 ### Credibility row (sitewide)
 1. **Revisado por profesionales con licencia**
    Cada solicitud la revisa un profesional con licencia en el estado donde usted vive.
-2. **Los 50 estados y DC**
+2. **Los 50 estados**
    La disponibilidad de cada medicamento varía según el estado.
 3. **Precios claros desde el inicio**
    Usted ve el precio y el periodo de cobro antes de empezar.

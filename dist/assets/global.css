@@ -2367,6 +2367,30 @@ body:has(.o-banner__media.-photo) .o-header::before { opacity: 1; }
   .t-about .o-aboutBlock.-pair { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 0 calc(100% / 12); align-items: center; }
   .t-about .o-aboutBlock.-pair .o-aboutBlock__photo { margin: 0; }
 }
+/* Shared treatments: coming-soon panel under the card groups (plum band, so cream text and the dark form) */
+.o-soon__panel { display: grid; gap: 3.2rem; padding: 3.2rem; border: 1px solid var(--c-hairline-dark); }
+.o-soon__text { max-width: 52ch; text-wrap: pretty; }
+.o-soon .o-newsletter__inner.-formOnly { max-width: none; margin: 0; text-align: left; }
+.o-soon .o-newsletter__inner.-formOnly .m-inlineForm { margin-top: 0; }
+.o-soon .m-field__label { color: var(--c-cream); }
+@media (min-width: 1025px) {
+  .o-soon__panel { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 0 calc(100% / 12); align-items: center; padding: 4.8rem; }
+}
+
+/* Home: patient stories placeholder (tint band, centred intro, one text link) */
+.o-stories .m-intro .t-h2 { color: var(--c-plum); }
+.o-stories__link { display: flex; justify-content: center; margin-top: 3.2rem; color: var(--c-plum); }
+
+/* Founders: two bios under the centred intro, each under a plum hairline, left-aligned for reading */
+.t-about .o-founders { display: grid; gap: 4.8rem; max-width: 104rem; margin: var(--space-content) auto 0; text-align: left; }
+.t-about .o-founders__item { padding-top: 2.4rem; border-top: 1px solid var(--c-hairline-light); }
+.t-about .o-founders__name { color: var(--c-plum); }
+.t-about .o-founders__role { margin-top: .8rem; color: var(--c-plum); }
+.t-about .o-founders__bio { max-width: 60ch; margin-top: 2.4rem; text-wrap: pretty; }
+.t-about .o-founders__note { max-width: 60ch; margin-top: 1.6rem; color: var(--c-text-muted-light); font-size: 1.5rem; }
+@media (min-width: 768px) {
+  .t-about .o-founders { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4.8rem calc(100% / 12); }
+}
 
 /* ===== How it works (.t-how): the index as the steps band's anchor navigation; rows alternate sides ===== */
 .t-how .o-howPage__index { display: block; margin: 0 0 var(--space-section); border-top: 0; }
