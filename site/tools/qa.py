@@ -1,15 +1,16 @@
 """Restore Vitality Health: browser QA (Playwright, already installed).
 
-For each page path: loads it at 1440x900 and 390x844, hides the scrollbar (evals/lessons.md 1), scrolls the
-whole page and back (lesson 2), waits out the hero load, then records:
+For each page path: loads it at 1440x900 and 390x844, hides the scrollbar, scrolls the
+whole page and back, waits out the hero load, then records:
 - console errors and failed requests (404s), unused preloads
 - images shown wider than their own pixels (natural width < rendered css width), at 1x
 - horizontal overflow, h1 count, elements still hidden by a reveal after the scroll
 - with reduced motion emulated: running animations
-and saves screen-stop captures to build/shots/<page>-<width>-<n>.png (every screen at 1440 and 390).
+and with --shots saves a capture of every screen to qa-shots/<page>-<width>-<n>.png (at 1440 and 390).
 
-Run from site/ with the local server up:  python tools/qa.py index.html es/index.html [--shots] [--base URL]
-Writes a JSON summary to stdout; build/qa-report.md is written by hand from it.
+Serve public/ first (python -m http.server 8740 --directory public), then from the repository root:
+  python site/tools/qa.py index.html es/index.html [--shots] [--base URL]
+Writes a JSON summary to stdout.
 """
 import json
 import os
@@ -17,9 +18,9 @@ import sys
 
 from playwright.sync_api import sync_playwright
 
-BASE = 'http://127.0.0.1:8740/'  # the local preview (python -m http.server 8740 from site/)
+BASE = 'http://127.0.0.1:8740/'  # the local preview of public/
 HERE = os.path.dirname(os.path.abspath(__file__))
-SHOTS = os.path.join(os.path.dirname(os.path.dirname(HERE)), 'build', 'shots')
+SHOTS = os.path.join(os.path.dirname(os.path.dirname(HERE)), 'qa-shots')
 HIDE_SB = 'html{scrollbar-width:none} ::-webkit-scrollbar{display:none}'
 
 CHECK_JS = r"""() => {
@@ -47,7 +48,7 @@ CHECK_JS = r"""() => {
 }"""
 
 HEADER_JS = r"""async () => {
-  // ruling A2: header text must stay readable over whatever band sits under it, at every screen stop
+  // header text must stay readable over whatever band sits under it, at every screen stop
   function lum(c) { const m = c.match(/[\d.]+/g).map(Number); const f = v => { v /= 255; return v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); }; return .2126 * f(m[0]) + .7152 * f(m[1]) + .0722 * f(m[2]); }
   function bgAt(x, y) {
     const els = document.elementsFromPoint(x, y).filter(e => !e.closest('.o-header'));

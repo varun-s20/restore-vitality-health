@@ -1,0 +1,18 @@
+# build output (made by site/tools/build.py)
+/public/
+
+# Python
+__pycache__/
+*.pyc
+
+# local tools and editors
+.vercel/
+.env
+.env.*
+node_modules/
+.DS_Store
+Thumbs.db
+/qa-shots/
+
+# source images for the photo slots (the site uses the resized copies in site/assets/images/photo)
+/ref/

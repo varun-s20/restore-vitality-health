@@ -17,38 +17,24 @@
     [
      1600,
      1061
-    ],
-    [
-     2400,
-     1592
     ]
    ],
-   "focus": "69% 60%",
-   "alt_en": "An older couple sitting on a bench on a stone terrace, looking out at the sea",
-   "alt_es": "Una pareja mayor sentada en un banco de una terraza de piedra, mirando el mar"
+   "focus": "50% 48%",
+   "alt_en": "A smiling couple in their forties walking hand in hand along a beach at golden hour",
+   "alt_es": "Una pareja sonriente de unos cuarenta años caminando de la mano por la playa al atardecer",
+   "src": "ref/beach_couple_golden_hour.png"
   },
   "hero-phone": {
    "files": [
     [
      640,
      1138
-    ],
-    [
-     960,
-     1708
-    ],
-    [
-     1280,
-     2277
-    ],
-    [
-     1600,
-     2846
     ]
    ],
-   "focus": "45% 62%",
-   "alt_en": "An older couple sitting on a bench on a stone terrace, looking out at the sea",
-   "alt_es": "Una pareja mayor sentada en un banco de una terraza de piedra, mirando el mar"
+   "focus": "50% 48%",
+   "alt_en": "A smiling couple in their forties walking hand in hand along a beach at golden hour",
+   "alt_es": "Una pareja sonriente de unos cuarenta años caminando de la mano por la playa al atardecer",
+   "src": "ref/beach_couple_golden_hour.png"
   },
   "band-quiz": {
    "files": [
@@ -69,13 +55,14 @@
      945
     ],
     [
-     2400,
-     1418
+     2048,
+     1210
     ]
    ],
-   "focus": "52% 70%",
-   "alt_en": "Two hikers on a grassy clifftop path above a wide blue bay, with sea cliffs behind",
-   "alt_es": "Dos excursionistas en un sendero de hierba sobre los acantilados, frente a una amplia bahía azul"
+   "focus": "50% 50%",
+   "alt_en": "Three women laughing over coffee on a sunny terrace",
+   "alt_es": "Tres mujeres riendo mientras toman café en una terraza soleada",
+   "src": "ref/rvh_image_library_new_website_photos_women_terrace_coffee_group.png"
   },
   "band-quiz-phone": {
    "files": [
@@ -86,11 +73,16 @@
     [
      960,
      1200
+    ],
+    [
+     1229,
+     1536
     ]
    ],
-   "focus": "50% 70%",
-   "alt_en": "Two hikers on a grassy clifftop path above a wide blue bay, with sea cliffs behind",
-   "alt_es": "Dos excursionistas en un sendero de hierba sobre los acantilados, frente a una amplia bahía azul"
+   "focus": "50% 45%",
+   "alt_en": "Three women laughing over coffee on a sunny terrace",
+   "alt_es": "Tres mujeres riendo mientras toman café en una terraza soleada",
+   "src": "ref/rvh_image_library_new_website_photos_women_terrace_coffee_group.png"
   },
   "band-about": {
    "files": [
@@ -105,19 +97,12 @@
     [
      1280,
      1920
-    ],
-    [
-     1600,
-     2400
-    ],
-    [
-     2400,
-     3600
     ]
    ],
-   "focus": "45% 80%",
-   "alt_en": "An older couple sitting on a rock by a mountain lake, seen from behind",
-   "alt_es": "Una pareja mayor sentada en una roca junto a un lago de montaña, vista de espaldas"
+   "focus": "50% 50%",
+   "alt_en": "A woman relaxing with a book in a sunlit garden, her dog asleep at her feet",
+   "alt_es": "Una mujer leyendo tranquila en un jardín soleado, con su perro dormido a sus pies",
+   "src": "ref/rvh_image_library_new_website_photos_latina_woman_garden_reading.png"
   },
   "band-about-phone": {
    "files": [
@@ -131,20 +116,17 @@
     ],
     [
      1280,
-     1600
+     1599
     ],
     [
-     1600,
-     2000
-    ],
-    [
-     2400,
-     2999
+     1536,
+     1919
     ]
    ],
-   "focus": "45% 76%",
-   "alt_en": "An older couple sitting on a rock by a mountain lake, seen from behind",
-   "alt_es": "Una pareja mayor sentada en una roca junto a un lago de montaña, vista de espaldas"
+   "focus": "55% 50%",
+   "alt_en": "A woman relaxing with a book in a sunlit garden, her dog asleep at her feet",
+   "alt_es": "Una mujer leyendo tranquila en un jardín soleado, con su perro dormido a sus pies",
+   "src": "ref/rvh_image_library_new_website_photos_latina_woman_garden_reading.png"
   },
   "band-contact": {
    "files": [
@@ -307,36 +289,26 @@
      982
     ],
     [
-     2400,
-     1473
+     1877,
+     1152
     ]
    ],
-   "focus": "49% 67%",
-   "alt_en": "A grey-haired man walking away along a rocky shore path toward the sea",
-   "alt_es": "Un hombre de cabello canoso caminando por un sendero de rocas hacia el mar, visto de espaldas"
+   "focus": "50% 50%",
+   "alt_en": "A fit man in his forties cycling a coastal road at sunrise",
+   "alt_es": "Un hombre en forma de unos cuarenta años en bicicleta por una carretera costera al amanecer",
+   "src": "ref/white_man_cycling_sunrise.png"
   },
   "banner-mens-phone": {
    "files": [
     [
      640,
      1138
-    ],
-    [
-     960,
-     1707
-    ],
-    [
-     1280,
-     2276
-    ],
-    [
-     1600,
-     2845
     ]
    ],
-   "focus": "50% 62%",
-   "alt_en": "A grey-haired man walking away along a rocky shore path toward the sea",
-   "alt_es": "Un hombre de cabello canoso caminando por un sendero de rocas hacia el mar, visto de espaldas"
+   "focus": "50% 50%",
+   "alt_en": "A fit man in his forties cycling a coastal road at sunrise",
+   "alt_es": "Un hombre en forma de unos cuarenta años en bicicleta por una carretera costera al amanecer",
+   "src": "ref/white_man_cycling_sunrise.png"
   },
   "banner-womens": {
    "files": [
@@ -354,16 +326,13 @@
     ],
     [
      1600,
-     1386
-    ],
-    [
-     2400,
-     2078
+     1385
     ]
    ],
-   "focus": "67% 0%",
-   "alt_en": "A white-haired woman in a pale blue sweater standing at the edge of the sea, seen from behind",
-   "alt_es": "Una mujer de cabello blanco con un jersey azul claro de pie a la orilla del mar, vista de espaldas"
+   "focus": "50% 40%",
+   "alt_en": "A smiling woman holding a green smoothie in a bright kitchen",
+   "alt_es": "Una mujer sonriente con un batido verde en una cocina luminosa",
+   "src": "ref/white_woman_smoothie_kitchen.png"
   },
   "banner-womens-phone": {
    "files": [
@@ -372,13 +341,14 @@
      1138
     ],
     [
-     960,
-     1707
+     864,
+     1536
     ]
    ],
-   "focus": "50% 0%",
-   "alt_en": "A white-haired woman in a pale blue sweater standing at the edge of the sea, seen from behind",
-   "alt_es": "Una mujer de cabello blanco con un jersey azul claro de pie a la orilla del mar, vista de espaldas"
+   "focus": "50% 40%",
+   "alt_en": "A smiling woman holding a green smoothie in a bright kitchen",
+   "alt_es": "Una mujer sonriente con un batido verde en una cocina luminosa",
+   "src": "ref/white_woman_smoothie_kitchen.png"
   },
   "banner-shared": {
    "files": [
@@ -392,39 +362,25 @@
     ],
     [
      1280,
-     615
-    ],
-    [
-     1600,
-     768
-    ],
-    [
-     2400,
-     1152
+     614
     ]
    ],
-   "focus": "50% 58%",
-   "alt_en": "An older couple walking a winding path through golden hillside scrub, seen from behind",
-   "alt_es": "Una pareja mayor caminando por un sendero sinuoso entre matorrales dorados, vista de espaldas"
+   "focus": "55% 50%",
+   "alt_en": "A couple walking off a clay tennis court together, rackets in hand",
+   "alt_es": "Una pareja saliendo juntos de una pista de tenis de tierra batida, con las raquetas en la mano",
+   "src": "ref/client_image-1-1.png"
   },
   "banner-shared-phone": {
    "files": [
     [
-     640,
-     1138
-    ],
-    [
-     960,
-     1707
-    ],
-    [
-     1280,
-     2277
+     576,
+     1025
     ]
    ],
-   "focus": "50% 47%",
-   "alt_en": "An older couple walking a winding path through golden hillside scrub, seen from behind",
-   "alt_es": "Una pareja mayor caminando por un sendero sinuoso entre matorrales dorados, vista de espaldas"
+   "focus": "50% 45%",
+   "alt_en": "A couple walking off a clay tennis court together, rackets in hand",
+   "alt_es": "Una pareja saliendo juntos de una pista de tenis de tierra batida, con las raquetas en la mano",
+   "src": "ref/client_image-1-1.png"
   },
   "people-mens": {
    "files": [
@@ -434,20 +390,21 @@
     ],
     [
      960,
-     1200
+     1201
     ],
     [
      1280,
-     1600
+     1601
     ],
     [
-     1600,
-     2001
+     1536,
+     1921
     ]
    ],
-   "focus": "50% 55%",
-   "alt_en": "An older couple's hands clasped together on a wooden table",
-   "alt_es": "Las manos de una pareja mayor entrelazadas sobre una mesa de madera"
+   "focus": "55% 43%",
+   "alt_en": "A smiling man hiking a sunny mountain trail with a backpack",
+   "alt_es": "Un hombre sonriente caminando por un sendero de montaña soleado con su mochila",
+   "src": "ref/rvh_image_library_new_website_photos_hispanic_man_hiking_trail.png"
   },
   "people-womens": {
    "files": [
@@ -483,21 +440,14 @@
      800
     ],
     [
-     960,
-     1200
-    ],
-    [
-     1280,
-     1600
-    ],
-    [
-     1600,
-     2000
+     819,
+     1024
     ]
    ],
-   "focus": "50% 50%",
-   "alt_en": "A grey-haired man cycling down a gravel country road, seen from behind",
-   "alt_es": "Un hombre de cabello canoso en bicicleta por un camino rural de grava, visto de espaldas"
+   "focus": "50% 35%",
+   "alt_en": "A smiling couple hiking together above a mountain lake",
+   "alt_es": "Una pareja sonriente de excursión por encima de un lago de montaña",
+   "src": "ref/affiliate_image36.png"
   },
   "people-mens-treat": {
    "files": [
@@ -510,21 +460,14 @@
      1200
     ],
     [
-     1280,
-     1600
-    ],
-    [
-     1600,
-     2000
-    ],
-    [
-     2400,
-     2999
+     1229,
+     1536
     ]
    ],
-   "focus": "55% 74%",
-   "alt_en": "An older couple holding hands in a garden in the evening",
-   "alt_es": "Una pareja mayor tomada de la mano en un jardín al atardecer"
+   "focus": "50% 50%",
+   "alt_en": "A man swimming laps in an outdoor pool on a sunny day",
+   "alt_es": "Un hombre nadando en una piscina al aire libre en un día soleado",
+   "src": "ref/rvh_image_library_new_website_photos_white_man_swimming_outdoor_pool.png"
   },
   "people-womens-treat": {
    "files": [
@@ -564,13 +507,14 @@
      1600
     ],
     [
-     1600,
-     2000
+     1536,
+     1920
     ]
    ],
-   "focus": "50% 50%",
-   "alt_en": "An older couple hiking a mountain trail with backpacks and walking poles, seen from behind",
-   "alt_es": "Una pareja mayor haciendo senderismo por un camino de montaña con mochilas y bastones, vista de espaldas"
+   "focus": "50% 48%",
+   "alt_en": "A group of men and women doing a morning exercise class in a garden by the sea",
+   "alt_es": "Un grupo de hombres y mujeres en una clase de ejercicio matutina en un jardín junto al mar",
+   "src": "ref/affiliate_image51.png"
   },
   "quiz-mens": {
    "files": [
@@ -579,21 +523,14 @@
      800
     ],
     [
-     960,
-     1200
-    ],
-    [
-     1280,
-     1600
-    ],
-    [
-     1600,
-     2001
+     921,
+     1152
     ]
    ],
-   "focus": "50% 58%",
-   "alt_en": "Two hands held together, both in warm camel coats",
-   "alt_es": "Dos manos entrelazadas, ambas con abrigos color camel"
+   "focus": "50% 35%",
+   "alt_en": "A smiling man on a video consultation at his desk at home",
+   "alt_es": "Un hombre sonriente en una videoconsulta desde el escritorio de su casa",
+   "src": "ref/affiliate_image13.jpg"
   },
   "quiz-womens": {
    "files": [
@@ -606,21 +543,14 @@
      1200
     ],
     [
-     1280,
-     1600
-    ],
-    [
-     1600,
-     2000
-    ],
-    [
-     2400,
-     2999
+     1229,
+     1536
     ]
    ],
-   "focus": "55% 50%",
-   "alt_en": "A woman with short fair hair kneeling on a yoga mat at home, seen from behind",
-   "alt_es": "Una mujer de cabello corto y rubio arrodillada sobre una esterilla de yoga en casa, vista de espaldas"
+   "focus": "50% 40%",
+   "alt_en": "A smiling woman with fresh herbs at a sunny farmers market",
+   "alt_es": "Una mujer sonriente con hierbas frescas en un mercado al aire libre",
+   "src": "ref/rvh_image_library_new_website_photos_latina_woman_farmers_market.png"
   },
   "quiz-shared": {
    "files": [
@@ -633,21 +563,14 @@
      1200
     ],
     [
-     1280,
-     1600
-    ],
-    [
-     1600,
-     2000
-    ],
-    [
-     2400,
-     3000
+     1152,
+     1440
     ]
    ],
-   "focus": "55% 55%",
-   "alt_en": "A couple cycling along a path through green dunes in the evening",
-   "alt_es": "Una pareja paseando en bicicleta por un camino entre dunas verdes al atardecer"
+   "focus": "50% 50%",
+   "alt_en": "Friends sharing a long lunch on a terrace above the sea",
+   "alt_es": "Amigos disfrutando de una larga comida en una terraza sobre el mar",
+   "src": "ref/affiliate_image54.jpg"
   },
   "quiz-unsure": {
    "files": [
@@ -1249,20 +1172,17 @@
     ],
     [
      960,
-     1200
+     1201
     ],
     [
-     1280,
-     1600
-    ],
-    [
-     1600,
-     2001
+     1228,
+     1536
     ]
    ],
-   "focus": "50% 45%",
-   "alt_en": "An older man's hands typing on a laptop on his lap at home",
-   "alt_es": "Las manos de un hombre mayor escribiendo en un portátil sobre su regazo, en casa"
+   "focus": "50% 35%",
+   "alt_en": "A woman at her laptop at home, starting an online consultation",
+   "alt_es": "Una mujer frente a su portátil en casa, empezando una consulta en línea",
+   "src": "ref/rvh_image_library_new_website_photos_white_woman_home_office_laptop.png"
   },
   "step-labs": {
    "files": [

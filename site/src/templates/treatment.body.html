@@ -1,5 +1,5 @@
 {% from "partials/macros.html" import lit_tile, step_media, photo_cell, hx with context %}
-{#- Treatment page template (spec 2b, The Protocole PDP). One page per product in data/products.json, in both
+{#- Treatment page template. One page per product in data/products.json, in both
     languages; copy from the deck's Treatment data and Treatment detail template sections. -#}
 {%- set es = L == 'es' -%}
 {%- set pool = by_cat(p.category) -%}
@@ -10,9 +10,9 @@
 {%- for i in range(1, pool|length) %}{% if others|length < 3 %}{% set _ = others.append(pool[(idx + i) % pool|length]) %}{% endif %}{% endfor -%}
 <div class="t-treatment">
 
-<!-- ===== Treatment: media and info column ===== -->
-{#- critic round 3: the sides alternate. Women's pages put the product on the right; the benefits photo always sits on
-    the side opposite the product, so no two bands in a row share a composition -#}
+{# ===== Treatment: media and info column ===== #}
+{#- Women's pages put the product on the right; the benefits photo always sits on the side opposite the product,
+    so no two bands in a row share a composition -#}
 <section class="o-product{{ ' -flip' if p.category == 'womens' }}" aria-labelledby="page-title">
   <div class="o-product__media" aria-hidden="true">
     {#- sizes: the tile is taller than 4:5, so the photo covers it by height (608x1033 at 1440 needs 826px of
@@ -31,6 +31,17 @@
     <p class="o-product__text">{{ t.page }}</p>
     <div class="o-product__cta" data-sticky-stop>{{ button('Iniciar su consulta' if es else 'Start your consult', p.intake, ext=True, cls='-block') }}</div>
     <p class="o-product__note">{{ 'Solo se le cobra al completar su formulario, y se le reembolsa el total si un profesional determina que el tratamiento no es adecuado para usted. Por ahora, el formulario de admisión está disponible solo en inglés.' if es else 'You are charged only when you complete your intake, and refunded in full if a provider finds the treatment is not right for you.' }}</p>
+    {#- What to expect after "Start": the same five steps, in the same words, as How it works. -#}
+    {%- set steps = [['Consulta', 'formulario en línea, revisado por un profesional con licencia'], ['Análisis', 'solo si su tratamiento los requiere'], ['Plan', 'su profesional decide qué le conviene'], ['Envío', 'preparado por una farmacia con licencia y enviado a usted'], ['Seguimiento', 'recordatorios de resurtido y apoyo en Mi portal']] if es else [['Consult', 'online intake, reviewed by a licensed provider'], ['Labs', 'only if your treatment needs them'], ['Plan', 'your provider decides what fits'], ['Delivery', 'filled by a licensed pharmacy, shipped to you'], ['Follow-up', 'refill reminders and support in My portal']] %}
+    <div class="o-product__expect">
+      <p class="o-product__ingLabel">{{ 'Qué esperar' if es else 'What to expect' }}</p>
+      <ol class="o-product__steps">
+        {%- for name, line in steps %}
+        <li><span class="o-product__stepName">{{ name }}</span> <span class="o-product__stepLine">{{ line }}</span></li>
+        {%- endfor %}
+      </ol>
+      <p class="o-product__how">{{ text_link('Cómo funciona' if es else 'How it works', 'how-it-works.html') }}</p>
+    </div>
     {{ safety() }}
     <p class="o-product__appearance">{{ S.disclaimer[1] }}</p>
     <div class="o-product__ingredients">
@@ -44,10 +55,8 @@
   </div>
 </section>
 
-<!-- ===== Treatment: benefits ===== -->
-{#- site standard 5 and 12: cream between the plum-deep product top and the plum safety band, so two dark bands never
-    meet; the program's faceless people photo pairs with the copy here (o-who -withPhoto), out of the product band -#}
-<section class="o-band -light o-benefits{{ ' -withPhoto' if product_art.photo is defined }}{{ ' -photoRight' if p.category != 'womens' }}" aria-labelledby="benefits-title" data-header-theme="light">
+{# ===== Treatment: benefits ===== #}
+<section class="o-band -light o-benefits -withPhoto{{ ' -photoRight' if p.category != 'womens' }}" aria-labelledby="benefits-title" data-header-theme="light">
   {{ photo_cell('people-' ~ p.category ~ '-treat', 'm-photoCell o-benefits__photo', '(min-width: 1025px) 38vw, (min-width: 641px) 60vw, calc(100vw - 32px)') }}
   <div class="o-benefits__copy">
     {{ intro('benefits-title', 'Para qué **sirve**' if es else 'What it **is for**', None, cls='-start') }}
@@ -60,17 +69,17 @@
   </div>
 </section>
 
-<!-- ===== Treatment: safety information ===== -->
-{#- the homepage's intro(): heading centred over its lead, so it never reads as a second copy of the FAQ split after it -#}
+{# ===== Treatment: safety information ===== #}
+{#- the homepage's intro: heading centred over its lead, so it never reads as a second copy of the FAQ split after it -#}
 <section class="o-band -plum o-safety" aria-labelledby="safety-title">
   {{ intro('safety-title', 'Información **de seguridad**' if es else 'Safety **information**', 'Este es un medicamento compuesto. Los medicamentos compuestos no están aprobados por la FDA, y la FDA no evalúa su seguridad, eficacia ni calidad. Los preparan farmacias con licencia que deben cumplir normas de calidad estatales y federales. Cómo tomarlo, y a qué estar atento, se explica en la información de seguridad de los medicamentos.' if es else 'This is a compounded medication. Compounded drug products are not FDA-approved, and the FDA does not evaluate them for safety, effectiveness or quality. They are prepared by licensed pharmacies that must meet state and federal quality standards. How to take it, and what to watch for, is set out in the medications safety information.', cls='-flush') }}
   <p class="o-safety__link">{{ text_link('Leer la información de seguridad completa' if es else 'Read the full medications safety information', 'medications-safety-information.html') }}</p>
 </section>
 
-<!-- ===== Treatment: FAQ (the category page's) ===== -->
+{# ===== Treatment: FAQ (the category page's) ===== #}
 {{ faq('product-faq', category_faq_heading(p.category), [['', category_faq(p.category)]]) }}
 
-<!-- ===== Treatment: you may also consider ===== -->
+{# ===== Treatment: you may also consider ===== #}
 <section class="o-band -plum o-consider" aria-labelledby="consider-title">
   {{ intro('consider-title', 'También **le puede interesar**' if es else 'You may **also consider**', None) }}
   <div class="o-cardGrid">
@@ -80,7 +89,7 @@
   </div>
 </section>
 
-<!-- ===== Closing CTA band (product) ===== -->
+{# ===== Closing CTA band (product) ===== #}
 {{ closing(S.closing_title, 'Inicie su consulta en línea. Un profesional con licencia se encarga del resto.' if es else 'Start your consult online. A licensed provider takes it from there.', 'Iniciar su consulta' if es else 'Start your consult', p.intake, ext=True, photo='band-closing-' ~ p.category) }}
 
 </div>

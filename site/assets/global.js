@@ -1,11 +1,12 @@
 /* ==========================================================================
    RestoreVitality Health: global script
    Loaded by every page with defer, after assets/global.css. Plain ES5, no libraries, no build step.
-   Blocks: header states, menu drawer, hero load and zoom (from the approved prototype), current link,
-   tabs, treatment rail drag, intro reveals, the How it works seam (pass 8b), the eased step stage, the category cover,
+   Blocks: header states, menu drawer, hero load and zoom, current link,
+   tabs, treatment rail drag, intro reveals, the How it works seam, the eased step stage, the category cover,
    sticky CTA, cookie notice, forms, quiz.
    Every block checks for its own markup first, so one file serves every page.
-   window.SITE_FORM_ENDPOINT: the URL forms POST to (set by the host page or CMS). Unset, forms say so.
+   Form endpoint: the URL forms POST to, from data-form-endpoint on <body> (set in the content editor under
+   Settings), or window.SITE_FORM_ENDPOINT. Unset, forms say so.
    ========================================================================== */
 (function () {
   'use strict';
@@ -56,12 +57,12 @@
     update();
   })();
 
-  /* ===== Submenus (Chateau Margaux): the bar becomes the panel =====
+  /* ===== Submenus: the bar becomes the panel =====
      Opens the moment the pointer enters a link (no hover delay), stays open anywhere inside the header, closes
      the moment it leaves. Moving between links swaps the content at once and only tweens the sheet's height.
      Keyboard: the link goes to its page; the chevron button beside it opens the panel (Enter or Space), Tab
      then walks into the cards, Escape closes and returns to the chevron, leaving the header closes. Tabbing
-     across a closed bar is three stops. Margaux's own bar is mouse-only; this one is not. */
+     across a closed bar is three stops. own bar is mouse-only; this one is not. */
   (function () {
     var header = $('[data-header]');
     if (!header) return;
@@ -195,14 +196,14 @@
     setTimeout(go, 1200);
   })();
 
-  /* ===== Hero: Neko's scrub =====
+  /* ===== Hero: scrub =====
      641 up: the stage is pinned (CSS, section 140svh) for .4 of a screen. Over the pin the frame closes in
      (--hp 0 to 1); the photo scales to 1.044 and softens to 1.5px over one screen.
-     The copy is pinned with the stage. Neko's copy scrolls over its photo; here that would carry plum
+     The copy is pinned with the stage. copy scrolls over its photo; here that would carry plum
      letters across his beard (1.2:1 sampled), so as soon as the visitor scrolls (24px) the headline rows
-     and the lead leave through their own masks (CSS .is-leaving, time-based, .8s), and come back under 8px.
+     and the lead leave through their own masks (CSS .is-leaving, time-based,.8s), and come back under 8px.
      The actions stay on the stage through the pin and leave with it.
-     Phones (Neko at 390): no pin, copy and photo scroll away together; the photo scales to 1.05 and softens
+     Phones: no pin, copy and photo scroll away together; the photo scales to 1.05 and softens
      to 3px over .7 of a screen. */
   (function () {
     var wide = window.matchMedia('(min-width: 641px)');
@@ -217,7 +218,7 @@
       if (y > vh * 1.8 && last > vh * 1.8) return;  /* off screen: nothing to write */
       last = y;
       if (wide.matches) {
-        var pin = vh * 0.4;  /* --hero-pin; Neko's .75 left a long wordless stretch here (critic round 2) */
+        var pin = vh * 0.4;  /* --hero-pin;.75 left a long wordless stretch here */
         var p = clamp(y / pin, 0, 1);
         var q = clamp(y / vh, 0, 1);
         hero.style.setProperty('--hp', p.toFixed(4));
@@ -308,7 +309,7 @@
     });
   })();
 
-  /* ===== Intro reveals (spec 5, Margaux intros only): heading words rise once, the paragraph follows ===== */
+  /* ===== Intro reveals: heading words rise once, the paragraph follows ===== */
   (function () {
     var heads = $$('[data-reveal]');
     if (!heads.length) return;
@@ -350,9 +351,8 @@
       entries.forEach(function (en) { if (en.isIntersecting) reveal(en.target); });
     }, { rootMargin: '0px 0px -40px 0px' });
     heads.forEach(function (h) { io.observe(h); });
-    /* critic round 3 (qa.py): a fast scroll or a jump can carry a heading past the screen between two observer
-       checks, so it never intersects and stays hidden. On every scroll frame, on load and on resize, anything whose
-       top has reached the screen's lower edge, or already passed above it, is revealed too. */
+    /* On every scroll frame, on load and on resize, anything whose top has reached the screen's lower edge, or
+       already passed above it, is revealed too. */
     function sweep() {
       if (!pending.length) return;
       var lim = window.innerHeight - 40;
@@ -367,13 +367,13 @@
     sweep();
   })();
 
-  /* ===== How it works: the gold seam (pass 8b, the one signature motion) =====
+  /* ===== How it works: the gold seam =====
      One gold line runs from step to step and draws itself as the steps scroll by; each step's chip turns gold
      when the line reaches it. Technique: a scroll-linked stroke draw (stroke-dashoffset from scroll position),
-     rebuilt from The Protocole's step progress bar in the concept's own mark. Steps in one row are joined by
+     rebuilt from step progress bar in the concept's own mark. Steps in one row are joined by
      low arches that rise into the drawings; stacked steps are joined down a rail in the gutter beside them
      (--seam-rail, px left of the chips). It never moves on its own, only with the scroll. Reduced motion gets
-     the finished line and every chip lit, with no scroll work. Neko's fixed ground gradient keeps warming the
+     the finished line and every chip lit, with no scroll work. fixed ground gradient keeps warming the
      band underneath; the line finishes about where the ground peaks. */
   (function () {
     var lists = $$('[data-seam]');
@@ -430,7 +430,7 @@
         if (!reduceMotion) {
           var vh = window.innerHeight;
           var first = chips[0].getBoundingClientRect(), last = chips[chips.length - 1].getBoundingClientRect();
-          /* one row: drawn while the chips climb from 96% to 62% of the screen (pass 8c: it finished at 40%,
+          /* one row: drawn while the chips climb from 96% to 62% of the screen (it finished at 40%,
              near the top, so most visitors never saw it end); stacked: the tip follows a reading line at 70% of
              the screen, chip to chip */
           p = horizontal ? (vh * 0.96 - first.top) / (vh * 0.34)
@@ -454,7 +454,7 @@
     });
   })();
 
-  /* ===== Word-lit statement (Neko): words go from .3 to full one at a time with the scroll =====
+  /* ===== Word-lit statement: words go from .3 to full one at a time with the scroll =====
      Starts when the paragraph's top reaches 75% of the screen, ends when its bottom reaches 35%. */
   (function () {
     var el = $('[data-litwords]');
@@ -484,11 +484,10 @@
     update();
   })();
 
-  /* ===== Eased scroll follower: one value glides toward the scroll on requestAnimationFrame =====
-     (Varun, 10 Nov: the stage's stacking photos "need to be smoother".) The scroll only sets a target; every frame
+  /* ===== Eased scroll follower: one value glides toward the scroll on requestAnimationFrame ===== The scroll only sets a target; every frame
      moves the value a time-based share of the way there (an exponential ease with time constant tau, so it settles
      the same at 60 or 120Hz), and wheel notches, trackpad flicks and keyboard jumps all land as one glide. The loop
-     runs only while the value is still moving. read() and write() never read layout in the frame. jump() true:
+     runs only while the value is still moving. read and write never read layout in the frame. jump true:
      land at once (the visitor arrived from far away, nothing on screen would show the glide). */
   function follower(read, write, tau, jump) {
     var cur = null, running = false, last = 0;
@@ -510,7 +509,7 @@
   }
   function smoothstep(t) { return t * t * (3 - 2 * t); }
 
-  /* ===== Step stage (Neko's sticky runway, eased) =====
+  /* ===== Step stage (sticky runway, eased) =====
      One screen of stage plus 60% of a screen per step (CSS). One eased value p (0 to 1 over the runway) drives
      everything, so photos, step names, the gold line and the words can never drift apart. Each hand-over takes
      60% of a step's stretch, centred on the boundary between two steps: the next photo rises from 100% to 0 with a
@@ -596,7 +595,7 @@
   /* ===== Category cover (banner kind 'cover'): load, then a quiet scroll link =====
      Load: waits for the display font (1.2s at most), then .is-in; CSS slides the two title lines in from opposite
      sides, settles the photo and brings in the line and the pill. Scroll (eased, as the stage; no pin): while the
-     cover leaves, the lines drift apart sideways (3vw each at most) and the frame eases to 1.05, Neko's link
+     cover leaves, the lines drift apart sideways (3vw each at most) and the frame eases to 1.05, link
      between scroll and image kept small. Reduced motion: everything in place at once, nothing scrubs. */
   (function () {
     var cover = $('[data-cover]');
@@ -631,7 +630,7 @@
     window.addEventListener('resize', function () { measure(); follow.kick(); });
   })();
 
-  /* ===== Drawer accordion (Margaux at 390): one program open at a time, the rows slide down (grid rows, CSS) ===== */
+  /* ===== Drawer accordion: one program open at a time, the rows slide down (grid rows, CSS) ===== */
   (function () {
     var triggers = Array.prototype.slice.call(document.querySelectorAll('[data-accordion-trigger]'));
     triggers.forEach(function (btn) {
@@ -685,7 +684,7 @@
     var key = STORE + 'cookie-choice';
     var choice = null;
     try { choice = window.localStorage.getItem(key); } catch (e) {}
-    /* phones: wait for the first scroll, so the notice never covers the hero's lead and button (critic round 1) */
+    /* phones: wait for the first scroll, so the notice never covers the hero's lead and button */
     if (!choice) {
       if (window.matchMedia('(max-width: 640px)').matches && window.pageYOffset < 200) {
         scrollJobs.push(function () { if (window.pageYOffset > 200 && box.hidden && !choice) { box.hidden = false; choice = 'shown'; } });
@@ -747,7 +746,7 @@
         e.preventDefault();
         var bad = fields.filter(function (f) { return !check(f); });
         if (bad.length) { bad[0].focus(); return; }
-        var endpoint = window.SITE_FORM_ENDPOINT;
+        var endpoint = document.body.getAttribute('data-form-endpoint') || window.SITE_FORM_ENDPOINT;
         if (!endpoint || !window.fetch) { say(msg('error')); return; }
         var btn = $('[type="submit"]', form);
         if (btn) btn.disabled = true;
@@ -764,7 +763,7 @@
     });
   })();
 
-  /* ===== Quiz: one question per screen, records nothing (spec 2b) =====
+  /* ===== Quiz: one question per screen, records nothing =====
      Screens are [data-quiz-screen] sections; answers carry data-go="<screen>". Back walks the history,
      Start again clears it, and each new screen's heading takes focus. */
   (function () {

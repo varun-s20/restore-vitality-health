@@ -1,0 +1,22 @@
+{% from "partials/macros.html" import intro, text_link with context %}
+{#- Home: patient stories. Reviews come from data/reviews.json (edited in the content editor) and show only when the
+    patient has given permission. Until there is one, a short placeholder says stories are on the way: never sample
+    or invented reviews. A tint band, between the plum quiz band and the cream pricing band. -#}
+{%- set es = L == 'es' -%}
+<section class="o-band -tint o-stories" aria-labelledby="stories-title" data-header-theme="light">
+  {%- if reviews %}
+  {{ intro('stories-title', 'Historias de **pacientes**' if es else 'Patient **stories**', None) }}
+  <ul class="o-stories__list{{ ' -single' if reviews|length == 1 }}">
+    {%- for r in reviews %}
+    <li class="m-review">
+      <blockquote class="m-review__quote"><p>{{ r.quote }}</p></blockquote>
+      <p class="m-review__who"><span class="m-review__name">{{ r.name }}</span>{% if r.treatment %}<span class="m-review__treatment t-label">{{ r.treatment }}</span>{% endif %}</p>
+    </li>
+    {%- endfor %}
+  </ul>
+  <p class="o-stories__note">{{ 'Pacientes reales, compartido con su permiso. Los resultados varían de una persona a otra.' if es else 'Real patients, shared with their permission. Individual results vary.' }}</p>
+  {%- else %}
+  {{ intro('stories-title', 'Historias de **pacientes**' if es else 'Patient **stories**', 'Abrimos en octubre de 2026, y aquí compartiremos historias reales de nuestros pacientes a medida que lleguen. Mientras tanto, conozca a las dos personas que fundaron Restore Vitality Health y por qué lo hicieron.' if es else 'We opened in October 2026, and real stories from our patients will appear here as they come in. Until then, meet the two people who started Restore Vitality Health and why they did it.', cls='-flush') }}
+  <p class="o-stories__link">{{ text_link('Conozca a los fundadores' if es else 'Meet our founders', 'about.html') }}</p>
+  {%- endif %}
+</section>

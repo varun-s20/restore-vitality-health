@@ -1,11 +1,10 @@
-{#- Pricing page (spec 2b, Sollis pricing). The page source sets T. Compare sits before How billing works so a
-    plum band always separates two light ones (spec 2b). Site standard pass (10 Nov): one cream for the cards, every
-    band heading on the gutter, the covers list and the billing rows on the 40% line, like the FAQ below them. -#}
+{#- Pricing page. The page source sets T. Compare sits before How billing works so a plum band always separates
+    two light ones. -#}
 <div class="t-pricing">
 
 {{ banner(T.title, T.line, 'pricing', kind='split') }}
 
-<!-- ===== Pricing: program cards ===== -->
+{# ===== Pricing: program cards ===== #}
 <div class="o-band -light o-pricing" data-header-theme="light">
   <div class="o-pricing__tabs" role="tablist" aria-labelledby="page-title" data-tabs data-tabs-class="is-current" hidden>
     {%- for c in T.cards %}
@@ -27,11 +26,9 @@
     </article>
     {%- endfor %}
   </div>
-  {#- "Every plan includes" (T.includes, T.include_items) is not shown here: the band straight after it, "What your
-      price covers", states the same three facts in full (site standard 4: never repeat the next band's fact). -#}
 </div>
 
-<!-- ===== Pricing: what your price covers ===== -->
+{# ===== Pricing: what your price covers ===== #}
 <section class="o-band -plum o-covers" aria-labelledby="covers-title">
   {{ intro('covers-title', T.covers_title, T.covers_body) }}
   <div class="o-prose">
@@ -44,7 +41,7 @@
   </div>
 </section>
 
-<!-- ===== Pricing: compare programs ===== -->
+{# ===== Pricing: compare programs ===== #}
 <section class="o-band -light o-compare" aria-labelledby="compare-title" data-header-theme="light">
   {{ intro('compare-title', T.compare_title, None) }}
   <div class="o-compare__wrap">
@@ -69,7 +66,7 @@
   </div>
 </section>
 
-<!-- ===== Pricing: how billing works ===== -->
+{# ===== Pricing: how billing works ===== #}
 <section class="o-band -deep o-billing" aria-labelledby="billing-title">
   {{ intro('billing-title', T.billing_title, None) }}
   <dl class="o-billing__list">
@@ -79,7 +76,7 @@
   </dl>
 </section>
 
-<!-- ===== Pricing: FAQ (the Billing tab of the FAQ page) ===== -->
+{# ===== Pricing: FAQ (the Billing tab of the FAQ page) ===== #}
 {{ faq('pricing-faq', T.faq, [['', faq_themes[2][1]]]) }}
 
 {{ closing(photo='band-closing-info') }}

@@ -1,18 +1,18 @@
 <!-- meta
 title: Pricing | Restore Vitality Health
-description: Every Restore Vitality Health price in one place, from $96 per 4 weeks. One price per billing period covers your provider review, medication if prescribed, and support.
+description: Every Restore Vitality Health price in one place, from {{ P.all.min }} per 4 weeks. One price per billing period covers your provider review, medication if prescribed, and support.
 -->
 {%- set T = {
   'title': '**Pricing**',
   'line': 'One price for each billing period, shown before you start, for every program we offer.',
   'from': 'From',
   'cards': [
-    {'key': 'men', 'pill': "Men's health", 'name': "Men's **health**", 'blurb': 'Seven treatments for erectile dysfunction, as tablets or liposomal vials.', 'price': '$96', 'period': 'per 4 weeks', 'cta': "See men's treatments", 'href': 'mens-health.html',
-     'programs': ['Erectile dysfunction, $96 to $119 per 4 weeks']},
-    {'key': 'women', 'pill': "Women's health", 'name': "Women's **health**", 'blurb': 'Menopause care, with hormone and non-hormonal options.', 'price': '$237', 'period': 'per 12 weeks', 'cta': "See women's treatments", 'href': 'womens-health.html',
-     'programs': ['Menopause hormone therapy, $237 per 12 weeks', 'Non-hormonal option, $237 per 12 weeks']},
-    {'key': 'shared', 'pill': 'Shared', 'name': '**Shared**', 'blurb': 'Weight loss, GLP-1 microdosing and longevity, for men and women.', 'price': '$145', 'period': 'per 4 weeks', 'cta': 'See shared treatments', 'href': 'shared-treatments.html',
-     'programs': ['Medical weight loss, $249 to $339 per 4 weeks', 'GLP-1 microdosing, $179 per 4 weeks', 'Longevity, $145 to $229 per 4 weeks']}],
+    {'key': 'men', 'pill': "Men's health", 'name': "Men's **health**", 'blurb': 'Seven treatments for erectile dysfunction, as tablets or liposomal vials.', 'price': P.ed.min, 'period': 'per 4 weeks', 'cta': "See men's treatments", 'href': 'mens-health.html',
+     'programs': ['Erectile dysfunction, ' ~ P.ed.min ~ ' to ' ~ P.ed.max ~ ' per 4 weeks']},
+    {'key': 'women', 'pill': "Women's health", 'name': "Women's **health**", 'blurb': 'Menopause care, with hormone and non-hormonal options.', 'price': P.menopause.min, 'period': 'per 12 weeks', 'cta': "See women's treatments", 'href': 'womens-health.html',
+     'programs': ['Menopause hormone therapy, ' ~ P.menopause.min ~ ' per 12 weeks', 'Non-hormonal option, ' ~ P.menopause.min ~ ' per 12 weeks']},
+    {'key': 'shared', 'pill': 'Shared', 'name': '**Shared**', 'blurb': 'Weight loss, GLP-1 microdosing and longevity, for men and women.', 'price': P.shared.min, 'period': 'per 4 weeks', 'cta': 'See shared treatments', 'href': 'shared-treatments.html',
+     'programs': ['Medical weight loss, ' ~ P.weight.min ~ ' to ' ~ P.weight.max ~ ' per 4 weeks', 'GLP-1 microdosing, ' ~ P.micro.min ~ ' per 4 weeks', 'Longevity, ' ~ P.longevity.min ~ ' to ' ~ P.longevity.max ~ ' per 4 weeks']}],
   'includes': 'Every plan includes',
   'include_items': ['Review by a provider licensed in your state', 'Your medication, if your provider prescribes it', 'Online support through My portal'],
   'covers_title': 'What your price **covers**',
@@ -28,11 +28,11 @@ description: Every Restore Vitality Health price in one place, from $96 per 4 we
   'compare_title': 'Compare **programs**',
   'cols': ['Program', 'Group', 'Forms', 'Billed every', 'From'],
   'rows': [
-    ['Erectile dysfunction', "Men's health", 'Tablet, liposomal vial', '4 weeks', '$96', 'mens-health.html'],
-    ['Menopause care', "Women's health", 'Cream, patch, tablet', '12 weeks', '$237', 'womens-health.html'],
-    ['Medical weight loss', 'Shared', 'Tablet, weekly injection', '4 weeks', '$249', 'shared-treatments.html'],
-    ['GLP-1 microdosing', 'Shared', 'Weekly injection', '4 weeks', '$179', 'shared-treatments.html'],
-    ['Longevity', 'Shared', 'Injection, nasal spray, liposomal', '4 weeks', '$145', 'shared-treatments.html']],
+    ['Erectile dysfunction', "Men's health", 'Tablet, liposomal vial', '4 weeks', P.ed.min, 'mens-health.html'],
+    ['Menopause care', "Women's health", 'Cream, patch, tablet', '12 weeks', P.menopause.min, 'womens-health.html'],
+    ['Medical weight loss', 'Shared', 'Tablet, weekly injection', '4 weeks', P.weight.min, 'shared-treatments.html'],
+    ['GLP-1 microdosing', 'Shared', 'Weekly injection', '4 weeks', P.micro.min, 'shared-treatments.html'],
+    ['Longevity', 'Shared', 'Injection, nasal spray, liposomal', '4 weeks', P.longevity.min, 'shared-treatments.html']],
   'see': 'See treatments',
   'caption': 'Restore Vitality Health programs compared by group, forms, billing period and starting price',
   'faq': 'Billing **questions**'

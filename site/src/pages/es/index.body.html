@@ -4,13 +4,13 @@ description: Programas con receta para hombres y mujeres en la mediana edad: sal
 -->
 <div class="t-home">
 
-<!-- ===== Home: hero (approved prototype) ===== -->
-{#- hero and stage sizes: as in the English page (final leftovers, 11 Nov) -#}
+{# ===== Home: hero ===== #}
+{#- hero and stage sizes: as in the English page -#}
 <section class="o-homeHero -sky" aria-labelledby="home-hero-title" data-hero>
   <div class="o-homeHero__stage" data-header-theme="light" data-hero-stage>
     <div class="o-homeHero__frame" data-hero-frame>
       <div class="o-homeHero__settle">
-        {%- if photo is defined %}{{ photo('hero', '(max-aspect-ratio: 151/100) 160vh, 112vw', cls='o-homeHero__img', lazy=False) }}{%- else %}<picture><source media="(max-aspect-ratio: 2/3)" type="image/webp" srcset="{{ ROOT }}assets/images/photo/hero-phone-640.webp 640w, {{ ROOT }}assets/images/photo/hero-phone-960.webp 960w" sizes="100vw"><img class="o-homeHero__img" src="{{ ROOT }}assets/images/photo/hero-1600.webp" srcset="{{ ROOT }}assets/images/photo/hero-960.webp 960w, {{ ROOT }}assets/images/photo/hero-1280.webp 1280w, {{ ROOT }}assets/images/photo/hero-1600.webp 1600w, {{ ROOT }}assets/images/photo/hero-2400.webp 2400w" sizes="100vw" width="2400" height="1592" alt="Una pareja mayor sentada en un banco de una terraza de piedra, mirando el mar" fetchpriority="high" data-hero-img></picture>{%- endif %}
+        {{ photo_html('hero', '(max-aspect-ratio: 151/100) 160vh, 112vw', cls='o-homeHero__img', lazy=False) }}
       </div>
     </div>
     <div class="o-homeHero__content">
@@ -21,14 +21,14 @@ description: Programas con receta para hombres y mujeres en la mediana edad: sal
       <div class="o-homeHero__leadMask"><p class="o-homeHero__lead">Atención con receta para hombres y mujeres en la mediana edad: salud sexual, menopausia, pérdida de peso y longevidad, revisada en línea por un profesional con licencia en su estado.</p></div>
       <div class="o-homeHero__actionsMask"><div class="o-homeHero__actions">
       {{ button('Encontrar su programa', 'quiz.html') }}
-      <p class="a-chip -fact">Planes desde $96 cada 4 semanas</p>
+      <p class="a-chip -fact">Planes desde {{ P.all.min }} cada 4 semanas</p>
       </div></div>
       <p class="o-homeHero__cue" aria-hidden="true">Desplácese para descubrir</p>
     </div>
   </div>
 </section>
 
-<!-- ===== Home: treatments rail ===== -->
+{# ===== Home: treatments rail ===== #}
 <section class="o-treatments" aria-labelledby="treatments-title">
   <h2 class="sr-only" id="treatments-title">{{ S.treatments_h }}</h2>
   <div class="m-tabs" role="tablist" aria-labelledby="treatments-title" data-tabs>
@@ -46,13 +46,12 @@ description: Programas con receta para hombres y mujeres en la mediana edad: sal
   {{ safety('o-treatments__safety') }}
 </section>
 
-<!-- ===== Home: credibility row ===== -->
+{# ===== Home: credibility row ===== #}
 {{ cred() }}
 
-<!-- ===== Home: how it works ===== -->
+{# ===== Home: how it works ===== #}
 {%- macro step_photo(slug, sizes, cls) -%}
-{%- if photo is defined -%}{{ photo('step-' ~ slug, sizes, cls=cls, lazy=True) }}
-{%- else -%}<img class="{{ cls }}" src="{{ ROOT }}assets/images/photo/step-{{ slug }}-960.webp" srcset="{{ ROOT }}assets/images/photo/step-{{ slug }}-640.webp 640w, {{ ROOT }}assets/images/photo/step-{{ slug }}-960.webp 960w" sizes="{{ sizes }}" alt="" loading="lazy" decoding="async">{%- endif -%}
+{{ photo_html('step-' ~ slug, sizes, cls=cls, lazy=True) }}
 {%- endmacro %}
 {%- set how_steps = [
       ('consult', 'Consulta', 'Cuéntenos **sobre usted**', 'Elija un programa y complete un breve formulario en línea sobre su salud y sus metas. Un profesional con licencia lo revisa por video, por teléfono o por mensaje.'),
@@ -99,34 +98,30 @@ description: Programas con receta para hombres y mujeres en la mediana edad: sal
   </div>
 </section>
 
-<!-- ===== Home: quiz entry band ===== -->
+{# ===== Home: quiz entry band ===== #}
 <section class="o-quizBand" aria-labelledby="start-title" data-sticky-stop>
-  <div class="o-quizBand__media" aria-hidden="true">{%- if photo is defined %}{{ photo('band-quiz', '100vw', cls='o-quizBand__photo') }}{%- else %}<img class="o-quizBand__photo" src="{{ ROOT }}assets/images/photo/band-quiz-1600.webp" srcset="{{ ROOT }}assets/images/photo/band-quiz-960.webp 960w, {{ ROOT }}assets/images/photo/band-quiz-1600.webp 1600w, {{ ROOT }}assets/images/photo/band-quiz-2400.webp 2400w" sizes="100vw" alt="" loading="lazy" decoding="async">{%- endif %}</div>
+  <div class="o-quizBand__media" aria-hidden="true">{{ photo_html('band-quiz', '100vw', cls='o-quizBand__photo') }}</div>
   <div class="o-quizBand__panel">
     <h2 class="o-quizBand__title" id="start-title">{{ '¿Por dónde **quiere empezar?**'|hl }}</h2>
     <ul class="o-quizBand__routes">
-      <!-- clean-up (10 Nov): the price chips are hidden on home (.t-home), the pricing cards below show the same facts -->
-      <li><a class="o-quizBand__route -mens" href="mens-health.html"><span>{{ "Salud **masculina**"|hl }}</span><span class="a-chip">Desde $96 cada 4 semanas</span><svg class="a-svg o-quizBand__arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
-      <li><a class="o-quizBand__route -womens" href="womens-health.html"><span>{{ "Salud **femenina**"|hl }}</span><span class="a-chip">Desde $237 cada 12 semanas</span><svg class="a-svg o-quizBand__arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
-      <li><a class="o-quizBand__route -shared" href="shared-treatments.html"><span>{{ '**Para todos**'|hl }}</span><span class="a-chip">Desde $145 cada 4 semanas</span><svg class="a-svg o-quizBand__arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+      {# clean-up: the price chips are hidden on home (.t-home), the pricing cards below show the same facts #}
+      <li><a class="o-quizBand__route -mens" href="mens-health.html"><span>{{ "Salud **masculina**"|hl }}</span><span class="a-chip">Desde {{ P.ed.min }} cada 4 semanas</span><svg class="a-svg o-quizBand__arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+      <li><a class="o-quizBand__route -womens" href="womens-health.html"><span>{{ "Salud **femenina**"|hl }}</span><span class="a-chip">Desde {{ P.menopause.min }} cada 12 semanas</span><svg class="a-svg o-quizBand__arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+      <li><a class="o-quizBand__route -shared" href="shared-treatments.html"><span>{{ '**Para todos**'|hl }}</span><span class="a-chip">Desde {{ P.shared.min }} cada 4 semanas</span><svg class="a-svg o-quizBand__arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
     </ul>
     <p class="o-quizBand__more">{{ text_link('¿No está seguro? Responda dos preguntas', 'quiz.html') }}</p>
   </div>
 </section>
 
-<!-- ===== Home: historias de pacientes (marcador hasta que lleguen reseñas reales; ver la versión en inglés) ===== -->
-<section class="o-band -tint o-stories" aria-labelledby="stories-title" data-header-theme="light">
-  {{ intro('stories-title', 'Historias de **pacientes**', 'Abrimos en octubre de 2026, y aquí compartiremos historias reales de nuestros pacientes a medida que lleguen. Mientras tanto, conozca a las dos personas que fundaron Restore Vitality Health y por qué lo hicieron.', cls='-flush') }}
-  <p class="o-stories__link">{{ text_link('Conozca a los fundadores', 'about.html') }}</p>
-</section>
+{% include "partials/stories.html" %}
 
-<!-- ===== Home: pricing tease ===== -->
+{# ===== Home: pricing tease ===== #}
 <section class="o-band -light o-pricing" aria-labelledby="pricing-title" data-header-theme="light">
   {{ intro('pricing-title', 'Precios claros, **sin sorpresas**', 'Cada programa tiene un precio por periodo de cobro, visible antes de empezar. Incluye la revisión de su profesional, su medicamento si se lo recetan y apoyo en línea.') }}
   {%- set cards = [
-    ('men', 'Salud masculina', 'Salud **masculina**', 'Siete tratamientos para la disfunción eréctil, en tabletas o viales liposomales.', '$96', 'cada 4 semanas', 'Ver tratamientos', 'mens-health.html'),
-    ('women', 'Salud femenina', 'Salud **femenina**', 'Atención para la menopausia, con opciones hormonales y no hormonales.', '$237', 'cada 12 semanas', 'Ver tratamientos', 'womens-health.html'),
-    ('shared', 'Para todos', '**Para todos**', 'Pérdida de peso, microdosis de GLP-1 y longevidad, para hombres y mujeres.', '$145', 'cada 4 semanas', 'Ver tratamientos', 'shared-treatments.html')] %}
+    ('men', 'Salud masculina', 'Salud **masculina**', 'Siete tratamientos para la disfunción eréctil, en tabletas o viales liposomales.', P.ed.min, 'cada 4 semanas', 'Ver tratamientos', 'mens-health.html'),
+    ('women', 'Salud femenina', 'Salud **femenina**', 'Atención para la menopausia, con opciones hormonales y no hormonales.', P.menopause.min, 'cada 12 semanas', 'Ver tratamientos', 'womens-health.html'),
+    ('shared', 'Para todos', '**Para todos**', 'Pérdida de peso, microdosis de GLP-1 y longevidad, para hombres y mujeres.', P.shared.min, 'cada 4 semanas', 'Ver tratamientos', 'shared-treatments.html')] %}
   <div class="o-pricing__tabs" role="tablist" aria-labelledby="pricing-title" data-tabs data-tabs-class="is-current" hidden>
     {%- for key, pill, name, blurb, price, period, cta, href in cards %}
     <button class="o-pricing__tab" type="button" role="tab" id="price-tab-{{ key }}" aria-controls="price-{{ key }}" aria-selected="{{ 'true' if loop.first else 'false' }}">{{ pill }}</button>
@@ -153,19 +148,18 @@ description: Programas con receta para hombres y mujeres en la mediana edad: sal
   <p class="o-pricing__more">{{ text_link('Ver todos los precios', 'pricing.html') }}</p>
 </section>
 
-<!-- ===== Home: newsletter (the resources rail waits for articles) ===== -->
-<!-- Placed between the two light bands (pricing, FAQ), so cream never touches cream (spec 2b). Clean-up (10 Nov): a solid
-     plum band; its photo repeated the closing band's treatment two bands later (design/homepage-cleanup.md, 6). -->
+{# ===== Home: newsletter (the resources rail waits for articles) ===== #}
+{# Placed between the two light bands (pricing, FAQ), so cream never touches cream. #}
 <section class="o-band -plum o-newsletter" aria-labelledby="newsletter-title">
   {{ newsletter('newsletter') }}
 </section>
 
-<!-- ===== Home: FAQ tease ===== -->
+{# ===== Home: FAQ tease ===== #}
 {%- set tease = [] %}
 {%- for name, items in faq_themes %}{% set _ = tease.append([name, items[:4]]) %}{% endfor %}
 {{ faq('home-faq', 'Preguntas **frecuentes**', tease, more=('Ver todas las preguntas', 'faq.html')) }}
 
-<!-- ===== Closing CTA band ===== -->
+{# ===== Closing CTA band ===== #}
 {{ closing(photo='band-closing-home') }}
 
 </div>

@@ -1,15 +1,13 @@
 /* ==========================================================================
    Restore Vitality Health: global stylesheet
-   Loaded by every page, before assets/global.js. One file for the whole site: tokens, reset, type,
-   atoms, chrome (header, menu, footer), home sections in page order, inner-page sections, then the
-   reduced-motion block. Tokens are pasted from design/tokens.css; change both files together.
-   Built from the approved hero prototype (prototype/assets/global.css); the hero rules are unchanged.
+   Loaded by every page, before assets/global.js. One file for the whole site: tokens, reset, type, atoms,
+   chrome (header, menu, footer), home sections in page order, inner-page sections, then the reduced-motion
+   block.
    ========================================================================== */
 
 /* ===== Fonts ===== */
-/* Display slot "RVH Display": the foundry's TRIAL Carbona variable file (Varun, design/choices.md, 2026-11-10;
-   this overrides item 1 of design/handover.md). It maps only 66 characters (A to Z, a to z, 0 to 9, space,
-   comma, hyphen, full stop), so $ ' ? ! : % and every Spanish accent fall back to Albert Sans in the stack.
+/* Display slot "RVH Display": the foundry's TRIAL Carbona variable file. It maps only 66 characters (A to Z, a to z, 0 to 9, space,
+   comma, hyphen, full stop), so $ ' ? !: % and every Spanish accent fall back to Albert Sans in the stack.
    Before launch, swap this src for the licensed Carbona WOFF2 and nothing else changes.
    Two quirks of this file, fitted here so nothing else has to know about them:
    1. Its wght axis runs 32 to 190 (ExtraLight 32, Light 54, Regular 80, Medium 100, SemiBold 120, Bold 142),
@@ -19,29 +17,30 @@
    font-weight 100 900 stops the browser synthesising bold on top. */
 @font-face { font-family: "RVH Display"; font-style: normal; font-weight: 100 900; font-display: swap;
   src: url("fonts/CarbonaVariableTest-Regular.otf") format("opentype"); }
-/* Albert Sans (SIL OFL): fallback for the characters the trial lacks, and the body face. Loaded from Google's
-   font CDN as in the prototype; self-hosting needs the files downloaded (design/handover.md, decision 4). */
+/* Albert Sans (SIL Open Font License), self-hosted: the body face, and the fallback for the characters the
+   display font lacks. Static WOFF2 files, one per weight, Latin subset (which covers Spanish). Static on
+   purpose: the "wght" variation setting further down is tuned to the display font's axis. */
 @font-face { font-family: "Albert Sans"; font-style: normal; font-weight: 300; font-display: swap;
-  src: url("https://fonts.gstatic.com/s/albertsans/v4/i7dZIFdwYjGaAMFtZd_QA3xXSKZqhr-TenSH9ZP_rA.ttf") format("truetype"); }
+  src: url("fonts/AlbertSans-300-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 @font-face { font-family: "Albert Sans"; font-style: normal; font-weight: 400; font-display: swap;
-  src: url("https://fonts.gstatic.com/s/albertsans/v4/i7dZIFdwYjGaAMFtZd_QA3xXSKZqhr-TenSHq5P_rA.ttf") format("truetype"); }
+  src: url("fonts/AlbertSans-400-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 @font-face { font-family: "Albert Sans"; font-style: normal; font-weight: 500; font-display: swap;
-  src: url("https://fonts.gstatic.com/s/albertsans/v4/i7dZIFdwYjGaAMFtZd_QA3xXSKZqhr-TenSHmZP_rA.ttf") format("truetype"); }
+  src: url("fonts/AlbertSans-500-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 @font-face { font-family: "Albert Sans"; font-style: normal; font-weight: 600; font-display: swap;
-  src: url("https://fonts.gstatic.com/s/albertsans/v4/i7dZIFdwYjGaAMFtZd_QA3xXSKZqhr-TenSHdZT_rA.ttf") format("truetype"); }
+  src: url("fonts/AlbertSans-600-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 
 /* ===== Tokens ===== */
 :root {
   /* ---- colour: client palette (requirements form) ---- */
   --c-plum: #4A2E3D;          /* main dark ground, text on light; cream on it 10.50:1, gold on it 5.34:1 */
   --c-plum-deep: #2E1B26;     /* shade of plum for scrims, haze and the footer; cream on it 14.12:1, gold 7.18:1 */
-  --c-plum-lift: #573B4A;     /* a step lighter than plum: the body of the drawn figures (pass 8c), cream at 7% over plum */
+  --c-plum-lift: #573B4A;     /* a step lighter than plum: the body of the drawn figures, cream at 7% over plum */
   --c-gold: #D9A441;          /* accent: CTA fill on plum (plum text 5.34:1), focus ring, veins, chips on dark. Never text on cream (1.97:1) */
   --c-gold-ink: #8A5F14;      /* gold for small text on cream only; 4.93:1 on cream */
   --c-cream: #F5EFE6;         /* main light ground, text on dark; plum on it 10.50:1, charcoal 10.61:1 */
   --c-charcoal: #3A3530;      /* body text on cream; 10.61:1 */
-  --c-sage: #6B8F71;          /* quiet tint only (ruling 8): fills and large shapes; 3.17:1 on cream, never body text */
-  --c-terracotta: #C97B5C;    /* quiet tint only (ruling 8); 2.84:1 on cream, never text */
+  --c-sage: #6B8F71;          /* quiet tint only: fills and large shapes; 3.17:1 on cream, never body text */
+  --c-terracotta: #C97B5C;    /* quiet tint only; 2.84:1 on cream, never text */
   --c-text-muted-dark: rgba(245, 239, 230, .75);  /* muted cream on plum: 6.68:1 */
   --c-text-muted-light: rgba(74, 46, 61, .75);    /* muted plum on cream: 5.17:1 */
   --c-hairline-dark: rgba(245, 239, 230, .28);
@@ -51,7 +50,7 @@
 
   /* ---- type ---- */
   /* One display token, the "RVH Display" @font-face (trial Carbona for now, see Fonts). */
-  --font-display: "RVH Display", "Albert Sans", sans-serif;  /* trial Carbona, then Albert Sans for missing glyphs (choices.md) */
+  --font-display: "RVH Display", "Albert Sans", sans-serif;  /* trial Carbona, then Albert Sans for missing glyphs */
   /* Body is Albert Sans (was the display family). The trial Carbona has no apostrophe, colon, question mark,
      dollar sign or Spanish accent, so running text in it would switch fonts mid-word in every paragraph. */
   --font-body: "Albert Sans", sans-serif;
@@ -67,8 +66,6 @@
   --wv-bold: 120;
 
   /* sizes: phone value first, desktop (1025+) second; rem with 1rem = 10px at 1440 */
-  /* Site standard (10 Nov, from the homepage clean-up): the home hero is the only display size; inner pages open on
-     one page-title size; every band heading is one H2; one tier under it. design/site-standard.md */
   --fs-display: clamp(4.4rem, 7.6vw, 11rem);  /* home hero only; the hero itself sizes off its column in cqi */
   --fs-h1: clamp(4rem, 4.45vw, 6.4rem);       /* inner page titles (banner, contact, reading, quiz, 404): 40 / 64 */
   --fs-h2: clamp(3.2rem, 3.34vw, 4.8rem);     /* every band heading: 32 at 390, 48 at 1440 */
@@ -86,29 +83,29 @@
   --lh-body: 1.5;
   --lh-ui: 1.2;
 
-  --ls-display: -.02em;   /* The Protocole's tracking on large caps */
+  --ls-display: -.02em;   /* tracking on large caps */
   --ls-label: .08em;      /* small caps labels and chips */
-  --ws-caps: .06em;       /* word spacing on capital headlines (Varun) */
+  --ws-caps: .06em;       /* word spacing on capital headlines */
 
   /* ---- space ---- */
-  --gutter: clamp(1.6rem, 1.67vw, 2.4rem);     /* 16 at 390, 24 at 1440 (The Protocole: no container, 24px gutter) */
+  --gutter: clamp(1.6rem, 1.67vw, 2.4rem);     /* 16 at 390, 24 at 1440 */
   --space-section: clamp(8rem, 8.33vw, 12rem);  /* band padding top and bottom */
-  --space-intro: clamp(2.4rem, 2.8vw, 4rem);    /* heading to paragraph in a section intro (Margaux) */
-  --space-content: clamp(4rem, 4.2vw, 6rem);    /* intro to content (Margaux) */
+  --space-intro: clamp(2.4rem, 2.8vw, 4rem);    /* heading to paragraph in a section intro */
+  --space-content: clamp(4rem, 4.2vw, 6rem);    /* intro to content */
   --header-h: clamp(6.4rem, 5.56vw, 8rem);      /* 64 at 390, 80 at 1440: under a tenth of a 900px screen */
 
   /* ---- radii: pills for controls, square for surfaces ---- */
   --r-pill: 99rem;   /* buttons, nav pill, language toggle */
-  --r-chip: 3rem;    /* chips (Varun) */
-  --r-surface: 0;    /* cards, media, panels (The Protocole's square system) */
+  --r-chip: 3rem;    /* chips */
+  --r-surface: 0;    /* cards, media, panels (square system) */
 
   /* ---- motion ---- */
   --ease-out-long: cubic-bezier(.16, 1, .3, 1);   /* reveals and the hero load */
   --ease-in-out: cubic-bezier(.65, 0, .35, 1);     /* drawer, sweeps */
-  --ease-ui: cubic-bezier(0, 0, .2, 1);            /* small state changes (The Protocole's hover curve) */
+  --ease-ui: cubic-bezier(0, 0, .2, 1);            /* small state changes (hover curve) */
   --d-ui: .3s;
-  --d-hover-long: 1s;      /* button label breathe and sheen (Varun) */
-  --d-arrow: .4s;          /* button arrow nudge (Varun) */
+  --d-hover-long: 1s;      /* button label breathe and sheen */
+  --d-arrow: .4s;          /* button arrow nudge */
   --d-reveal: 1.4s;
   --d-hero: 2.4s;
   --d-sweep: 3.6s;
@@ -141,8 +138,6 @@ p { text-wrap: pretty; }
 .sr-only { position: absolute !important; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 .a-svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 
-/* Past the 1440 canvas the root grows with the viewport, capped at the 1920 size (13.33px),
-   so the approved layout scales evenly on large monitors. */
 @media (min-width: 1441px) {
   html { font-size: min(.6944vw, 13.33px); }
 }
@@ -158,7 +153,7 @@ p { text-wrap: pretty; }
   transform: translateY(-200%); transition: transform var(--d-ui) var(--ease-ui); }
 .a-skipLink:focus-visible { transform: none; }
 
-/* ---- buttons (Varun: pills, sentence case, arrow, quiet hover) ---- */
+/* ---- buttons (pills, sentence case, arrow, quiet hover) ---- */
 .a-button { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 1rem;
   min-height: 4.8rem; padding: 0 2.6rem; overflow: hidden;
   border: 1px solid transparent; border-radius: var(--r-pill);
@@ -185,7 +180,7 @@ p { text-wrap: pretty; }
   .a-button.-small:hover { margin: 0 -.6rem; padding-left: 2.6rem; padding-right: 2.6rem; }
 }
 
-/* ---- fact chip (Varun: outlined, under the copy) ---- */
+/* ---- fact chip (outlined, under the copy) ---- */
 .a-chip { display: inline-flex; align-items: center; min-height: 3.2rem; padding: 0 1.4rem;
   border: 1px solid currentColor; border-radius: var(--r-chip);
   font-size: var(--fs-chip); font-weight: var(--fw-medium); --wght: var(--wv-medium); line-height: 1; letter-spacing: .02em; white-space: nowrap; }
@@ -204,14 +199,14 @@ p { text-wrap: pretty; }
 }
 
 /* ===== Header ===== */
-/* Quiet bar, logo centred (ruling 4). Transparent over the hero, frosted plum once the page
-   moves (The Protocole's translucent bar), plum-on-cream over light bands (.is-light, set by JS
+/* Quiet bar, logo centred. Transparent over the hero, frosted plum once the page
+   moves (translucent bar), plum-on-cream over light bands (.is-light, set by JS
    from [data-header-theme="light"] on a band). */
 .o-header { position: fixed; top: 0; left: 0; right: 0; z-index: 50;
   height: var(--header-h); color: var(--c-cream);
   transition: background-color .5s var(--ease-ui), color .5s var(--ease-ui), box-shadow .5s var(--ease-ui); }
 .o-header::before { content: ""; position: absolute; inset: 0; z-index: -1;
-  background: rgba(46, 27, 38, .93); -webkit-backdrop-filter: blur(24px); backdrop-filter: blur(24px);  /* .62 until pass 8c: headings read through it (critic 8c High 1) */
+  background: rgba(46, 27, 38, .93); -webkit-backdrop-filter: blur(24px); backdrop-filter: blur(24px);  /*.62 until headings read through it */
   box-shadow: inset 0 -1px 0 var(--c-hairline-dark);
   opacity: 0; transition: opacity .5s var(--ease-ui); }
 .o-header.is-scrolled::before { opacity: 1; }
@@ -288,7 +283,7 @@ p { text-wrap: pretty; }
 }
 
 /* ---- menu drawer ---- */
-/* Glass drawer from the side of the menu pill (The Protocole's drawer, mirrored left). */
+/* Glass drawer from the side of the menu pill (drawer, mirrored left). */
 .o-menu { position: fixed; inset: 0; z-index: 60; visibility: hidden; transition: visibility 0s linear .7s; }
 .o-menu.is-open { visibility: visible; transition-delay: 0s; }
 .o-menu__scrim { position: absolute; inset: 0; background: rgba(46, 27, 38, .45);
@@ -336,8 +331,7 @@ p { text-wrap: pretty; }
 /* ===== Home: hero ===== */
 /* Concept 1, the gold seam. The client's own "Restore" wordmark, magnified past the screen
    edges, is the hero media: faint cream letters with their gold veins kept bright, and one slow
-   light sweep along the veins on load. Headline block centred in the lower third (Sunspel hero,
-   The Protocole's bottom-anchored block). Scrim darkens only the centre (Varun). */
+   light sweep along the veins on load. Headline block centred in the lower third. Scrim darkens only the centre. */
 .o-homeHero { position: relative; display: flex; flex-direction: column; justify-content: flex-end; align-items: center;
   min-height: 100vh; padding: calc(var(--header-h) + 4rem) var(--gutter) 12rem; overflow: hidden;
   background: var(--c-plum); isolation: isolate; }
@@ -345,7 +339,7 @@ p { text-wrap: pretty; }
   .o-homeHero { min-height: 100svh; }
 }
 .o-homeHero__media { position: absolute; inset: 0; z-index: -3;
-  /* fades out under the header so no vein reads as a link underline (critic round 2, 1366 and 1920) */
+  /* fades out under the header so no vein reads as a link underline */
   -webkit-mask-image: linear-gradient(180deg, transparent 0, transparent calc(var(--header-h) - 1rem), #000 calc(var(--header-h) + 6rem));
   mask-image: linear-gradient(180deg, transparent 0, transparent calc(var(--header-h) - 1rem), #000 calc(var(--header-h) + 6rem)); }
 /* wordmark box: sized by width, positioned by its centre; values per breakpoint below */
@@ -360,12 +354,10 @@ p { text-wrap: pretty; }
 .o-homeHero__veins { opacity: .95;
   -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 38%, rgba(0, 0, 0, .52) 62%);
   mask-image: linear-gradient(180deg, #000 0%, #000 38%, rgba(0, 0, 0, .52) 62%); }
-/* The glint is a warm white-gold copy of the veins that runs down the R's stem, the longest seam
-   in the logo, once on load. Three mask layers intersect: a band travelling top to bottom (1), the
-   stem's column only, the first 7% of the wordmark's width (2), and a height stop (3). The stem
-   never sits under the text from 641 up; on phones it does, so there the stop is 40% of the
-   wordmark's height, above the headline's first row. Critic round 2: the earlier sideways sweep
-   turned the veins lemon yellow and crossed mostly empty plum. */
+/* The glint is a warm white-gold copy of the veins that runs down the R's stem, the longest seam in the logo,
+   once on load. Three mask layers intersect: a band travelling top to bottom (1), the stem's column only, the
+   first 7% of the wordmark's width (2), and a height stop (3). The stem never sits under the text from 641 up;
+   on phones it does, so there the stop is 40% of the wordmark's height, above the headline's first row. */
 .o-homeHero__glint { opacity: 0; filter: brightness(0) invert(1) sepia(.3);
   -webkit-mask-image: linear-gradient(180deg, transparent 30%, #000 50%, transparent 70%), linear-gradient(90deg, #000 0%, #000 6.2%, transparent 7%), linear-gradient(180deg, #000 0%, #000 var(--glint-fade, 28%), transparent var(--glint-stop, 40%));
   mask-image: linear-gradient(180deg, transparent 30%, #000 50%, transparent 70%), linear-gradient(90deg, #000 0%, #000 6.2%, transparent 7%), linear-gradient(180deg, #000 0%, #000 var(--glint-fade, 28%), transparent var(--glint-stop, 40%));
@@ -395,7 +387,7 @@ p { text-wrap: pretty; }
 .o-homeHero__pair { display: block; }
 .o-homeHero__row { display: block; overflow: hidden; padding: .06em 0 .04em; margin: -.06em 0 -.04em; }
 .o-homeHero__rowInner { display: block; white-space: nowrap; }
-/* Spanish rows run a letter longer ("SU PRÓXIMA"); sized so it holds one row at 390 (critic round 1) */
+/* Spanish rows run a letter longer ("SU PRÓXIMA"); sized so it holds one row at 390 */
 @media (max-width: 640px) {
   .o-homeHero__title:lang(es) { font-size: min(6.4rem, 14.4cqi); }
 }
@@ -470,7 +462,7 @@ p { text-wrap: pretty; }
 
 
 /* ===== Shared type ===== */
-/* Structural caps headings (spec 3): light 300 with bold 600 words marked <strong> (Varun's mix). */
+/* Structural caps headings: light 300 with bold 600 words marked <strong>. */
 .t-h2, .t-h3, .t-h4, .t-card { font-family: var(--font-display); font-weight: var(--fw-light); --wght: var(--wv-light); letter-spacing: var(--ls-display); word-spacing: var(--ws-caps); text-transform: uppercase; }
 .t-h2 { font-size: var(--fs-h2); line-height: var(--lh-heading); }
 .t-h3 { font-size: var(--fs-h3); line-height: var(--lh-heading); }
@@ -498,7 +490,7 @@ p { text-wrap: pretty; }
   .a-inline:hover { text-decoration-thickness: 2px; }
 }
 
-/* ---- buttons on light grounds: plum with a cream label (spec 4), 10.50:1 ---- */
+/* ---- buttons on light grounds: plum with a cream label, 10.50:1 ---- */
 .a-button.-plum { background: var(--c-plum); color: var(--c-cream); }
 .a-button.-block { width: 100%; }
 @media (hover: hover) and (any-pointer: fine) {
@@ -511,7 +503,7 @@ p { text-wrap: pretty; }
 .a-chip.-price { color: var(--c-cream); }
 
 /* ===== Bands ===== */
-/* Full-bleed grounds with hard cuts (The Protocole). Light bands set data-header-theme="light". */
+/* Full-bleed grounds with hard cuts. Light bands set data-header-theme="light". */
 .o-band { position: relative; padding: var(--space-section) var(--gutter); }
 .o-band.-plum { background: var(--c-plum); color: var(--c-cream); }
 .o-band.-deep { background: var(--c-plum-deep); color: var(--c-cream); }
@@ -519,13 +511,13 @@ p { text-wrap: pretty; }
 .o-band.-tint { background: color-mix(in srgb, var(--c-plum) 5%, var(--c-cream)); color: var(--c-charcoal); }
 .-light .t-h2, .-light .t-h3, .-light .t-h4, .-light .t-card, .-tint .t-h2, .-tint .t-h3, .o-steps .t-h2 { color: var(--c-plum); }
 
-/* ---- section intro (Margaux): centred heading, one paragraph, then the content ---- */
+/* ---- section intro: centred heading, one paragraph, then the content ---- */
 .m-intro { display: flex; flex-direction: column; align-items: center; max-width: 96rem; margin: 0 auto var(--space-content); text-align: center; }
 .m-intro__text { max-width: 52ch; margin-top: var(--space-intro); }
 .m-intro.-flush { margin-bottom: 0; }
 .-light .m-intro__text, .-tint .m-intro__text, .o-steps .m-intro__text { color: var(--c-charcoal); }
 
-/* ---- word reveal for intro headings (spec 5): words rise 20px out of a 10px blur, 60ms apart ---- */
+/* ---- word reveal for intro headings: words rise 20px out of a 10px blur, 60ms apart ---- */
 .js [data-reveal] .m-word { display: inline-block; opacity: 0; filter: blur(10px); transform: translateY(2rem);
   transition: opacity 1s var(--ease-out-long), filter 1s var(--ease-out-long), transform 1s var(--ease-out-long);
   transition-delay: calc(var(--i, 0) * 60ms); }
@@ -534,11 +526,11 @@ p { text-wrap: pretty; }
 .js .is-inview [data-reveal-follow], .js [data-reveal-follow].is-inview { opacity: 1; }
 
 /* ===== Treatments rail ===== */
-/* The Protocole's shop rail: underline tabs over a rail that bleeds off the right edge; the tabs are the
+/* shop rail: underline tabs over a rail that bleeds off the right edge; the tabs are the
    heading. Ground starts at the hero haze's end tone (plum with plum-deep at 55%) and eases to plum over
-   240px, so the join under the hero shows no step (spec 2b). */
+   240px, so the join under the hero shows no step. */
 .o-treatments { padding: 4rem 0 6.7rem var(--gutter); overflow: hidden;
-  background: linear-gradient(180deg, #36202D 0, var(--c-plum) 24rem); color: var(--c-cream); }  /* #36202D: the hero's last row, sampled (critic round 1: 1px tone step) */
+  background: linear-gradient(180deg, #36202D 0, var(--c-plum) 24rem); color: var(--c-cream); }  /* #36202D: the hero's last row, sampled */
 .m-tabs { display: flex; gap: 2.4rem; margin-bottom: 3.2rem; padding-right: var(--gutter); overflow-x: auto; scrollbar-width: none; }
 .m-tabs::-webkit-scrollbar { display: none; }
 .m-tabs__tab { position: relative; flex: none; min-height: 4.4rem; padding: 0;
@@ -569,11 +561,11 @@ p { text-wrap: pretty; }
 .o-treatments__safety, .m-safety { max-width: 90ch; margin-top: 3.2rem; padding-right: var(--gutter); color: var(--c-text-muted-dark); font-size: var(--fs-small); }
 .-light .m-safety, .-tint .m-safety { color: var(--c-text-muted-light); }
 
-/* ---- treatment card (The Protocole): square, hairline, media first, caps title, price on a baseline ---- */
+/* ---- treatment card: square, hairline, media first, caps title, price on a baseline ---- */
 .m-card { position: relative; display: flex; flex-direction: column; color: var(--c-cream); }
 .m-card__media { position: relative; aspect-ratio: 4 / 5; overflow: hidden; border: 1px solid var(--c-hairline-dark); background: var(--c-plum); }
-.m-card__art { position: absolute; inset: 0; }  /* drawn media, tools/art.py (pass 8b; was two wordmark crops) */
-.m-card__title { min-height: 2.2em; margin-top: 2.4rem; }  /* two lines at line-height 1.1, so prices share a row (critic round 1) */
+.m-card__art { position: absolute; inset: 0; }  /* drawn media, tools/art.py */
+.m-card__title { min-height: 2.2em; margin-top: 2.4rem; }  /* two lines at line-height 1.1, so prices share a row */
 .m-card__title a { color: inherit; }
 .m-card__chips { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 1.2rem; }
 .m-card__text { min-height: 3em; margin-top: 1.2rem; color: var(--c-text-muted-dark); font-size: var(--fs-small); }  /* two lines at 1.5 */
@@ -581,7 +573,7 @@ p { text-wrap: pretty; }
 .m-card__amount { font-size: 2.4rem; font-weight: var(--fw-medium); --wght: var(--wv-medium); line-height: 1; letter-spacing: var(--ls-display); }
 .m-card__period { color: var(--c-text-muted-dark); font-size: 1.4rem; font-weight: var(--fw-medium); --wght: var(--wv-medium); letter-spacing: .02em; }
 .m-card__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1.2rem 2.4rem; margin-top: auto; padding-top: 2.4rem; }
-/* hover: the drawing's lines and tint come up (was a cross-fade to a lit crop, The Protocole's second frame) */
+/* hover: the drawing's lines and tint come up (was a cross-fade to a lit crop, second frame) */
 .m-card:focus-within .m-card__art { --art-line: .9; --art-tint-a: var(--art-tint-hi); }
 @media (hover: hover) and (any-pointer: fine) {
   .m-card:hover .m-card__art { --art-line: .9; --art-tint-a: var(--art-tint-hi); }
@@ -596,13 +588,13 @@ p { text-wrap: pretty; }
 }
 @media (min-width: 1025px) {
   .o-cardGrid { grid-template-columns: repeat(3, 1fr); }
-  /* Men's seven cards: four across, the last row of three centred (pass 8b; 3 + 3 + 1 left an orphan, final critic) */
+  /* Men's seven cards: four across, the last row of three centred */
   .o-cardGrid.-four { display: flex; flex-wrap: wrap; justify-content: center; }
   .o-cardGrid.-four > .m-card { width: calc((100% - 6rem) / 4); }
 }
 
 /* ===== Credibility row ===== */
-/* Plum-deep, hairline top, four true statements in equal columns; a marquee line on phones (spec 2b). */
+/* Plum-deep, hairline top, four true statements in equal columns; a marquee line on phones. */
 .o-cred { position: relative; overflow: hidden; border-top: 1px solid var(--c-hairline-dark); background: var(--c-plum-deep); color: var(--c-cream); }
 .o-cred__list { display: none; }
 .o-cred__item { padding: 0 2.4rem 0 0; }
@@ -618,15 +610,15 @@ p { text-wrap: pretty; }
   .o-cred__marquee { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
-  /* no marquee: the four statements stack, two up (critic round 1: the static line was cut off) */
+  /* no marquee: the four statements stack, two up */
   .o-cred__marquee { display: none; }
   .o-cred__list { display: grid; grid-template-columns: 1fr 1fr; gap: 2.4rem 1.6rem; padding: 3.2rem var(--gutter); }
   .o-cred__title { font-size: 1.4rem; }
 }
 
 /* ===== How it works ===== */
-/* Cream with Neko's fixed ground shift: cream, a gold-tinted cream at 42%, cream (spec 2b). */
-/* text colours set here, not by .-light, which would replace the gradient (critic round 1: cream on cream) */
+/* Cream with fixed ground shift: cream, a gold-tinted cream at 42%, cream. */
+/* text colours set here, not by .-light, which would replace the gradient */
 .o-steps { color: var(--c-charcoal); background: linear-gradient(180deg, var(--c-cream) 0%, color-mix(in srgb, var(--c-gold) 14%, var(--c-cream)) 42%, var(--c-cream) 100%); background-attachment: fixed; }
 .o-steps__list { display: grid; grid-template-columns: 1fr; gap: 4.8rem 2rem; max-width: 136rem; margin: 0 auto; }
 .m-step { display: flex; flex-direction: column; color: var(--c-charcoal); }
@@ -667,11 +659,9 @@ p { text-wrap: pretty; }
 }
 
 /* ===== Quiz entry band ===== */
-/* Plum with the wordmark's "R" bowl at the right; a frosted glass panel pinned left holding three routing
-   rows and the Sollis quiz row (spec 2b). */
 .o-quizBand { position: relative; display: flex; flex-direction: column; overflow: hidden; background: var(--c-plum); color: var(--c-cream); isolation: isolate; }
 /* the "Re" of the wordmark; from 1025 its R runs under the right of the glass panel, so the blur has veins to
-   show and the two halves read as one (critic round 1) */
+   show and the two halves read as one */
 .o-quizBand__media { position: relative; height: 26.5rem; overflow: hidden; }
 .o-quizBand__media img { position: absolute; top: 0; left: 0; width: auto; max-width: none; height: 100%;
   -webkit-mask-image: linear-gradient(90deg, #000 0, #000 70%, transparent 96%); mask-image: linear-gradient(90deg, #000 0, #000 70%, transparent 96%); }
@@ -681,7 +671,7 @@ p { text-wrap: pretty; }
 .o-quizBand__route { display: flex; flex-wrap: nowrap; align-items: center; justify-content: space-between; gap: 1.2rem 1.6rem; min-height: 8rem; padding: 1.6rem 0; border-bottom: 1px solid var(--c-hairline-dark);
   font-family: var(--font-display); font-size: 3.2rem; font-weight: var(--fw-light); --wght: var(--wv-light); line-height: 1; letter-spacing: var(--ls-display); text-transform: uppercase;
   transition: color var(--d-ui) var(--ease-ui); }
-/* one layout for all three rows: label left, chip right (final critic: Shared differed) */
+/* one layout for all three rows: label left, chip right (Shared differed) */
 .o-quizBand__route > span:first-child { flex: 1 1 0; min-width: 0; }
 .o-quizBand__route .a-chip { flex: none; max-width: 19rem; min-height: 0; padding: .7rem 1.2rem; color: var(--c-text-muted-dark); line-height: 1.25; text-transform: none; letter-spacing: .02em; white-space: normal; text-align: right; }
 .o-quizBand__route:focus-visible { color: var(--c-gold); }
@@ -701,8 +691,8 @@ p { text-wrap: pretty; }
   .o-quizBand__route { font-size: 4rem; min-height: 9.6rem; }
 }
 
-/* ---- quiz line (site standard, 10 Nov): the quiz entry is a text link, one of the four allowed CTA kinds. It replaces
-   the cream block with its own plum tile and chevron (a fifth treatment; homepage clean-up). quiz_row() renders it. ---- */
+/* ---- quiz line: the quiz entry is a text link, one of the four allowed CTA kinds. It replaces
+   the cream block with its own plum tile and chevron (a fifth treatment; homepage clean-up). quiz_row renders it. ---- */
 .m-quizLine { display: flex; justify-content: center; text-align: center; }
 /* inline, so a wrapped label (Spanish at 390) keeps its arrow beside the last word instead of at the far edge */
 .m-quizLine .a-textLink { display: inline; line-height: 1.6; text-wrap: balance; }
@@ -711,14 +701,13 @@ p { text-wrap: pretty; }
 .o-quizStrip { padding: 5.6rem var(--gutter); background: var(--c-plum); color: var(--c-cream); }
 
 /* ===== Pricing ===== */
-/* Sollis cards: subgrid rows so names, prices and lists align; colour is spent only on the group pill. */
+/* Cards: subgrid rows so names, prices and lists align; colour is spent only on the group pill. */
 .o-pricing__tabs { display: flex; justify-content: center; gap: 2.4rem; margin-bottom: 3.2rem; overflow-x: auto; scrollbar-width: none; }
 .o-pricing__tab { position: relative; flex: none; min-height: 4.4rem; color: var(--c-text-muted-light); font-family: var(--font-display); font-size: 1.5rem; font-weight: var(--fw-medium); --wght: var(--wv-medium); }
 .o-pricing__tab[aria-selected="true"] { color: var(--c-plum); font-weight: var(--fw-bold); --wght: var(--wv-bold); }
 .o-pricing__tab[aria-selected="true"]::after { content: ""; position: absolute; left: 0; right: 0; bottom: .4rem; height: 4px; background: var(--c-gold); }
 .o-pricing__grid { display: grid; grid-template-columns: 1fr; gap: 2rem; max-width: 136rem; margin: 0 auto; }
-/* the group colour is a 4px top rule (sage, terracotta, plum tints, spec 2b); the pill that restated the title went
-   (critic round 1, ruling A16) */
+/* the group colour is a 4px top rule; the pill that restated the title went */
 .m-priceCard { display: grid; grid-template-rows: subgrid; grid-row: span 4; gap: 0; padding: 3.2rem 2.4rem; border: 1px solid var(--c-hairline-light); border-top: 4px solid var(--c-plum); background: var(--c-cream); color: var(--c-charcoal); }
 .m-priceCard.-women { border-top-color: var(--c-terracotta); }
 .m-priceCard.-shared { border-top-color: var(--c-sage); }
@@ -732,7 +721,7 @@ p { text-wrap: pretty; }
 .m-priceCard__programs { margin-top: 2rem; }
 .m-priceCard__programs li { padding: 1rem 0; border-top: 1px solid var(--c-hairline-light); font-size: var(--fs-small); }
 .m-priceCard__action { margin-top: 2.4rem; }
-/* shown once under the cards (critic round 1: the same list three times) */
+/* shown once under the cards */
 .m-priceCard__includes { max-width: 136rem; margin: 3.2rem auto 0; padding: 2.4rem 0 0; border-top: 1px solid var(--c-hairline-light); color: var(--c-charcoal); }
 @media (min-width: 1025px) {
   .m-priceCard__includes { display: flex; align-items: center; gap: 4rem; }
@@ -744,7 +733,7 @@ p { text-wrap: pretty; }
 .m-priceCard__list li::before { content: ""; position: absolute; left: 0; top: 1.25rem; width: 1.2rem; height: 1.2rem; border-radius: 50%; background: var(--c-hairline-light); }
 .m-priceCard__list li::after { content: ""; position: absolute; left: .35rem; top: 1.55rem; width: .5rem; height: .3rem; border-left: 1.5px solid var(--c-plum); border-bottom: 1.5px solid var(--c-plum); transform: rotate(-45deg); }
 .o-pricing__more { display: flex; justify-content: center; margin-top: 4rem; color: var(--c-plum); }
-/* under 1024 the cards become tabs: one card at a time, instant swap (Sollis) */
+/* under 1024 the cards become tabs: one card at a time, instant swap */
 @media (max-width: 1024px) {
   .m-priceCard { grid-template-rows: none; grid-row: auto; }
   .js .m-priceCard:not(.is-current) { display: none; }
@@ -761,7 +750,7 @@ p { text-wrap: pretty; }
 .o-pricing__tabs[hidden] { display: none; }
 
 /* ===== FAQ ===== */
-/* The Protocole's split: heading column at the gutter, answers from 40% with pill tabs (used once a page). */
+/* split: heading column at the gutter, answers from 40% with pill tabs (used once a page). */
 .o-faq__layout { display: grid; grid-template-columns: 1fr; gap: 3.2rem; }
 /* the sideways-scrolling tabs must not widen the column (390 overflowed by 48px) */
 .o-faq__layout > * { min-width: 0; }
@@ -827,7 +816,7 @@ select.m-field__input { appearance: none; background-image: linear-gradient(45de
 .m-formStatus:focus { outline: none; }
 
 /* ===== Closing CTA band ===== */
-/* Varun's estimate band: centred stack, one button, the wordmark's veined "R" behind at 7% (spec 2b). */
+/* Estimate band: centred stack, one button, the wordmark's veined "R" behind at 7%. */
 .o-closing { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 42rem; overflow: hidden;
   padding: 8rem var(--gutter); background: var(--c-plum); color: var(--c-cream); text-align: center; isolation: isolate; }
 .o-closing__glyph { position: absolute; top: 50%; left: 50%; z-index: -1; width: auto; height: min(90%, 62.9rem); opacity: .07; transform: translate(-50%, -50%); }
@@ -839,16 +828,10 @@ select.m-field__input { appearance: none; background-image: linear-gradient(45de
 }
 
 /* ===== Footer ===== */
-/* Clean-up (10 Nov), rebuilt away from The Protocole's footer (text block left, columns right, legal paragraph,
-   brand image last, one dark ground). Footer content and V10's dark ground and contact-first order stay.
-   - Margaux: the footer sits one tonal step lighter than the band above (plum under the closing band's darker
-     veil); the lockup stands alone, small, first and centred, with clear air before the columns; caps-headed columns
-     on one pitch; gold is spent once (the email's underline); the bottom row is one line with a tick separator.
-   - Sollis: tones instead of lines. Two planes, plum for the index and plum-deep for the legal tier, and no hairline
-     inside the footer. Sollis's action-first column becomes RVH's contact column. (Plum, not plum-lift: the critic
-     counted five plum shades on the homepage; the footer now uses the two the bands use.)
-   - Neko: every part placed on one 12-column grid built from the page gutter.
-   Contrast: cream on plum 10.50:1, muted cream 6.68:1; on plum-deep 14.12:1 and 8.47:1. */
+/* Clean-up, rebuilt away from footer (text block left, columns right, legal paragraph, brand image last, one
+   dark ground). Footer content and V10's dark ground and contact-first order stay. Two planes, plum for the
+   index and plum-deep for the legal tier, and no hairline inside the footer. action-first column becomes RVH's
+   contact column. Contrast: cream on plum 10.50:1, muted cream 6.68:1; on plum-deep 14.12:1 and 8.47:1. */
 .o-footer { position: relative; color: var(--c-cream); }
 .o-footer__main { display: flex; flex-direction: column; align-items: center; padding: 8rem var(--gutter) 6.4rem; background: var(--c-plum); }
 .o-footer__mark { width: 16rem; }
@@ -879,7 +862,7 @@ select.m-field__input { appearance: none; background-image: linear-gradient(45de
   .o-footer__col:last-child { grid-column: auto; }
   .o-footer__bottom { flex-direction: row; flex-wrap: wrap; align-items: center; gap: .4rem 2.4rem; }
   .o-footer__bottom .m-langSwitch { margin: 0 .8rem 0 0; }
-  /* Margaux's tick between the copyright and Back to top */
+  /* tick between the copyright and Back to top */
   .o-footer__backTop { position: relative; padding-left: 2.4rem; margin-left: -2.4rem; }
   .o-footer__backTop::before { content: ""; position: absolute; left: 1.2rem; top: 50%; width: 1px; height: 1.2rem; background: var(--c-hairline-dark); transform: translateY(-50%); }
   .o-footer__credit { margin-left: auto; }
@@ -902,9 +885,7 @@ select.m-field__input { appearance: none; background-image: linear-gradient(45de
 }
 
 /* ===== Sticky mobile CTA ===== */
-/* Sollis floating pill, under 1025 only: a pass-through wrapper, the pill slides up past 200px of scroll and
-   hides while the closing band or the footer is on screen (spec 2b). */
-/* on a frosted plum strip with a hairline, so it reads as a bar, not a loose second pill over the cards (critic round 1) */
+/* on a frosted plum strip with a hairline, so it reads as a bar, not a loose second pill over the cards */
 .m-stickyCta { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; padding: 1.2rem var(--gutter) calc(1.2rem + env(safe-area-inset-bottom));
   border-top: 1px solid var(--c-hairline-dark); background: rgba(46, 27, 38, .86); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
   transform: translateY(110%); transition: transform var(--d-ui) var(--ease-ui); }
@@ -924,7 +905,7 @@ select.m-field__input { appearance: none; background-image: linear-gradient(45de
 .m-cookie { position: fixed; left: var(--gutter); right: var(--gutter); bottom: 1.6rem; z-index: 45; padding: 2rem; background: var(--c-cream); color: var(--c-charcoal); box-shadow: 0 1.6rem 4rem rgba(46, 27, 38, .35); }
 .m-cookie[hidden] { display: none; }
 .m-cookie__text { font-size: 1.5rem; }
-/* phones: a compact bar (critic round 1: it covered the hero lead and button); it also waits for the first scroll */
+/* phones: a compact bar; it also waits for the first scroll */
 @media (max-width: 640px) {
   .m-cookie { left: 0; right: 0; padding: 1.2rem var(--gutter); }
   .m-cookie__text { font-size: 1.3rem; line-height: 1.35; }
@@ -946,13 +927,12 @@ select.m-field__input { appearance: none; background-image: linear-gradient(45de
 }
 
 /* ===== Inner pages: compact banner ===== */
-/* Varun's inner banner: 520px plum band, a vein crop at the right, caps title light + bold, one line, no
-   breadcrumb (spec 2b). */
+/* 520px plum band, a vein crop at the right, caps title light + bold, one line, no breadcrumb. */
 .o-banner { position: relative; display: flex; flex-direction: column; justify-content: flex-end; min-height: 44rem; overflow: hidden;
   padding: calc(var(--header-h) + 6rem) var(--gutter) 5.6rem; background: var(--c-plum); color: var(--c-cream); isolation: isolate; }
 .o-banner__media { position: absolute; top: 0; right: 0; bottom: 0; z-index: -1; width: 100%; overflow: hidden; opacity: .6;
   /* three masks intersect: the left fade, transparent under the header (as the hero, so no vein reads as a link
-     underline), and a soft bottom edge instead of a cut through the letters (final critic) */
+     underline), and a soft bottom edge instead of a cut through the letters */
   -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 45%), linear-gradient(180deg, transparent 0, transparent calc(var(--header-h) + 1rem), #000 calc(var(--header-h) + 10rem), #000 70%, transparent 100%);
   mask-image: linear-gradient(90deg, transparent 0, #000 45%), linear-gradient(180deg, transparent 0, transparent calc(var(--header-h) + 1rem), #000 calc(var(--header-h) + 10rem), #000 70%, transparent 100%);
   -webkit-mask-composite: source-in; mask-composite: intersect; }
@@ -968,10 +948,9 @@ select.m-field__input { appearance: none; background-image: linear-gradient(45de
 .o-who .m-intro + .m-intro { margin-top: var(--space-section); }
 
 /* ===== Treatment page ===== */
-/* The Protocole PDP: media left, info column right, 832fr / 548fr, gap 10, padding 25 (spec 2b). */
 .o-product { display: grid; grid-template-columns: 1fr; gap: 1rem; padding: calc(var(--header-h) + 1rem) 1rem 1rem; background: var(--c-plum-deep); }
 .o-product__media { position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: var(--c-plum); }
-.o-product__art { position: absolute; inset: 0; }  /* drawn media (pass 8b; was a wordmark crop) */
+.o-product__art { position: absolute; inset: 0; }  /* drawn media */
 .o-product__info { display: flex; flex-direction: column; padding: 4rem 2.4rem; background: var(--c-cream); color: var(--c-charcoal); }
 .o-product__title { color: var(--c-plum); font-family: var(--font-display); font-size: clamp(3.2rem, 3.33vw, 4.8rem); font-weight: var(--fw-bold); --wght: var(--wv-bold); line-height: var(--lh-heading); letter-spacing: var(--ls-display); text-transform: uppercase; }
 .o-product__chips { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 1.6rem; }
@@ -981,6 +960,15 @@ select.m-field__input { appearance: none; background-image: linear-gradient(45de
 .o-product__text { margin-top: 2.4rem; }
 .o-product__cta { margin-top: 3.2rem; }
 .o-product__note { margin-top: 1.6rem; color: var(--c-text-muted-light); font-size: 1.5rem; }
+/* What to expect: the How it works steps, numbered, under the button */
+.o-product__expect { margin-top: 3.2rem; padding-top: 2.4rem; border-top: 1px solid var(--c-hairline-light); }
+.o-product__steps { display: grid; gap: 1rem; margin-top: 1.2rem; list-style: none; counter-reset: step; }
+.o-product__steps li { display: grid; grid-template-columns: 2.8rem minmax(0, 1fr); counter-increment: step; }
+.o-product__steps li::before { content: counter(step); color: var(--c-plum); font-weight: var(--fw-medium); --wght: var(--wv-medium); }
+.o-product__steps li > * { grid-column: 2; }
+.o-product__stepName { color: var(--c-plum); font-weight: var(--fw-medium); --wght: var(--wv-medium); }
+.o-product__stepLine { color: var(--c-text-muted-light); }
+.o-product__how { margin-top: 1.6rem; color: var(--c-plum); }
 .o-product__ingredients { margin-top: 3.2rem; padding-top: 2.4rem; border-top: 1px solid var(--c-hairline-light); }
 .o-product__ingLabel { color: var(--c-plum); font-family: var(--font-display); font-size: 1.3rem; font-weight: var(--fw-bold); --wght: var(--wv-bold); letter-spacing: var(--ls-label); text-transform: uppercase; }
 .o-product__ingList { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 1.2rem; }
@@ -989,10 +977,8 @@ select.m-field__input { appearance: none; background-image: linear-gradient(45de
 .o-product .a-chip.-meta { color: var(--c-text-muted-light); }
 @media (min-width: 1025px) {
   .o-product { grid-template-columns: 832fr 548fr; padding: calc(var(--header-h) + 2.5rem) 2.5rem 2.5rem; }
-  /* the tile spans the info column's full height; the drawing is vector, so it fills any height (pass 8b: the
+  /* the tile spans the info column's full height; the drawing is vector, so it fills any height (the
      840 x 629 wordmark crop had to sit at its own size) */
-  /* pass 8c (critic High 2): the tile stretched to the info column (about 1000px on long pages) and left the figure
-     low in an empty glow; it now holds one screen, sticky beside the info column, and the drawing is framed for it */
   .o-product__media { position: sticky; top: calc(var(--header-h) + 2.5rem); align-self: start; aspect-ratio: auto;
     height: min(76rem, calc(100vh - var(--header-h) - 5rem)); }
   .o-product__art { inset: 0; }
@@ -1025,7 +1011,7 @@ select.m-field__input { appearance: none; background-image: linear-gradient(45de
 .o-billing__row { display: grid; grid-template-columns: 1fr; gap: .8rem; padding: 2.8rem 0; border-bottom: 1px solid var(--c-hairline-dark); }
 .o-billing__term { font-family: var(--font-display); font-size: 2rem; font-weight: var(--fw-bold); --wght: var(--wv-bold); text-transform: uppercase; letter-spacing: var(--ls-display); color: var(--c-gold); }
 .o-billing__def { color: var(--c-cream); }
-.o-billing__def::first-letter { text-transform: uppercase; }  /* final critic: rows started in lower case */
+.o-billing__def::first-letter { text-transform: uppercase; }  /* rows started in lower case */
 @media (min-width: 1025px) {
   .o-billing__row { grid-template-columns: 32rem 1fr; gap: 4.8rem; }
 }
@@ -1070,7 +1056,7 @@ select.m-field__input { appearance: none; background-image: linear-gradient(45de
 .o-contact__intro { margin-top: -0.8rem; }
 @media (min-width: 1025px) {
   /* the header row sits on plum across both columns; otherwise its cream controls vanished over the cream form
-     column at the top of the page (ruling A2) */
+     column at the top of the page */
   .o-contact { grid-template-columns: 1fr 1fr; min-height: 100vh; padding-top: var(--header-h); }
   .o-contact__side { display: flex; align-items: center; padding: 6rem 4.8rem 8rem var(--gutter); }
   .o-contact__glass { width: 100%; max-width: 56rem; padding: 4.8rem 4rem; }
@@ -1152,7 +1138,6 @@ select.m-field__input { appearance: none; background-image: linear-gradient(45de
 /* ===== Inner pages: smaller parts ===== */
 /* ---- category quiz strip ---- */
 .o-quizStrip__inner { max-width: 72rem; margin: 0 auto; }
-/* ---- About blocks: one Margaux intro per band ---- */
 .o-aboutBlock__link { display: flex; justify-content: center; margin-top: 2.4rem; color: var(--c-plum); }
 /* ---- lists on dark bands (Pricing: not included) ---- */
 .-plum .m-listTitle, .-deep .m-listTitle { color: var(--c-gold); }
@@ -1180,10 +1165,10 @@ body:has(.t-quiz) .m-stickyCta, body:has(.t-contact) .m-stickyCta { display: non
    markup has a home in this file (Ready for WordPress) */
 .o-catGrid, .o-consider, .o-covers, .o-compare, .o-billing, .o-benefits, .o-safety, .o-who, .o-aboutBlock, .o-newsletter, .o-timeline, .o-faq, .o-pricing, .m-faqList { position: relative; }
 
-/* ==== PASS 8b (studio upgrade, 10 Nov): drawn media and the How it works seam ==== */
-/* The critic's 7.20 FAIL was media monotony: every slot was a crop of the one wordmark. These drawings come from
-   tools/art.py (inline SVG from the client's data), in concept 1's idiom: cream line figures on plum, mended by
-   gold seams. Strokes do not scale, so a line keeps its weight from a 330px card to a 900px tile. */
+/* ==== drawn media and the How it works seam ==== */
+/* These drawings come from tools/art.py (inline SVG from the client's data), in concept 1's idiom: cream line
+   figures on plum, mended by gold seams. Strokes do not scale, so a line keeps its weight from a 330px card to
+   a 900px tile. */
 
 /* ---- drawn media ---- */
 .b-art { display: block; width: 100%; height: 100%; overflow: visible; --art-line: .62; }
@@ -1197,10 +1182,8 @@ body:has(.t-quiz) .m-stickyCta, body:has(.t-contact) .m-stickyCta { display: non
 .b-art__dot { fill: var(--c-cream); fill-opacity: .6; }
 .b-art__dot.-faint { fill-opacity: .2; }
 .b-art__dose { fill: var(--c-gold); }
-/* program tints (ruling 8: sage and terracotta as quiet tints in large shapes only): a wide ring in the tint with
-   the faintest wash inside. A solid fill at 10% turned gold to mud brown on plum (first pass, 8b); alphas fitted by
-   eye so the three read as equally quiet */
-.b-art__tint { opacity: var(--art-tint-a); transition: opacity var(--d-ui) var(--ease-ui); }  /* pass 8c: a soft round, see below */
+/* program tints: a wide ring in the tint with the faintest wash inside. */
+.b-art__tint { opacity: var(--art-tint-a); transition: opacity var(--d-ui) var(--ease-ui); }  /* a soft round, see below */
 .b-art.-gold, .b-art .-gold { --art-tint: var(--c-gold); --art-tint-lo: .11; --art-tint-hi: .18; --art-tint-a: var(--art-tint-lo); }
 .b-art.-terracotta, .b-art .-terracotta { --art-tint: var(--c-terracotta); --art-tint-lo: .22; --art-tint-hi: .32; --art-tint-a: var(--art-tint-lo); }
 .b-art.-sage, .b-art .-sage { --art-tint: var(--c-sage); --art-tint-lo: .42; --art-tint-hi: .56; --art-tint-a: var(--art-tint-lo); }
@@ -1208,17 +1191,17 @@ body:has(.t-quiz) .m-stickyCta, body:has(.t-contact) .m-stickyCta { display: non
 /* ---- step drawings: shown whole (meet) in every tile shape; the horizon runs past the drawing to the tile edges ---- */
 .m-step__art { position: absolute; inset: 0; }
 
-/* ---- category banner: the program's family of formats on one seam (swap 2) ---- */
+/* ---- category banner: the program's family of formats on one seam ---- */
 .o-banner__media.-art .b-art { position: absolute; top: 50%; right: -18%; width: auto; height: 112%; aspect-ratio: 1; transform: translateY(-50%); }
 @media (min-width: 1025px) {
   .o-banner__media.-art .b-art { right: 6%; height: 124%; transform: translateY(-46%); }
 }
-/* phones (pass 8c, critic 8b Medium 6): the group sat behind the headline; it now stands in the space above it */
+/* phones: the group sat behind the headline; it now stands in the space above it */
 @media (max-width: 640px) {
   .o-banner__media.-art .b-art { top: calc(var(--header-h) - 2.4rem); right: -1.6rem; height: 52%; transform: none; }
 }
 
-/* ---- quiz band backdrop: the three programs; the one you point at lights (swap 1, after The Protocole's guide backdrop) ---- */
+/* ---- quiz band backdrop: the three programs; the one you point at lights ---- */
 /* phones and tablets: the strip is 265px tall, so the backdrop is drawn larger and centred on its own middle,
    showing the Shared and Women's families; from 1025 it fills the band behind the glass */
 .o-quizBand__media .b-art { position: absolute; top: 50%; right: -6rem; width: auto; height: 170%; aspect-ratio: 1440 / 661; transform: translateY(-50%); }
@@ -1239,7 +1222,7 @@ body:has(.t-quiz) .m-stickyCta, body:has(.t-contact) .m-stickyCta { display: non
 
 /* ---- the seam: one gold line from step to step, drawn by scroll (global.js) ---- */
 .o-steps__list { position: relative; --seam-rail: 8px; }
-/* phones (pass 8c): the list steps in 16px on both sides so the rail runs 20px from the screen edge, not 8px */
+/* phones: the list steps in 16px on both sides so the rail runs 20px from the screen edge, not 8px */
 @media (max-width: 640px) {
   .o-steps__list { padding-inline: 1.6rem; --seam-rail: 12px; }
 }
@@ -1256,7 +1239,6 @@ body:has(.t-quiz) .m-stickyCta, body:has(.t-contact) .m-stickyCta { display: non
   .o-steps.-long .o-steps__list { --seam-rail: 24px; }  /* How it works page: down the gap between drawing and text */
 }
 
-/* ==== PASS 8c (polish, 10 Nov): the format figures drawn in the step scenes' language ==== */
 /* Figures have body: an opaque fill a step lighter than plum, so the front figure of a group hides the one behind.
    The program tint is a soft round (radial gradient in tools/art.py) that fades well inside the tile; no ring. */
 .b-art__body { fill: var(--c-plum-lift); stroke: none; }
@@ -1268,7 +1250,7 @@ body:has(.t-quiz) .m-stickyCta, body:has(.t-contact) .m-stickyCta { display: non
 .b-art__tick { fill: none; stroke: var(--c-gold); stroke-width: 2; stroke-linecap: round; vector-effect: non-scaling-stroke; }
 
 /* ===== Reduced motion ===== */
-/* Every .js start state shows at once and nothing moves (spec 5). */
+/* Every.js start state shows at once and nothing moves. */
 @media (prefers-reduced-motion: reduce) {
   .js [data-reveal] .m-word, .js [data-reveal-follow] { opacity: 1; filter: none; transform: none; transition: none; }
   .o-steps { background-attachment: scroll; }
@@ -1282,9 +1264,6 @@ body:has(.t-quiz) .m-stickyCta, body:has(.t-contact) .m-stickyCta { display: non
   .o-menu__panel, .o-menu__scrim, .o-menu, .o-header, .o-header::before, .a-button, .a-button::before, .a-button__arrow, .a-navLink::after { transition: none; }
 }
 
-/* ==========================================================================
-   R2 header (Checkpoint 2b): Margaux submenu sheet, opaque bar, button axis fix. Ported from the prototype.
-   ========================================================================== */
 :root { --ease-curtain: cubic-bezier(.22, 1, .36, 1); --d-curtain: .42s; --c-cream-shade: #EBE3D9; }
 /* the reset's font: inherit on buttons would also inherit the parent's weight axis */
 button { font-variation-settings: "wght" var(--wght), "mono" 0, "slnt" 0; }
@@ -1298,7 +1277,7 @@ button { font-variation-settings: "wght" var(--wght), "mono" 0, "slnt" 0; }
 .o-header.is-sub .m-langSwitch__link[aria-current="true"] { background: rgba(74, 46, 61, .1); }
 @media (min-width: 1280px) { .o-header__nav { display: none; } }
 @media (min-width: 1360px) { .o-header__nav { display: block; } }
-/* ---- submenu sheet (Chateau Margaux) ----
+/* ---- submenu sheet ----
    One cream sheet behind the bar grows downward to hold the open panel: clip from the bar's height to the full
    sheet, background and content on one clock, no hover delay, the page behind untouched. Switching items keeps
    the sheet open and only tweens its height; the content swaps at once. On close the content goes on the first
@@ -1311,7 +1290,7 @@ button { font-variation-settings: "wght" var(--wght), "mono" 0, "slnt" 0; }
 .o-header.is-sub .o-header__sheet { clip-path: inset(0); opacity: 1;
   transition: clip-path var(--d-curtain) var(--ease-curtain), opacity .2s var(--ease-ui), height .3s var(--ease-curtain); }
 .o-header__item { display: flex; align-items: center; gap: .2rem; }
-/* the disclosure button beside each link (critic round 1, issue 7): the link goes to the page, the chevron opens
+/* the disclosure button beside each link: the link goes to the page, the chevron opens
    the panel, so tabbing across the bar is three stops; the pointer opens it from either */
 .a-navToggle { display: inline-flex; align-items: center; justify-content: center; width: 2.4rem; height: 4.4rem; margin-left: .2rem; }
 .a-navToggle:focus-visible { outline-offset: 0; }
@@ -1324,8 +1303,8 @@ button { font-variation-settings: "wght" var(--wght), "mono" 0, "slnt" 0; }
   visibility: hidden; opacity: 0; }
 .m-subnav { clip-path: inset(0 0 100% 0); }
 .o-header__item.is-open .m-subnav { visibility: visible; opacity: 1; clip-path: inset(0);
-  transition: clip-path var(--d-curtain) var(--ease-curtain), opacity .3s var(--ease-ui) .04s; }   /* revealed by the same edge as the sheet; cards trail it by 40ms, as Margaux's do (critic round 2: labels painted below the curtain) */
-/* moving between links while open: the content swaps at once (Margaux), no second curtain */
+  transition: clip-path var(--d-curtain) var(--ease-curtain), opacity .3s var(--ease-ui) .04s; }   /* revealed by the same edge as the sheet; cards trail it by 40ms, as do */
+/* moving between links while open: the content swaps at once, no second curtain */
 .o-header__item.is-swap .m-subnav { transition: none; }
 .m-subnav__list { display: flex; flex-wrap: wrap; justify-content: center; gap: 2rem; }
 .m-subnav__card { display: flex; flex-direction: column; width: 16.8rem; }
@@ -1334,7 +1313,7 @@ button { font-variation-settings: "wght" var(--wght), "mono" 0, "slnt" 0; }
 .m-subnav__img { width: auto; max-width: 70%; height: auto; max-height: 80%; }
 .m-subnav__name { position: relative; align-self: flex-start; margin-top: 1rem; padding-bottom: .5rem;
   font-family: var(--font-display); font-size: 1.3rem; font-weight: var(--fw-medium); --wght: var(--wv-medium); line-height: 1.25; letter-spacing: .04em; text-transform: uppercase; }
-/* Margaux's one hairline: the label gains a 1px underline on hover and focus */
+/* one hairline: the label gains a 1px underline on hover and focus */
 .m-subnav__name::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: currentColor;
   transform: scaleX(0); transform-origin: left center; transition: transform .3s var(--ease-ui); }
 .m-subnav__meta { margin-top: .2rem; color: var(--c-text-muted-light); font-size: 1.3rem; line-height: 1.3; }
@@ -1357,16 +1336,11 @@ button { font-variation-settings: "wght" var(--wght), "mono" 0, "slnt" 0; }
   .o-header__sheet, .o-header.is-sub .o-header__sheet, .o-header__item.is-open .m-subnav, .a-navToggle .a-svg { transition: none; }
 }
 
-/* R2 hero (Neko pin), ported from the prototype; the stock sea-terrace photo replaces the portrait */
+/* Hero; the stock sea-terrace photo replaces the portrait */
 .o-homeHero__media, .o-homeHero__scrim, .o-homeHero__haze { display: none; }
 /* ===== Home: hero ===== */
-/* Round 2. The client's own portrait (home-hero-1, graded) replaces the wordmark (choices.md, Round 2, item 1).
-   The studio backdrop was widened from its own edge colours by prototype/tools/rvh_media.py; the person is never
-   enlarged. Neko Health's scroll: the stage is pinned for .4 of a screen while the frame closes in to a square
-   inset card on plum, the photo scales and softens slightly; the headline and lead leave through their masks as
-   the scroll starts, before they can cross his face, and the actions ride the stage. Linear in scroll.
-   The headline is plum on the light photo, so the scrim lifts instead of darkening (Varun's centre scrim, in
-   reverse). Phones keep the hero one screen tall with no pin, as Neko does at 390. */
+/* Round 2. The client's own portrait (home-hero-1, graded) replaces the wordmark. Linear in scroll. The
+   headline is plum on the light photo, so the scrim lifts instead of darkening. */
 .o-homeHero { position: relative; height: 100vh; background: var(--c-plum); isolation: isolate; }
 @supports (height: 100svh) {
   .o-homeHero { height: 100svh; }
@@ -1375,7 +1349,7 @@ button { font-variation-settings: "wght" var(--wght), "mono" 0, "slnt" 0; }
 @supports (height: 100svh) {
   .o-homeHero__stage { height: 100svh; }
 }
-.o-homeHero__frame { position: absolute; inset: 0; overflow: hidden; background: #93A08F;  /* the graded studio ground, sampled, so the frame never flashes plum while the photo decodes */
+.o-homeHero__frame { position: absolute; inset: 0; overflow: hidden; background: #93A08F;  /* the graded photo ground, sampled, so the frame never flashes plum while the photo decodes */
   clip-path: inset(calc(var(--hp, 0) * var(--hero-inset-y)) calc(var(--hp, 0) * var(--hero-inset-x))); }
 .o-homeHero__settle { position: absolute; inset: 0; }
 .o-homeHero__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%;
@@ -1388,11 +1362,9 @@ button { font-variation-settings: "wght" var(--wght), "mono" 0, "slnt" 0; }
   .o-homeHero__content { height: 100svh; }
 }
 .o-homeHero__content > * { pointer-events: auto; }
-/* the copy layer is clipped with the frame, so the cream lift never spills onto the plum margin (critic round 2) */
+/* the copy layer is clipped with the frame, so the cream lift never spills onto the plum margin */
 .o-homeHero__content { clip-path: inset(calc(var(--hp, 0) * var(--hero-inset-y)) calc(var(--hp, 0) * var(--hero-inset-x))); }
-/* The lift: Varun's centre scrim in reverse (the copy is plum on a light photo, so the ground is lifted toward
-   cream, not darkened). It sits behind the copy block and stays with the actions through the pin. Fitted by
-   sampling (design-spec.md 3, readability). */
+/* The lift: It sits behind the copy block and stays with the actions through the pin. Fitted by sampling. */
 .o-homeHero__content::before { content: ""; position: absolute; left: 50%; bottom: 0; z-index: -1;
   width: max(120%, 96rem); height: 78%; pointer-events: none;
   background: radial-gradient(50% 66% at 50% 64%, rgba(245, 239, 230, .7) 0%, rgba(245, 239, 230, .48) 58%, rgba(245, 239, 230, 0) 100%);
@@ -1476,9 +1448,7 @@ button { font-variation-settings: "wght" var(--wght), "mono" 0, "slnt" 0; }
 .is-loaded .o-homeHero__cue { opacity: 1; transition: opacity 1s var(--ease-out-long) 1.6s; }
 .is-loaded .o-header__inner { opacity: 1; transition: opacity 1s var(--ease-out-long) .2s; }
 /* Exit (641 up, motion allowed): once the visitor scrolls, the headline rows rise back out through their masks
-   and the lead follows them out the top, at full strength (critic round 1: copy dissolving in place is the
-   "hero text dissolving into the media" ruling). The actions stay on the stage through the pin, as Neko keeps
-   its stats strip, and leave with it. Reversed on the way back up. */
+   and the lead follows them out the top, at full strength. Reversed on the way back up. */
 .is-settled .o-homeHero__rowInner { transition: transform .8s var(--ease-in-out); }
 .is-settled .o-homeHero__pair .o-homeHero__row:nth-child(1) .o-homeHero__rowInner { transition-delay: .06s; }
 .is-settled .o-homeHero__pair .o-homeHero__row:nth-child(2) .o-homeHero__rowInner { transition-delay: .12s; }
@@ -1488,7 +1458,7 @@ button { font-variation-settings: "wght" var(--wght), "mono" 0, "slnt" 0; }
 .o-homeHero.is-leaving .o-homeHero__lead { transform: translateY(calc(-100% - 4rem)); }  /* its own height plus its top margin (3.2rem at most), which sits inside the mask */
 .o-homeHero.is-leaving .o-homeHero__cue { opacity: 0; }
 
-/* R2 hero tokens and the sea-terrace photo: the headline sits in the pale sky, the couple stays low right */
+/* Hero tokens and the sea-terrace photo: the headline sits in the pale sky, the couple stays low right */
 :root { --hero-pin: .4; --hero-inset-x: 4rem; --hero-inset-y: 2.4rem; }
 .o-homeHero.-sky .o-homeHero__frame { background: #C9CED0; }
 .o-homeHero.-sky .o-homeHero__img { object-position: 69% 60%; }
@@ -1503,11 +1473,11 @@ button { font-variation-settings: "wght" var(--wght), "mono" 0, "slnt" 0; }
 /* a soft cream lift under the bar so the plum header reads over the foliage at the top of the photo */
 .o-homeHero.-sky .o-homeHero__frame::after { content: ""; position: absolute; inset: 0 0 auto; height: calc(var(--header-h) + 8rem); pointer-events: none;
   background: linear-gradient(rgba(245, 239, 230, .78), rgba(245, 239, 230, .4) 55%, rgba(245, 239, 230, 0)); }
-/* R2: the quiz band's ground is a warm photo, full-bleed, under the glass panel */
+/* the quiz band's ground is a warm photo, full-bleed, under the glass panel */
 .o-quizBand__media img.o-quizBand__photo, .o-quizBand__media .o-quizBand__photo { position: absolute; inset: 0; width: 100%; max-width: none; height: 100%; object-fit: cover; transform: none; }
 @media (min-width: 1025px) { .o-quizBand__media { position: absolute; inset: 0; height: auto; } }
 .o-quizBand__media img.o-quizBand__photo, .o-quizBand__media .o-quizBand__photo img { -webkit-mask-image: none; mask-image: none; }
-/* R2: the newsletter band's ground is a warm photo, full-bleed, held down by a plum veil so the cream copy reads */
+/* the newsletter band's ground is a warm photo, full-bleed, held down by a plum veil so the cream copy reads */
 .o-newsletter.-photo { position: relative; isolation: isolate; overflow: hidden; }
 .o-newsletter__ground { position: absolute; inset: 0; z-index: -1; }
 .o-newsletter__ground img, .o-newsletter__ground .o-newsletter__photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
@@ -1519,10 +1489,10 @@ button { font-variation-settings: "wght" var(--wght), "mono" 0, "slnt" 0; }
   .o-homeHero.-sky .o-homeHero__actions { margin-top: 2.4rem; gap: 1.2rem; }
 }
 
-/* R2 How it works, ported from the prototype (classes renamed so the 8b seam rules cannot reach it) */
+/* How it works (classes renamed so the 8b seam rules cannot reach it) */
 /* ===== Home: how it works ===== */
-/* Cream band (header turns light). Margaux's centred intro holds Neko's word-lit statement: each word goes from
-   .3 to full as the paragraph crosses from 75% to 35% of the screen, no movement. Then Neko's sticky stage:
+/* Cream band (header turns light). centred intro holds word-lit statement: each word goes from
+.3 to full as the paragraph crosses from 75% to 35% of the screen, no movement. Then sticky stage:
    4:5 photo panels slide up over each other at twice the scroll's pace, the photos breathe from 1.02 to 1.08
    across the whole runway, and the step text crossfades (.5s) once a panel lands. The gold line under the step
    names is the seam: it fills with the scroll. Without JS or with reduced motion, it is a plain list. */
@@ -1556,7 +1526,7 @@ button { font-variation-settings: "wght" var(--wght), "mono" 0, "slnt" 0; }
   .o-stage:not(.is-scrub) .m-sstep__media { margin-bottom: 0; }
   .o-stage:not(.is-scrub) .m-sstep.-noMedia .m-sstep__text { grid-column: 2; }
 }
-/* static list: the photo carries the step, so the small label would only restate the heading (critic round 2) */
+/* static list: the photo carries the step, so the small label would only restate the heading */
 .o-stage:not(.is-scrub) .m-sstep__name { display: none; }
 
 /* scrubbed stage (JS adds .is-scrub when motion is allowed): one screen of stage plus 60% of a screen per step */
@@ -1564,8 +1534,7 @@ button { font-variation-settings: "wght" var(--wght), "mono" 0, "slnt" 0; }
 @supports (height: 100svh) {
   .o-stage.is-scrub { height: calc(100svh + 5 * 60svh); }
 }
-/* under 1025 a flex column: the photo keeps its full height and the words sit under it on the same axis
-   (critic round 2: in a grid row at 768 the photo ran over the step names) */
+/* under 1025 a flex column: the photo keeps its full height and the words sit under it on the same axis */
 .is-scrub .o-stage__stage { position: sticky; top: 0; display: flex; flex-direction: column; align-items: center; gap: 2rem;
   height: 100vh; padding: calc(var(--header-h) + 1.6rem) var(--gutter) 2rem; overflow: hidden; }
 @supports (height: 100svh) {
@@ -1587,7 +1556,7 @@ button { font-variation-settings: "wght" var(--wght), "mono" 0, "slnt" 0; }
 .o-stage__bar { position: absolute; inset: 0; background: var(--c-gold); transform: scaleX(var(--stage-p, 0)); transform-origin: left center; }
 .is-scrub .o-stage__list { display: grid; grid-template-columns: 1fr; margin-top: 2rem; }
 /* The outgoing step drops out in .12s and is hidden; the incoming one comes in over .4s after it, so two
-   headlines never share the spot (critic round 1, issue 1; Neko's old block also leaves fast). */
+   headlines never share the spot. */
 .is-scrub .m-sstep { grid-area: 1 / 1; opacity: 0; visibility: hidden; pointer-events: none;
   transition: opacity .12s linear, visibility 0s linear .12s; }
 .is-scrub .m-sstep.is-active { opacity: 1; visibility: visible; pointer-events: auto;
@@ -1598,7 +1567,7 @@ button { font-variation-settings: "wght" var(--wght), "mono" 0, "slnt" 0; }
 .is-scrub .m-sstep__body { margin-top: 1.2rem; font-size: var(--fs-small); }
 .is-scrub .m-sstep__note { margin-top: 1rem; font-size: 1.3rem; }
 @media (min-width: 1025px) {
-  /* photo left of the axis, words right of it (Neko), both centred on the screen's middle line */
+  /* photo left of the axis, words right of it, both centred on the screen's middle line */
   .is-scrub .o-stage__stage { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr; align-items: center; justify-items: stretch; gap: 8rem;
     padding: calc(var(--header-h) + 3.2rem) var(--gutter) 3.2rem; }
   .is-scrub .o-stage__media { justify-self: end; width: min(52rem, 520px, calc((100svh - var(--header-h) - 6.4rem) * .8)); }
@@ -1608,8 +1577,7 @@ button { font-variation-settings: "wght" var(--wght), "mono" 0, "slnt" 0; }
   .is-scrub .m-sstep__body { margin-top: 2.4rem; font-size: var(--fs-body); }
 }
 
-/* Varun (Checkpoint 2b): the photo fills the whole left half, from the viewport's left edge to the centre and the
-   stage's full height under the header; the right column stays as the prototype has it. Phones: full width on top. */
+/* Phones: full width on top. */
 .o-howR2 .o-stage__img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .o-howR2 .m-sstep__media img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .o-howR2 .o-stage__panel { margin: 0; }
@@ -1624,10 +1592,10 @@ button { font-variation-settings: "wght" var(--wght), "mono" 0, "slnt" 0; }
 }
 @media (prefers-reduced-motion: reduce) { .m-litWord { opacity: 1; transition: none; } }
 
-:root { --fs-statement: clamp(2.4rem, 2.5vw, 3.6rem); --ratio-life: 4 / 5; }  /* statement 24 / 36 (site standard) */
+:root { --fs-statement: clamp(2.4rem, 2.5vw, 3.6rem); --ratio-life: 4 / 5; }  
 
-/* R2 drawer accordion (ported from the prototype): one program open at a time, rows slide down with grid rows */
-/* in-place expand with grid rows (The Protocole's board bios), timed to Margaux's accordion */
+/* Drawer accordion: one program open at a time, rows slide down with grid rows */
+/* in-place expand with grid rows (board bios), timed to accordion */
 .o-menu__sub { display: grid; grid-template-rows: 0fr; visibility: hidden;
   transition: grid-template-rows .44s var(--ease-curtain), visibility 0s linear .44s; }
 .o-menu__sub.is-open { grid-template-rows: 1fr; visibility: visible;
@@ -1645,13 +1613,10 @@ button { font-variation-settings: "wght" var(--wght), "mono" 0, "slnt" 0; }
 .m-drawerCard__media img { width: auto; max-width: 72%; height: auto; max-height: 80%; }
 @media (prefers-reduced-motion: reduce) { .o-menu__sub, .o-menu__sub.is-open, .o-menu__chevron { transition: none; } }
 
-/* ==========================================================================
-   SITE STANDARD (Stage 1, 10 Nov). The homepage clean-up promoted to every page (Varun approved the homepage:
-   "the other pages ... will be made to the standards of the homepage"). The Protocole's technique, not its look:
-   few type sizes, one treatment per kind of thing, one cream, one left edge, photo bands as separators that never
-   touch. Rulebook for page developers: design/site-standard.md. Reasons: design/homepage-cleanup.md.
-   Site-wide rules first; homepage-only layout last, under .t-home.
-   ========================================================================== */
+/* ========================================================================== SITE STANDARD. The homepage clean-
+   up promoted to every page. technique, not its look: few type sizes, one treatment per kind of thing, one
+   cream, one left edge, photo bands as separators that never touch. Site-wide rules first; homepage-only layout
+   last, under .t-home. ========================================================================== */
 /* ---- type: home hero 110 (the only display size); inner page titles --fs-h1 (64 / 40); every band heading --fs-h2
    (48 / 32); one tier under it --fs-h3 (28 / 24); step titles and the lit statement 36 / 24 (tokens at the top) ---- */
 .o-banner__title, .o-contact__title, .o-reading__title, .o-quiz__title, .o-404__title { font-size: var(--fs-h1); }
@@ -1661,7 +1626,7 @@ button { font-variation-settings: "wght" var(--wght), "mono" 0, "slnt" 0; }
 .o-faq__heading { max-width: 36rem; }
 .o-product__amount, .m-priceCard__amount { font-size: clamp(3.6rem, 2.8vw, 4rem); }  /* prices: one size, 36 / 40 */
 
-/* ---- card chips (all card rails and grids): The Protocole's quiet chip, small caps on a hairline, so the two chips
+/* ---- card chips (all card rails and grids): quiet chip, small caps on a hairline, so the two chips
    no longer read as two loud ovals per card; a little more air between the card's parts ---- */
 .m-card .a-chip.-meta { min-height: 2.4rem; padding: 0 1rem; border-color: var(--c-hairline-dark); font-size: 1.1rem; }
 .-light .m-card .a-chip.-meta { border-color: var(--c-hairline-light); }
@@ -1669,7 +1634,7 @@ button { font-variation-settings: "wght" var(--wght), "mono" 0, "slnt" 0; }
 .m-card__text { margin-top: 1.6rem; }
 .m-card__price { margin-top: 2.4rem; }
 
-/* ---- credibility row: on plum, the ground of the band before it (The Protocole's trust row shares the shop's) ---- */
+/* ---- credibility row: on plum, the ground of the band before it (trust row shares the shop's) ---- */
 .o-cred { background: var(--c-plum); }
 @media (min-width: 1025px) {
   .o-cred { align-items: flex-start; min-height: 0; padding: 5.6rem var(--gutter) 7.2rem; }
@@ -1692,8 +1657,7 @@ button { font-variation-settings: "wght" var(--wght), "mono" 0, "slnt" 0; }
 /* ==========================================================================
    HOMEPAGE LAYOUT (.t-home only). Bands that exist only on the homepage.
    ========================================================================== */
-/* treatments rail: the hero's own plum straight through (the old gradient began darker and left a step under the
-   inset photo, critic) */
+/* treatments rail: the hero's own plum straight through */
 .t-home .o-treatments { padding-top: 5.6rem; padding-bottom: 8rem; background: var(--c-plum); }
 .t-home .o-howR2__statement { max-width: 38ch; }  /* at 36px, 30ch ran to six centred rows */
 /* How it works: a cream pause after the stage, so its photo never runs into the quiz band's photo (desktop; on phones
@@ -1756,18 +1720,18 @@ button { font-variation-settings: "wght" var(--wght), "mono" 0, "slnt" 0; }
   .o-cred__title { font-size: 1.4rem; }
 }
 
-/* ---- Studio Lead fixes (2026-11-10) ---- */
+/* ---- Refinements ---- */
 /* submenu and drawer tiles: stock product photos fill the tile; the lit glow and shadow stay for cut-outs only */
 .m-subnav__img.is-photo { width: 100%; height: 100%; max-width: none; max-height: none; object-fit: cover; }
 .m-subnav__media:has(.is-photo) { background: var(--c-plum-lift); }
 .m-subnav__media:has(.is-photo)::after { display: none; }
 /* Spanish labels are longer: at 1360 to 1519 the inline links reached the logo, so the drawer carries them there */
 @media (min-width: 1360px) and (max-width: 1519px) { html[lang="es"] .o-header__nav { display: none; } }
-/* reduced motion: the header shows at once (the R2 block re-declared its load fade after the reduced-motion rule) */
+/* reduced motion: the header shows at once (the block re-declared its load fade after the reduced-motion rule) */
 @media (prefers-reduced-motion: reduce) { .js .o-header__inner, .is-loaded .o-header__inner { opacity: 1; transition: none; } }
 
-/* ==== R2 media: photos, lit tiles and photo product tiles (merged from r2-media.css, 2026-11-10) ==== */
-/* R2 media (Varun, Round 2): real photos replace the drawn figures. Loaded right after global.css. */
+/* ==== media: photos, lit tiles and photo product tiles ==== */
+/* media: real photos replace the drawn figures. Loaded right after global.css. */
 
 /* ---- lit plum tile: plum-lift ground, warm glow behind the bottle, soft contact shadow ---- */
 .m-litTile { position: relative; display: flex; align-items: center; justify-content: center; width: 100%; height: 100%;
@@ -1784,7 +1748,7 @@ button { font-variation-settings: "wght" var(--wght), "mono" 0, "slnt" 0; }
 .o-product__media .m-litTile { min-height: 100%; }
 .m-litTile.-big .m-litTile__img, .m-litTile.-big img { max-width: 58%; max-height: 70%; }
 
-/* ---- product photos (clean-up, 10 Nov): the 4:5 stock photos bring their own background, so an img with .is-photo
+/* ---- product photos: the 4:5 stock photos bring their own background, so an img with .is-photo
    drops the glow and the contact shadow. In cards (home rail, category grids) it fills the 4:5 tile edge to edge;
    anywhere else (treatment page, programs) it stands whole at the tile's height. An img without .is-photo keeps the
    lit plum tile above, so nothing changes before the photos land. ---- */
@@ -1797,7 +1761,7 @@ button { font-variation-settings: "wght" var(--wght), "mono" 0, "slnt" 0; }
   .m-card:hover .m-card__media .m-litTile img.is-photo { transform: scale(1.03); }
 }
 
-/* ---- category banner: Sunspel split, plum title half, photo half ---- */
+/* ---- category banner: */
 .o-banner__media.-photo { opacity: 1; -webkit-mask-image: none; mask-image: none; }
 .o-banner__media.-photo img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; transform: none; }
 .o-banner__media.-photo picture { display: contents; }
@@ -1857,10 +1821,9 @@ button { font-variation-settings: "wght" var(--wght), "mono" 0, "slnt" 0; }
 .o-404__media.-photo picture { display: contents; }
 .o-404__media.-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 
-/* ==== Page group A: category and treatment pages (merged from pages-a.css, 2026-11-10) ==== */
-/* pages-a.css: page-group rules for the site-wide redesign (2026-11-10). Merged into global.css after the pass.
-   Page group A: the three category pages (.t-category) and the 21 treatment pages (.t-treatment). Tokens only.
-   Rulebook: design/site-standard.md. */
+/* ==== Page group A: category and treatment pages ==== */
+/* pages-a.css: page-group rules for the site-wide redesign. Page group A: the three category pages
+   (.t-category) and the 21 treatment pages (.t-treatment). Tokens only. */
 
 /* ==========================================================================
    CATEGORY PAGES (.t-category)
@@ -1939,10 +1902,10 @@ button { font-variation-settings: "wght" var(--wght), "mono" 0, "slnt" 0; }
   .t-treatment .o-safety__layout { grid-template-columns: 40% minmax(0, 83.5rem); gap: 0; }
 }
 
-/* ==== Page group B: how it works, about, contact, pricing (merged from pages-b.css, 2026-11-10) ==== */
-/* pages-b.css: page-group rules for the site-wide redesign (2026-11-10). Merged into global.css after the pass.
-   Group B: How it works (.t-how), About (.t-about), Contact (.t-contact), Pricing (.t-pricing).
-   Tokens only. Every rule starts with its page wrapper. Values: phone first, then 641 and 1025. */
+/* ==== Page group B: how it works, about, contact, pricing ==== */
+/* pages-b.css: page-group rules for the site-wide redesign. Group B: How it works (.t-how), About (.t-about),
+   Contact (.t-contact), Pricing (.t-pricing). Tokens only. Every rule starts with its page wrapper. Values:
+   phone first, then 641 and 1025. */
 
 /* ===== Shared by group B: the text banner (no photo) =====
    Same type and padding as the photo banners, plum ground, title on the gutter. */
@@ -2055,11 +2018,11 @@ button { font-variation-settings: "wght" var(--wght), "mono" 0, "slnt" 0; }
 /* ---- text banners: the title keeps one row where it fits ("CÓMO FUNCIONA") ---- */
 .t-how .o-banner.-text .o-banner__title, .t-about .o-banner.-text .o-banner__title { max-width: 20ch; }
 
-/* ==== Page group C: quiz, FAQ, resources, 404, legal (merged from pages-c.css, 2026-11-10) ==== */
-/* pages-c.css: page-group rules for the site-wide redesign (2026-11-10). Merged into global.css after the pass.
-   Page group C: Quiz, FAQ, Resources, 404, the legal pages and the article template. Every rule starts with its
-   page wrapper. Tokens only. One shared idea across the group, taken from the homepage FAQ (The Protocole's split):
-   the lead element on the gutter, the content on the 40% line at 1025 and up, one column below. */
+/* ==== Page group C: quiz, FAQ, resources, 404, legal ==== */
+/* pages-c.css: page-group rules for the site-wide redesign. Page group C: Quiz, FAQ, Resources, 404, the legal
+   pages and the article template. Every rule starts with its page wrapper. Tokens only. One shared idea across
+   the group, taken from the homepage FAQ (split): the lead element on the gutter, the content on the 40% line
+   at 1025 and up, one column below. */
 
 /* ==========================================================================
    QUIZ (.t-quiz): the one cream, the question on the gutter, the answers as the quiz band's hairline rows on the
@@ -2224,10 +2187,7 @@ button { font-variation-settings: "wght" var(--wght), "mono" 0, "slnt" 0; }
   .t-legal .m-legal h2 { scroll-margin-top: calc(var(--header-h) + 2.4rem); }
 }
 
-/* ==== Critic fix pass X: shared system (merged from fix-x.css, 2026-11-10) ==== */
-/* fix-x.css: critic fix pass (2026-11-10). Merged into global.css after the pass. */
-/* Shared system fixes from build/critic-site-r2.md: header, banners, band headings, home hero and credibility row,
-   nav chevron, Spanish nav and drawer. Tokens only. */
+/* Tokens only. */
 
 /* ==== Header: opaque wherever it shows over content (Medium 5) ====
    Dark: plum-deep at alpha 1 (global.css). Light: the cream was at .94 and let FAQ rows and headings read through
@@ -2248,7 +2208,7 @@ body:has(.o-banner__media.-photo) .o-header::before { opacity: 1; }
 }
 
 /* ==== Banner system: two kinds (Medium 9) ====
-   split: plum half with the title and line, photo half (global.css R2 media block). text: cream, no photo.
+   split: plum half with the title and line, photo half (global.css media block). text: cream, no photo.
    Same title size (--fs-h1) and the same left edge (the gutter) in both. [data-kind] lifts these over the older
    page rules for hand-written banners. */
 .o-banner[data-kind] .o-banner__title { font-size: var(--fs-h1); }
@@ -2262,19 +2222,16 @@ body:has(.o-banner__media.-photo) .o-header::before { opacity: 1; }
 .o-banner.-split[data-kind] .o-banner__text { text-wrap: pretty; }
 
 /* ==== Band headings: one alignment rule site-wide (Medium 9) ====
-   Every band heading drawn by intro() is the homepage's: centred over its lead, the lead at 52ch. Inner-page rules
+   Every band heading drawn by intro is the homepage's: centred over its lead, the lead at 52ch. Inner-page rules
    that pushed it to the gutter (You may also consider, Compare programs, the pricing and About splits) are
-   overridden here. The 40% split stays for FAQ lists only (faq(), not intro()). */
+   overridden here. The 40% split stays for FAQ lists only (faq, not intro). */
 .o-band .m-intro:not(.-start), .o-who .m-intro:not(.-start) { display: flex; flex-direction: column; align-items: center;
   max-width: 96rem; margin-left: auto; margin-right: auto; text-align: center; }
 .o-band .m-intro:not(.-start) .t-h2, .o-who .m-intro:not(.-start) .t-h2 { max-width: none; }
 .o-band .m-intro:not(.-start) .m-intro__text, .o-who .m-intro:not(.-start) .m-intro__text { max-width: 52ch; margin-top: var(--space-intro); }
 
-/* ==== Spanish desktop nav, 1360 and up (Medium 6) ====
-   The category links and Margaux submenus come back for ES (global.css hid them from 1360 to 1519, and from 1440 up
-   the last link still ran about 2px into the logo). Tighter gaps and tracking give the longer Spanish labels the
-   same clear air EN has; from 1360 to 1439 the menu pill also goes to its icon (its label stays for screen readers,
-   as under 370px). */
+/* ==== Tighter gaps and tracking give the longer Spanish labels the same clear air EN has; from 1360 to 1439
+   the menu pill also goes to its icon (its label stays for screen readers, as under 370px). */
 @media (min-width: 1360px) {
   html[lang="es"] body .o-header__nav { display: block; }
   html[lang="es"] .o-header__list { gap: 2rem; }
@@ -2313,7 +2270,7 @@ body:has(.o-banner__media.-photo) .o-header::before { opacity: 1; }
 }
 
 /* ==== Reduced motion: the home hero is static and complete from the first frame ====
-   The R2 hero block re-declared its load sequence (photo settle, row rise, lead and actions) after the global
+   The Hero block re-declared its load sequence (photo settle, row rise, lead and actions) after the global
    reduced-motion switch, so those transforms still animated. Everything lands in place, nothing transitions. */
 @media (prefers-reduced-motion: reduce) {
   .js .o-homeHero__settle, .is-loaded .o-homeHero__settle,
@@ -2324,20 +2281,13 @@ body:has(.o-banner__media.-photo) .o-header::before { opacity: 1; }
   .o-homeHero__img { transform: none; filter: none; }
 }
 
-/* ==== Home hero top: header text over the photo at 4.5:1 (High 1, "everywhere") ====
-   The bar is clear over the hero (approved); the cream lift under it was .78 fading to .4 by mid-bar, which left the
-   menu pill and links at 3.7 to 4.1:1 over the foliage at 1440. It now holds .9 through the bar, then fades out
-   over the same distance as before. */
+/* ==== It now holds .9 through the bar, then fades out over the same distance as before. */
 .o-homeHero.-sky .o-homeHero__frame::after { height: calc(var(--header-h) + 8rem);
   background: linear-gradient(rgba(245, 239, 230, .9), rgba(245, 239, 230, .86) var(--header-h), rgba(245, 239, 230, 0)); }
 
-/* ==== Critic fix pass Y: inner-page compositions (merged from fix-y.css, 2026-11-10) ==== */
-/* fix-y.css: critic fix pass (2026-11-10). Merged into global.css after the pass.
-   Developer Y: inner-page compositions. The 40% split stays for FAQ lists only; every other band uses the homepage's
-   language: the centred intro() (heading over lead), Sunspel's photo and text pairing, or a stacked column.
-   Tokens only. Phone first, then 641 and 1025. Banner kinds (split, text) are styled in fix-x.css. */
+/* Developer Y: inner-page compositions. Tokens only. Phone first, then 641 and 1025. */
 
-/* ===== One alignment rule for band headings: centred, as the homepage's intro() ===== */
+/* ===== One alignment rule for band headings: centred, as the homepage's intro ===== */
 .t-treatment .o-consider .m-intro, .t-pricing .o-compare .m-intro { align-items: center; max-width: 96rem; margin-right: auto; margin-left: auto; text-align: center; }
 
 /* ===== Pricing (.t-pricing): covers and billing lose the 40% split; centred intro over one centred column ===== */
@@ -2380,6 +2330,56 @@ body:has(.o-banner__media.-photo) .o-header::before { opacity: 1; }
 /* Home: patient stories placeholder (tint band, centred intro, one text link) */
 .o-stories .m-intro .t-h2 { color: var(--c-plum); }
 .o-stories__link { display: flex; justify-content: center; margin-top: 3.2rem; color: var(--c-plum); }
+/* Home: patient reviews (data/reviews.json), shown in place of the placeholder once there is one */
+.o-stories__list { display: grid; gap: 2.4rem; max-width: 112rem; margin: 0 auto; list-style: none; }
+.m-review { display: flex; flex-direction: column; justify-content: space-between; gap: 2.4rem; padding: 3.2rem;
+  border-top: 2px solid var(--c-gold); background: var(--c-cream); }
+.m-review__quote { margin: 0; }
+.m-review__quote p { color: var(--c-charcoal); font-size: var(--fs-lead); line-height: 1.5; text-wrap: pretty; }
+.m-review__quote p::before { content: "\201C"; }
+.m-review__quote p::after { content: "\201D"; }
+.m-review__who { display: flex; flex-direction: column; gap: .4rem; color: var(--c-plum); }
+.m-review__name { font-weight: var(--fw-medium); --wght: var(--wv-medium); }
+.m-review__treatment { color: var(--c-text-muted-light); }
+.o-stories__note { max-width: 60ch; margin: 3.2rem auto 0; color: var(--c-text-muted-light); font-size: 1.5rem; text-align: center; }
+@media (min-width: 768px) {
+  .o-stories__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .o-stories__list.-single { grid-template-columns: minmax(0, 64rem); justify-content: center; }
+}
+@media (min-width: 1025px) {
+  .o-stories__list:not(.-single) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+/* Resources: article grid (content/articles), cards on plum */
+.o-articles__grid { display: grid; gap: 4.8rem 2.4rem; max-width: 128rem; margin: 0 auto; list-style: none; }
+.m-articleCard__link { display: flex; flex-direction: column; align-items: flex-start; gap: 1.6rem; height: 100%; padding-top: 2.4rem;
+  border-top: 1px solid var(--c-hairline-dark); color: var(--c-cream); text-decoration: none; }
+.m-articleCard__media { display: block; width: 100%; aspect-ratio: 16 / 10; overflow: hidden; background: var(--c-plum-deep); }
+.m-articleCard__img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s var(--ease-curtain, ease); }
+.m-articleCard__title { color: var(--c-cream); }
+.m-articleCard__stand { color: rgba(245, 239, 230, .86); text-wrap: pretty; }
+.m-articleCard__meta { margin-top: auto; color: var(--c-text-muted-dark); font-size: 1.4rem; }
+.m-articleCard__link:hover .m-articleCard__title, .m-articleCard__link:focus-visible .m-articleCard__title { text-decoration: underline; text-underline-offset: .2em; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .m-articleCard__link:hover .m-articleCard__img { transform: scale(1.03); }
+}
+@media (min-width: 768px) { .o-articles__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1025px) { .o-articles__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.o-article__figure { margin-top: 4rem; }
+.o-article__img { width: 100%; height: auto; }
+.o-article__body img { max-width: 100%; height: auto; margin: 3.2rem 0; }
+.o-article__body ul, .o-article__body ol { margin: 1.6rem 0 1.6rem 2.4rem; }
+.o-article__body ul { list-style: disc; }
+.o-article__body ol { list-style: decimal; }
+.o-article__body li + li { margin-top: .8rem; }
+.o-article__body a { color: var(--c-plum); text-decoration: underline; text-underline-offset: .2em; }
+.o-article__body h3 { margin: 3.2rem 0 1.2rem; color: var(--c-plum); font-weight: var(--fw-bold); --wght: var(--wv-bold); }
+.o-article__body blockquote { margin: 3.2rem 0; padding-left: 2.4rem; border-left: 2px solid var(--c-gold-ink); }
+/* Newsletter on a light band (Resources, once there are articles) */
+.o-newsletter.-light .t-h2 { color: var(--c-plum); }
+.o-newsletter.-light .o-newsletter__text { color: var(--c-text-muted-light); }
+/* A treatment added in the editor without a photo yet: the brand mark, contained */
+img.is-placeholder { object-fit: contain; padding: 18%; }
 
 /* Founders: two bios under the centred intro, each under a plum hairline, left-aligned for reading */
 .t-about .o-founders { display: grid; gap: 4.8rem; max-width: 104rem; margin: var(--space-content) auto 0; text-align: left; }
@@ -2524,20 +2524,16 @@ body:has(.o-banner__media.-photo) .o-header::before { opacity: 1; }
   .t-about .o-aboutBlock.-centred .o-aboutBlock__link, .t-treatment .o-safety__link { justify-content: flex-start; }
 }
 
-/* ==========================================================================
-   Critic round 3 fixes (2026-11-10)
-   Closing scrim, composition sides, quiz start, headline weight and alignment, Resources grounds, sticky pill,
-   ES drawer row, home hero cue, Women's banner title. Earlier rules are left as they were; these override them.
-   ========================================================================== */
+/* ========================================================================== Earlier rules are left as they
+   were; these override them. ========================================================================== */
 
 /* ---- 1. Resources: the empty-state line in sentence case, as the homepage How it works statement ---- */
 .t-resources .o-resources__stateText { max-width: 30ch; line-height: 1.18; letter-spacing: -.01em; text-transform: none; text-wrap: pretty; }
 
-/* ---- 2. Closing band: Varun's centre-weighted radial scrim, in place of the full plum veil.
-   Only the centre, where the words sit, is darkened; the edges keep the photo's own warmth. Body copy goes to full
-   cream. Wider ellipse on phones, where the words run nearly edge to edge. Contrast: build/shots/final/.
-   --scrim-a is the centre's strength, set per photo from measurement: the bright sea and terrace photos need more,
-   the dim interior (About, Pricing, How it works, FAQ, Contact) and the Women's dusk sea need less. */
+/* ---- 2. Closing band: Only the centre, where the words sit, is darkened; the edges keep the photo's own
+   warmth. Body copy goes to full cream. Wider ellipse on phones, where the words run nearly edge to edge.
+   --scrim-a is the centre's strength, set per photo from measurement: the bright sea and terrace photos need
+   more, the dim interior (About, Pricing, How it works, FAQ, Contact) and the Women's dusk sea need less. */
 .o-closing { --scrim-a: .76; }
 .o-closing[data-photo="band-closing-womens"] { --scrim-a: .7; }
 .o-closing[data-photo="band-closing-info"] { --scrim-a: .56; }
@@ -2574,7 +2570,7 @@ body:has(.o-banner__media.-photo) .o-header::before { opacity: 1; }
 }
 
 /* ---- 5. Headline weight and alignment ---- */
-/* treatment H1: light with one bold word (hx(): the last word before any bracket, DAILY BOOST **PILL**) */
+/* treatment H1: light with one bold word (hx: the last word before any bracket, DAILY BOOST **PILL**) */
 .t-treatment .o-product__title { font-weight: var(--fw-light); --wght: var(--wv-light); }
 .t-treatment .o-product__title strong { font-weight: var(--fw-bold); --wght: var(--wv-bold); }
 /* centred headings stay centred at every width (About's two intros, treatment Safety); their leads follow them,
@@ -2612,29 +2608,25 @@ body:has(.t-treatment) .m-stickyCta { display: none; }
 @media (min-width: 1025px) {
   .t-category .o-banner.-split[data-kind] .o-banner__title { max-width: calc(50vw - 2 * var(--gutter)); }
 }
-/* footer credit links to the studio (2026-11-10, Varun) */
 .o-footer__credit { gap: .3em; }
 .o-footer__creditLink { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .25em; transition: color .2s; }
 .o-footer__creditLink:hover { color: var(--c-gold); }
 
-/* ==========================================================================
-   Category hero and stage smoothing (2026-11-10)
-   1. Category cover. Varun, 10 Nov, on Men's, Women's and Shared: "that design looks very odd of the half hanging
-      image on the right and the text on the left something a lot better i expect these are the main pages after
-      homepage"; 11 Nov, on the full-bleed hero that followed: "give me something unique". banner(kind='cover')
-      replaces the split there; pricing, how it works, about, FAQ and 404 keep it.
-   2. Homepage How it works stage. Varun: "the tell us about you section animation of the images stacking up needs
-      to be smoother". global.js now eases the stage toward the scroll on requestAnimationFrame and writes transform
-      and opacity only; these rules hand the panels and the step text over to it.
+/* ========================================================================== Category hero and stage smoothing
+   1. Category cover. "that design looks very odd of the half hanging image on the right and the text on the
+   left something a lot better i expect these are the main pages after homepage"; "give me something unique".
+   banner(kind='cover') replaces the split there; pricing, how it works, about, FAQ and 404 keep it. 2. Homepage
+   How it works stage. "the tell us about you section animation of the images stacking up needs to be smoother".
+   global.js now eases the stage toward the scroll on requestAnimationFrame and writes transform and opacity
+   only; these rules hand the panels and the step text over to it.
    ========================================================================== */
 
-/* ---- 1. Category cover: the title split around an inset photo, on plum (Varun, 11 Nov) ----
-   Replaces the full-bleed hero of 10 Nov ("you just repeated the homepage one give me something unique"). An
-   editorial cover: one centred axis, the first part of the title above an inset frame and the rest below it, both
-   lines very large. The top line overlaps the frame's top edge like a masthead, over a thin plum backing; in all
-   three photos the top edge is calm (sky, sea, hillside) while the people stand on ground that runs to the bottom
-   edge, so the bottom line sits tight under the frame instead of crossing them. The bar is solid plum-deep from
-   load, as on the split-banner pages. Everything is centred in one screen; nothing hugs the top. */
+/* ---- 1. An editorial cover: one centred axis, the first part of the title above an inset frame and the rest
+   below it, both lines very large. The top line overlaps the frame's top edge like a masthead, over a thin plum
+   backing; in all three photos the top edge is calm (sky, sea, hillside) while the people stand on ground that
+   runs to the bottom edge, so the bottom line sits tight under the frame instead of crossing them. The bar is
+   solid plum-deep from load, as on the split-banner pages. Everything is centred in one screen; nothing hugs
+   the top. */
 body:has(.o-catCover) .o-header::before { opacity: 1; }
 .o-catCover { --c-focus: var(--c-gold); position: relative; display: flex; flex-direction: column; justify-content: center; align-items: center;
   min-height: 92vh; overflow: hidden; padding: calc(var(--header-h) + 3.2rem) var(--gutter) 5.6rem; background: var(--c-plum); color: var(--c-cream); text-align: center;
@@ -2710,14 +2702,12 @@ body:has(.o-catCover) .o-header::before { opacity: 1; }
   .o-catCover__line, .o-catCover__frame { transform: none; }
 }
 
-/* ---- 3. Homepage hero: removed 11 Nov (Varun: "have the image be like how it was"). The 10% tighter frame (12% on
-   phones) and the 69% 20% desktop focus are undone, so the photo is framed as approved; the text moves down in the
-   "Final leftovers" block at the end of this file instead. ---- */
+/* ---- 3. ---- */
 
 /* ---- 2. Homepage stage: global.js drives every panel, photo and step from one eased value ----
-   .is-lerp comes with .is-scrub. The incoming photo rises over the last one, settling from 1.08 as it comes; the
+.is-lerp comes with .is-scrub. The incoming photo rises over the last one, settling from 1.08 as it comes; the
    outgoing one drifts up by a fifth (parallax) under a plum shade. The step text crossfades with the scroll, the
-   old step gone before the new one arrives (critic round 1: two headlines never share the spot). The class
+   old step gone before the new one arrives. The class
    transitions and the --y variable path are switched off so nothing fights the frame loop. */
 .o-stage.is-lerp .o-stage__panel { transform: translate3d(0, 100%, 0); will-change: auto; }
 .o-stage.is-lerp .o-stage__panel:first-child { transform: none; }
@@ -2729,8 +2719,8 @@ body:has(.o-catCover) .o-header::before { opacity: 1; }
 .o-stage.is-lerp .o-stage__bar { transform: scaleX(0); }
 
 /* ==========================================================================
-   Resources coming soon (2026-11-10)
-   Varun: "the resources coming soon design also needs update not like this where it has a whole big section of
+   Resources coming soon
+   "the resources coming soon design also needs update not like this where it has a whole big section of
    nothing." One composed screen while no articles exist: the cream text banner keeps its title and standfirst,
    and a plum panel beside them (under them on phones) holds the empty-state sentence and the sign-up it points to,
    in the homepage newsletter band's language (gold pill, pill field on plum). The photo state band and the separate
@@ -2752,10 +2742,7 @@ body:has(.o-catCover) .o-header::before { opacity: 1; }
   .t-resources .o-resources__soon { grid-column: 2; grid-row: 1 / span 2; margin-top: 0; padding: 4.8rem 4rem; }
 }
 
-/* ==== Whitespace and responsive pass (merged from fix-gaps.css, 2026-11-11) ==== */
-/* fix-gaps.css: whitespace and responsiveness pass (2026-11-11). Merged into global.css after the pass.
-   Loads after global.css (head.html). Measured with build/gaps_audit.py at 360 to 1920; before and after
-   numbers in build/gaps-audit.md. Varun, 11 Nov: "ensure that not of white spaces, empty gaps ... close them". */
+/* Loads after global.css (head.html). "ensure that not of white spaces, empty gaps... close them". */
 
 /* ===== Legal: centre the reading column at 1025 and up =====
    The contents moved to the plum band above, so the 40% aside is gone and the 68ch text sat on the gutter with a
@@ -2796,11 +2783,10 @@ body:has(.o-catCover) .o-header::before { opacity: 1; }
   .m-card__title a { display: inline-block; margin-block: -1.2rem; padding-block: 1.2rem; }  /* 24px line + 24 = 48 */
 }
 
-/* ===== Tablet (641 to 1024): photo and copy side by side, as at 1025 and up =====
-   Every photo pair stacked with the photo at 60% of the row, so each band opened on a 290 to 410px empty strip
-   beside the photo (768: 288 x 576 on About, 288 x 576 per How step, the same on the category "who" bands, the
-   treatment "What it is for" band and the quiz start). Deviation from the composition note ("tablets keep the
-   photo above the words"), made for Varun's 11 Nov whitespace note; the photo shrinks, so no file is upscaled. */
+/* ===== Tablet (641 to 1024): photo and copy side by side, as at 1025 and up ===== Every photo pair stacked
+   with the photo at 60% of the row, so each band opened on a 290 to 410px empty strip beside the photo (768:
+   288 x 576 on About, 288 x 576 per How step, the same on the category "who" bands, the treatment "What it is
+   for" band and the quiz start). */
 @media (min-width: 641px) and (max-width: 1024px) {
   /* category who bands */
   .t-category .o-who.-withPhoto { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 0 calc(100% / 12); align-items: center; }
@@ -2846,15 +2832,13 @@ body:has(.o-catCover) .o-header::before { opacity: 1; }
 
 /* ===== Quiz: no swap after first paint =====
    The no-script program list painted first and global.js then swapped in the quiz, a layout shift of .35 at 390
-   (o-quiz__col and the footer moved). The head script sets .js before paint, so CSS makes the same swap up front;
+   (o-quiz__col and the footer moved). The head script sets.js before paint, so CSS makes the same swap up front;
    global.js still removes hidden and runs the screens. */
 .js .o-quiz__noscript, .js .t-quiz .o-quiz__noscript.o-quiz__begin { display: none; }
 .js .o-quiz__app[hidden] { display: block; }
 
-/* ==========================================================================
-   Final leftovers (developer, 11 Nov)
-   The four items the whitespace pass left open (build/gaps-audit.md, "Flags left open"). Sizes changes sit in the
-   markup (macros.html banner and cover_sizes, index.body.html hero and stage); this block holds the CSS.
+/* ========================================================================== Sizes changes sit in the markup
+   (macros.html banner and cover_sizes, index.body.html hero and stage); this block holds the CSS.
    ========================================================================== */
 
 /* 1. Category cover to the card grid: one band padding, as everywhere else on the site.
@@ -2885,8 +2869,7 @@ body:has(.o-catCover) .o-header::before { opacity: 1; }
     opacity: 1; transform: none; transition: none; animation: none; }
 }
 
-/* 5. Resources (Varun, 11 Nov: "have the our first articles thing below the resources header and not next in the
-   same row"): the panel sits under the title and standfirst at every width, --space-content below them as on
+/* 5. Resources: the panel sits under the title and standfirst at every width, --space-content below them as on
    phones. From 1025 it runs the content width with the sentence and the sign-up side by side inside it (7 and 5 of
    12, form on the sentence's last line), so the wide panel holds no empty half. */
 @media (min-width: 1025px) {
@@ -2896,8 +2879,7 @@ body:has(.o-catCover) .o-header::before { opacity: 1; }
   .t-resources .o-newsletter__inner.-formOnly .m-inlineForm { margin-top: 0; }
 }
 
-/* 6. Step icons (Varun, 11 Nov: "the consult labs plan delivery follow up on how it works can have their own icons
-   that suit them well"). The five sprite symbols, 1.5 stroke in the text's colour.
+/* 6. Step icons. The five sprite symbols, 1.5 stroke in the text's colour.
    Home stage names row: the icon sits above each name, so the row keeps its one line of names (inline icons would
    need 447px of the 440 at 1440 in Spanish); the active step's icon takes gold-ink, gold's cream-ground shade. */
 .o-stage__name { display: flex; flex-direction: column; align-items: flex-start; gap: .8rem; }
@@ -2928,13 +2910,11 @@ body:has(.o-catCover) .o-header::before { opacity: 1; }
   .t-how .o-howPage__icon { width: 4rem; height: 4rem; margin-bottom: 2.4rem; }
 }
 
-/* 7. Homepage hero text lower, photo as approved (Varun, 11 Nov: "have the image be like how it was and i asked for
-   the text to move down it is too close to the top"). The photo keeps its approved frame and 69% 60% focus (the
-   tighter-frame section above is removed). From 1025 the block is compacted (lead on two lines at 60ch, tighter
-   gaps, the headline 10% smaller) and anchored from the bottom instead of the top: on screens wider than the
-   photo's 3:2 it covers by width, so the heads sit at 60vh - 2.52vw (0.6 x the height, less 3.8% of the drawn
-   photo), and the CTA row ends 2.8rem above them. The title's auto margin takes the rest, so a tall block never
-   rides up under the bar. Narrower desktops keep the top padding. */
+/* 7. From 1025 the block is compacted (lead on two lines at 60ch, tighter gaps, the headline 10% smaller) and
+   anchored from the bottom instead of the top: on screens wider than the photo's 3:2 it covers by width, so the
+   heads sit at 60vh - 2.52vw (0.6 x the height, less 3.8% of the drawn photo), and the CTA row ends 2.8rem
+   above them. The title's auto margin takes the rest, so a tall block never rides up under the bar. Narrower
+   desktops keep the top padding. */
 @media (min-width: 1025px) {
   .o-homeHero.-sky .o-homeHero__title { font-size: min(9.9rem, 7.65cqi, 11.16vh); }
   .o-homeHero.-sky .o-homeHero__lead { max-width: 60ch; margin-top: 1.6rem; }
@@ -2948,9 +2928,7 @@ body:has(.o-catCover) .o-header::before { opacity: 1; }
   .o-homeHero.-sky .o-homeHero__content > * { flex-shrink: 0; }
 }
 
-/* 8. Homepage hero, Varun's pick (11 Nov, option B "Lower, drop the chip"): the full-size headline returns, the whole
-   block sits about 70px lower at 1440x900, and the "Plans from" fact chip leaves the hero at every width (the prices
-   band and quiz band still carry the prices). The gold pill may sit on the line of the man's head; Varun accepted that. */
+/* 8. The gold pill may sit on the line of the man's head; */
 .o-homeHero.-sky .o-homeHero__actions .a-chip.-fact { display: none; }
 @media (min-width: 1025px) {
   .o-homeHero.-sky .o-homeHero__title { font-size: min(11rem, 8.5cqi, 12.4vh); }
@@ -2958,4 +2936,34 @@ body:has(.o-catCover) .o-header::before { opacity: 1; }
 }
 @media (min-width: 1025px) and (min-aspect-ratio: 151/100) {
   .o-homeHero.-sky .o-homeHero__content { padding-top: 0; padding-bottom: calc(40vh + 2.52vw - 4.1rem); } /* the pill's foot sits 41px below the line of the heads at every wide size, as in the option B render */
+}
+
+/* ===== Design system reference page (design-system.html, not linked, not indexed) ===== */
+.t-ds .o-ds .t-h2 { max-width: none; }
+.t-ds .o-band.-light .t-h2, .t-ds .o-band.-tint .t-h2 { color: var(--c-plum); }
+.o-ds__lead { max-width: 64ch; margin-top: var(--space-intro); margin-bottom: var(--space-content); }
+.o-ds__swatches { display: grid; gap: 2.4rem; list-style: none; }
+.o-ds__swatch { display: grid; grid-template-columns: 6.4rem minmax(0, 1fr); gap: .4rem 2rem; align-items: start; }
+.o-ds__chip { grid-row: span 2; width: 6.4rem; height: 6.4rem; border: 1px solid var(--c-hairline-light); border-radius: 50%; }
+.o-ds__chip.-plum { background: var(--c-plum); }
+.o-ds__chip.-plum-deep { background: var(--c-plum-deep); }
+.o-ds__chip.-cream { background: var(--c-cream); }
+.o-ds__chip.-charcoal { background: var(--c-charcoal); }
+.o-ds__chip.-gold { background: var(--c-gold); }
+.o-ds__chip.-gold-ink { background: var(--c-gold-ink); }
+.o-ds__chip.-sage { background: var(--c-sage); }
+.o-ds__chip.-terracotta { background: var(--c-terracotta); }
+.o-ds__name { color: var(--c-plum); font-weight: var(--fw-medium); --wght: var(--wv-medium); }
+.o-ds__use { color: var(--c-text-muted-light); }
+.o-ds__type > div, .o-ds__tokens > div { display: grid; gap: .8rem; padding: 2.4rem 0; border-top: 1px solid var(--c-hairline-light); }
+.o-ds__type dd { color: var(--c-plum); }
+.o-ds__tokens dt { color: var(--c-plum); font-weight: var(--fw-medium); --wght: var(--wv-medium); }
+.o-ds__row { display: flex; flex-wrap: wrap; align-items: center; gap: 2.4rem; }
+.o-ds__forms { display: grid; gap: 2.4rem; max-width: 96rem; }
+.o-ds__note { max-width: 64ch; margin-top: 3.2rem; color: var(--c-text-muted-light); }
+.t-ds code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .9em; }
+@media (min-width: 768px) {
+  .o-ds__swatches { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .o-ds__forms { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .o-ds__type > div, .o-ds__tokens > div { grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); align-items: baseline; }
 }

@@ -1,0 +1,12 @@
+{
+  "framework": null,
+  "installCommand": "pip3 install -r requirements.txt",
+  "buildCommand": "python3 site/tools/build.py",
+  "outputDirectory": "public",
+  "headers": [
+    {
+      "source": "/admin/(.*)",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
+    }
+  ]
+}

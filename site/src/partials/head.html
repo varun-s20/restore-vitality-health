@@ -6,9 +6,11 @@
 <title>{{ meta.title }}</title>
 <meta name="description" content="{{ meta.description }}">
 <link rel="canonical" href="{{ SITE_URL }}/{{ url_path }}">
+{%- if not alt_page %}
 <link rel="alternate" hreflang="en" href="{{ SITE_URL }}/{{ en_path }}">
 <link rel="alternate" hreflang="es" href="{{ SITE_URL }}/es/{{ en_path }}">
 <link rel="alternate" hreflang="x-default" href="{{ SITE_URL }}/{{ en_path }}">
+{%- endif %}
 <meta name="theme-color" content="#4A2E3D">
 <link rel="icon" type="image/png" sizes="32x32" href="{{ ROOT }}assets/icons/rvh-favicon-32.png">
 <link rel="apple-touch-icon" href="{{ ROOT }}assets/icons/rvh-apple-touch-icon.png">
@@ -36,4 +38,4 @@
 <script type="application/ld+json">{{ schema }}</script>
 {%- endif %}
 </head>
-<body>
+<body{% if S.form_endpoint %} data-form-endpoint="{{ S.form_endpoint }}"{% endif %}>

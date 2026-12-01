@@ -1,0 +1,10 @@
+{
+  "phone": "[Phone number]",
+  "form_endpoint": "",
+  "hipaa_title_en": "[HIPAA wording: pending client]",
+  "hipaa_line_en": "[HIPAA supporting line: pending client]",
+  "hipaa_about_en": "[HIPAA wording: pending client].",
+  "hipaa_title_es": "[HIPAA wording: pending client]",
+  "hipaa_line_es": "[HIPAA supporting line: pending client]",
+  "hipaa_about_es": "[HIPAA wording: pending client]."
+}

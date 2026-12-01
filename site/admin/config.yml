@@ -1,0 +1,181 @@
+# Content editor for restorevitality.health (Decap CMS), opened at https://restorevitality.health/admin/
+# Every save is a commit to the repository below; the host rebuilds the website from it in a minute or two.
+# Sign-in goes through GitHub (api/auth.js and api/callback.js), so each editor needs a GitHub account with
+# write access to the repository. Setup steps are in README.md.
+
+backend:
+  name: github
+  repo: GITHUB_OWNER/restorevitality-website   # the client's GitHub account / repository name
+  branch: main
+  base_url: https://restorevitality.health
+  auth_endpoint: api/auth
+  commit_messages:
+    create: 'Add {{collection}} "{{slug}}"'
+    update: 'Update {{collection}} "{{slug}}"'
+    delete: 'Delete {{collection}} "{{slug}}"'
+    uploadMedia: 'Upload "{{path}}"'
+    deleteMedia: 'Delete "{{path}}"'
+
+# For a developer working locally: run "npx decap-server" in the repository and open /admin/ on the local preview.
+local_backend: true
+
+site_url: https://restorevitality.health
+display_url: https://restorevitality.health
+logo_url: /assets/images/brand/rvh-lockup-plum-306.webp
+media_folder: site/assets/images/uploads
+public_folder: /assets/images/uploads
+
+i18n:
+  structure: multiple_folders
+  locales: [en, es]
+  default_locale: en
+
+collections:
+
+  # ---------- Resources articles (English and Spanish) ----------
+  - name: articles
+    label: Articles (Resources)
+    label_singular: Article
+    description: >
+      Articles on the Resources page. Write the English version first, then switch to "es" at the top of the
+      editor for the Spanish version. An article without a Spanish version shows in English only.
+    folder: site/content/articles
+    extension: md
+    format: frontmatter
+    create: true
+    slug: '{{slug}}'
+    i18n: true
+    summary: '{{title}} ({{date}})'
+    sortable_fields: [date, title]
+    fields:
+      - {label: Title, name: title, widget: string, i18n: true}
+      - {label: Publish date, name: date, widget: datetime, format: 'YYYY-MM-DD', date_format: 'YYYY-MM-DD', time_format: false, i18n: duplicate}
+      - {label: Category (for example "Weight loss" or "Menopause"), name: category, widget: string, required: false, i18n: true}
+      - {label: Standfirst (one or two sentences under the title; also used by search engines), name: standfirst, widget: text, i18n: true}
+      - {label: 'Cover image (optional, landscape, at most 1600 pixels wide)', name: image, widget: image, required: false, i18n: duplicate}
+      - {label: Cover image description (for screen readers), name: image_alt, widget: string, required: false, i18n: true}
+      - {label: Draft (hide from the website), name: draft, widget: boolean, default: false, required: false, i18n: duplicate}
+      - {label: Article, name: body, widget: markdown, i18n: true}
+
+  # ---------- Patient reviews ----------
+  - name: reviews
+    label: Patient reviews
+    files:
+      - name: reviews
+        label: Patient reviews
+        file: site/data/reviews.json
+        description: >
+          Reviews appear on the home page. Only publish real reviews, with the patient's written permission, and
+          never edit what a patient said. Until there is at least one, the home page shows a "Patient stories"
+          placeholder.
+        fields:
+          - label: Reviews
+            name: reviews
+            widget: list
+            required: false
+            summary: '{{fields.name}}: {{fields.quote_en}}'
+            fields:
+              - {label: 'Name as shown (for example "Maria, 52, Texas")', name: name, widget: string}
+              - {label: Treatment (English), name: treatment_en, widget: string, required: false}
+              - {label: Treatment (Spanish), name: treatment_es, widget: string, required: false}
+              - {label: Review (English), name: quote_en, widget: text}
+              - {label: Review (Spanish translation), name: quote_es, widget: text, required: false}
+              - {label: The patient gave written permission to publish this review, name: permission, widget: boolean, default: false}
+              - {label: Show on the website, name: show, widget: boolean, default: true}
+
+  # ---------- Treatments and prices ----------
+  - name: products
+    label: Treatments and prices
+    files:
+      - name: products
+        label: Treatments and prices
+        file: site/data/products.json
+        description: >
+          Every treatment card and treatment page comes from this list, and the "from" prices across the site
+          are worked out from it. The page address and the photo of an existing treatment are set by its short
+          name, so do not change that.
+        fields:
+          - label: Treatments
+            name: products
+            widget: list
+            summary: '{{fields.name}} ({{fields.en.price}})'
+            fields:
+              - {label: Short name for the page address (lowercase words with hyphens; do not change it later), name: slug, widget: string, pattern: ['^[a-z0-9]+(-[a-z0-9]+)*$', 'Lowercase letters, numbers and hyphens only']}
+              - {label: Treatment name, name: name, widget: string}
+              - label: Section
+                name: category
+                widget: select
+                options: [{label: "Men's health", value: mens}, {label: "Women's health", value: womens}, {label: Shared treatments, value: shared}]
+              - label: Program
+                name: program
+                widget: select
+                options:
+                  - {label: Erectile dysfunction, value: ed}
+                  - {label: Menopause, value: menopause}
+                  - {label: Medical weight loss, value: weight}
+                  - {label: GLP-1 microdosing, value: micro}
+                  - {label: Longevity, value: longevity}
+                  - {label: Peptide therapy, value: peptides}
+                  - {label: Hair loss, value: hair}
+              - {label: Billing period in weeks, name: weeks, widget: number, value_type: int, min: 1}
+              - {label: OpenLoop intake link (from OpenLoop), name: intake, widget: string}
+              - {label: 'Product photo (new treatments only; 4:5 portrait, about 1600 x 2000 pixels)', name: image, widget: image, required: false}
+              - label: English
+                name: en
+                widget: object
+                fields: &product_text
+                  - {label: Price (for example "$112"), name: price, widget: string}
+                  - {label: Price period (for example "per 4 weeks"), name: period, widget: string}
+                  - {label: Card line (one sentence), name: card, widget: string}
+                  - {label: Page description, name: page, widget: text}
+                  - {label: 'Tags (for example "Oral", "Take as needed")', name: chips, widget: list, field: {label: Tag, name: tag, widget: string}}
+                  - {label: What it is for, name: benefits, widget: list, field: {label: Point, name: point, widget: string}}
+                  - {label: Active ingredients, name: ingredients, widget: list, field: {label: Ingredient, name: ingredient, widget: string}}
+              - {label: Spanish, name: es, widget: object, fields: *product_text}
+
+  # ---------- Questions and answers ----------
+  - name: faq
+    label: FAQ
+    files:
+      - name: faq
+        label: Questions and answers
+        file: site/data/faq.json
+        description: The FAQ page (grouped by theme) and the short FAQ on each section page, in English and Spanish.
+        fields:
+          - label: English
+            name: en
+            widget: object
+            fields: &faq_lang
+              - label: FAQ page
+                name: page
+                widget: list
+                summary: '{{fields.theme}}'
+                fields:
+                  - {label: Theme, name: theme, widget: string}
+                  - &qa {label: Questions, name: items, widget: list, summary: '{{fields.q}}', fields: [{label: Question, name: q, widget: string}, {label: Answer, name: a, widget: text}]}
+              - label: Section pages
+                name: categories
+                widget: object
+                fields:
+                  - {label: "Men's health", name: mens, widget: object, fields: [{label: Heading, name: heading, widget: string}, *qa]}
+                  - {label: "Women's health", name: womens, widget: object, fields: [{label: Heading, name: heading, widget: string}, *qa]}
+                  - {label: Shared treatments, name: shared, widget: object, fields: [{label: Heading, name: heading, widget: string}, *qa]}
+          - {label: Spanish, name: es, widget: object, fields: *faq_lang}
+
+  # ---------- Contact details and wording ----------
+  - name: settings
+    label: Settings
+    files:
+      - name: settings
+        label: Contact details and privacy wording
+        file: site/data/settings.json
+        description: Leave a field empty to hide it on the website.
+        fields:
+          - {label: Phone number (shown in the footer and on the Contact page), name: phone, widget: string, required: false}
+          - {label: HIPAA tile heading (English), name: hipaa_title_en, widget: string, required: false}
+          - {label: HIPAA tile line (English), name: hipaa_line_en, widget: string, required: false}
+          - {label: HIPAA sentence opening "Your privacy" on the About page (English), name: hipaa_about_en, widget: text, required: false}
+          - {label: HIPAA tile heading (Spanish), name: hipaa_title_es, widget: string, required: false}
+          - {label: HIPAA tile line (Spanish), name: hipaa_line_es, widget: string, required: false}
+          - {label: HIPAA sentence opening "Su privacidad" on the About page (Spanish), name: hipaa_about_es, widget: text, required: false}
+          - {label: Form endpoint (where the callback and newsletter forms send; set up by your developer), name: form_endpoint, widget: string, required: false}

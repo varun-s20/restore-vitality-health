@@ -1,0 +1,317 @@
+{
+  "en": {
+    "page": [
+      {
+        "theme": "Getting started",
+        "items": [
+          {
+            "q": "Who is Restore Vitality Health for?",
+            "a": "Adults in midlife, men and women, who want prescription care for sexual health, menopause, weight or healthy aging, handled online. You must be at least 18 and live in the United States."
+          },
+          {
+            "q": "Where do you offer care?",
+            "a": "In all 50 states and Washington DC. Some medications are not available in every state, and the intake tells you if that affects you."
+          },
+          {
+            "q": "How do I start?",
+            "a": "Choose a program, or take the two-question quiz if you are not sure, then complete the online intake for the treatment you want."
+          },
+          {
+            "q": "Will I need a video visit?",
+            "a": "Not always. Depending on your needs, your provider may review your intake by message, or ask to speak by phone or video."
+          }
+        ]
+      },
+      {
+        "theme": "Prescriptions and safety",
+        "items": [
+          {
+            "q": "Who is my provider?",
+            "a": "A provider licensed in your state, who may be a physician, a nurse practitioner or a physician assistant, working with OpenLoop Healthcare Partners and its affiliated medical groups."
+          },
+          {
+            "q": "What are compounded medications?",
+            "a": "Medications prepared by a licensed pharmacy for an individual patient. They are not FDA-approved, and the FDA does not review them for safety, effectiveness or quality. Compounding pharmacies are licensed and must follow state and federal rules."
+          },
+          {
+            "q": "What if I am not a fit?",
+            "a": "Your provider may suggest a different option or a visit in person. If you are not a fit for medical reasons, you receive a full refund."
+          },
+          {
+            "q": "How will my medication arrive?",
+            "a": "A licensed partner pharmacy prepares it and ships it to you, with updates by text or email."
+          },
+          {
+            "q": "Are results guaranteed?",
+            "a": "No. Results vary from person to person, and no treatment can promise an outcome."
+          }
+        ]
+      },
+      {
+        "theme": "Billing",
+        "items": [
+          {
+            "q": "How much does it cost?",
+            "a": "From $96 every 4 weeks, depending on the treatment. Every price is on our Pricing page and shown again before you pay."
+          },
+          {
+            "q": "When am I charged?",
+            "a": "When you complete your intake, for your first billing period. After that your plan renews automatically until you cancel."
+          },
+          {
+            "q": "How do I cancel?",
+            "a": "Email support@rx.restorevitality.health or use your account, at least 72 hours before your next billing date. You keep your service until the end of the period you have paid for."
+          },
+          {
+            "q": "Can I get a refund?",
+            "a": "Yes, in full, if a provider finds you are not a fit for medical reasons, or if you cancel within 72 hours of signing up and have not received any services. Medications cannot be returned once ordered."
+          },
+          {
+            "q": "Do you take insurance?",
+            "a": "Our plans are paid privately, so insurance is not billed for them. Keep your existing coverage for everything else."
+          }
+        ]
+      },
+      {
+        "theme": "Privacy",
+        "items": [
+          {
+            "q": "Is my information private?",
+            "a": "[HIPAA wording: pending client]. Your intake information is shared with your provider and pharmacy so they can care for you, and we do not sell your personal information."
+          },
+          {
+            "q": "Does the quiz save my answers?",
+            "a": "No. The quiz only points you to a program. Nothing you choose is stored or sent."
+          },
+          {
+            "q": "How do I manage cookies?",
+            "a": "Use Cookie settings in the footer at any time. You can also opt out of non-essential data sharing on our Do Not Sell page."
+          }
+        ]
+      }
+    ],
+    "categories": {
+      "mens": {
+        "heading": "Men's health **questions**",
+        "items": [
+          {
+            "q": "What is the difference between a pill and a liposomal vial?",
+            "a": "Both are taken by mouth when you need them. A pill is a tablet. A liposomal vial is a liquid in which the actives are carried in a fine lipid layer. Your provider can help you choose."
+          },
+          {
+            "q": "Why do some treatments have more than one active?",
+            "a": "Each active works in its own way, and some formulas combine two, three or four of them. Your provider looks at your health history and other medications before recommending one."
+          },
+          {
+            "q": "Do I need a prescription?",
+            "a": "Yes. Every treatment here is a compounded prescription medication. A licensed provider reviews your intake and decides whether it is right for you."
+          },
+          {
+            "q": "What does it cost?",
+            "a": "From $96 to $119 every 4 weeks, depending on the treatment. You see the price before you start."
+          }
+        ]
+      },
+      "womens": {
+        "heading": "Women's health **questions**",
+        "items": [
+          {
+            "q": "How do I choose between cream, patch and tablet?",
+            "a": "They contain the same hormones in different forms. The cream is applied once a day, the patch is changed twice a week and the tablet is taken once a day. Your provider helps you decide."
+          },
+          {
+            "q": "Is there an option without hormones?",
+            "a": "Yes. Oral paroxetine (or desvenlafaxine) is a non-hormonal tablet taken once a day."
+          },
+          {
+            "q": "Why is it billed every 12 weeks?",
+            "a": "The menopause program is priced in 12-week periods, so you are billed and resupplied less often. The price is $237 for each period."
+          },
+          {
+            "q": "Do I need a prescription?",
+            "a": "Yes. A licensed provider reviews your intake and decides whether a treatment is right for you."
+          }
+        ]
+      },
+      "shared": {
+        "heading": "Shared treatment **questions**",
+        "items": [
+          {
+            "q": "What is the difference between the weight loss program and microdosing?",
+            "a": "Both use semaglutide or tirzepatide. Microdosing uses a lower dose for slower, gentler progress, and costs $179 every 4 weeks. The full program starts at $249."
+          },
+          {
+            "q": "Do I have to inject?",
+            "a": "Not always. Semaglutide comes as a daily tablet, and NAD+ comes as a nasal spray or a liposomal taken by mouth. Injections come with written and video instructions."
+          },
+          {
+            "q": "Can I combine treatments?",
+            "a": "Some patients add the B12 injection to a weight-management plan. Whether two treatments can be combined is your provider's decision."
+          },
+          {
+            "q": "Do I need a prescription?",
+            "a": "Yes. A licensed provider reviews your intake and decides whether a treatment is right for you."
+          }
+        ]
+      }
+    }
+  },
+  "es": {
+    "page": [
+      {
+        "theme": "Primeros pasos",
+        "items": [
+          {
+            "q": "¿Para quién es Restore Vitality Health?",
+            "a": "Para adultos en la mediana edad, hombres y mujeres, que quieren atención con receta para la salud sexual, la menopausia, el peso o un envejecimiento saludable, todo en línea. Debe tener al menos 18 años y vivir en Estados Unidos."
+          },
+          {
+            "q": "¿Dónde ofrecen atención?",
+            "a": "En los 50 estados y Washington DC. Algunos medicamentos no están disponibles en todos los estados, y el formulario le indica si eso le afecta."
+          },
+          {
+            "q": "¿Cómo empiezo?",
+            "a": "Elija un programa, o responda las dos preguntas del cuestionario si no está seguro, y luego complete el formulario en línea del tratamiento que desea."
+          },
+          {
+            "q": "¿Necesitaré una videollamada?",
+            "a": "No siempre. Según lo que necesite, su profesional puede revisar su formulario por mensaje, o pedirle hablar por teléfono o por video."
+          }
+        ]
+      },
+      {
+        "theme": "Recetas y seguridad",
+        "items": [
+          {
+            "q": "¿Quién es mi profesional?",
+            "a": "Un profesional con licencia en su estado, que puede ser un médico, un enfermero practicante o un asistente médico, y que trabaja con OpenLoop Healthcare Partners y sus grupos médicos afiliados."
+          },
+          {
+            "q": "¿Qué son los medicamentos compuestos?",
+            "a": "Medicamentos que una farmacia con licencia prepara para un paciente en particular. No están aprobados por la FDA, y la FDA no revisa su seguridad, eficacia ni calidad. Las farmacias de compuestos tienen licencia y deben cumplir normas estatales y federales."
+          },
+          {
+            "q": "¿Y si no soy candidato?",
+            "a": "Su profesional puede sugerirle otra opción o una visita en persona. Si no es candidato por razones médicas, recibe un reembolso total."
+          },
+          {
+            "q": "¿Cómo me llega el medicamento?",
+            "a": "Una farmacia asociada con licencia lo prepara y se lo envía, con avisos por mensaje de texto o correo electrónico."
+          },
+          {
+            "q": "¿Los resultados están garantizados?",
+            "a": "No. Los resultados varían según la persona, y ningún tratamiento puede prometer un resultado."
+          }
+        ]
+      },
+      {
+        "theme": "Pagos",
+        "items": [
+          {
+            "q": "¿Cuánto cuesta?",
+            "a": "Desde $96 cada 4 semanas, según el tratamiento. Todos los precios están en nuestra página de Precios y se muestran de nuevo antes de pagar."
+          },
+          {
+            "q": "¿Cuándo se me cobra?",
+            "a": "Al completar su formulario, por su primer periodo de cobro. Después, su plan se renueva automáticamente hasta que cancele."
+          },
+          {
+            "q": "¿Cómo cancelo?",
+            "a": "Escriba a support@rx.restorevitality.health o use su cuenta, al menos 72 horas antes de su próxima fecha de cobro. Conserva el servicio hasta el final del periodo que ya pagó."
+          },
+          {
+            "q": "¿Puedo recibir un reembolso?",
+            "a": "Sí, total, si un profesional determina que no es candidato por razones médicas, o si cancela dentro de las 72 horas siguientes a su inscripción sin haber recibido ningún servicio. Los medicamentos no se pueden devolver una vez pedidos."
+          },
+          {
+            "q": "¿Aceptan seguro médico?",
+            "a": "Nuestros planes se pagan de forma privada, así que no se facturan al seguro. Conserve su seguro actual para todo lo demás."
+          }
+        ]
+      },
+      {
+        "theme": "Privacidad",
+        "items": [
+          {
+            "q": "¿Mi información es privada?",
+            "a": "[HIPAA wording: pending client]. La información de su formulario se comparte con su profesional y su farmacia para que puedan atenderle, y no vendemos su información personal."
+          },
+          {
+            "q": "¿El cuestionario guarda mis respuestas?",
+            "a": "No. El cuestionario solo le indica un programa. Nada de lo que elija se guarda ni se envía."
+          },
+          {
+            "q": "¿Cómo administro las cookies?",
+            "a": "Use Configuración de cookies en el pie de página cuando quiera. También puede excluirse del intercambio de datos no esenciales en nuestra página No vender ni compartir."
+          }
+        ]
+      }
+    ],
+    "categories": {
+      "mens": {
+        "heading": "Preguntas sobre **salud masculina**",
+        "items": [
+          {
+            "q": "¿Qué diferencia hay entre una tableta y un vial liposomal?",
+            "a": "Ambos se toman por vía oral cuando los necesita. La tableta es una pastilla. El vial liposomal es un líquido en el que los activos van dentro de una fina capa de lípidos. Su profesional puede ayudarle a elegir."
+          },
+          {
+            "q": "¿Por qué algunos tratamientos tienen más de un activo?",
+            "a": "Cada activo actúa a su manera, y algunas fórmulas combinan dos, tres o cuatro. Su profesional revisa su historial de salud y sus otros medicamentos antes de recomendar uno."
+          },
+          {
+            "q": "¿Necesito receta?",
+            "a": "Sí. Todos estos tratamientos son medicamentos compuestos con receta. Un profesional con licencia revisa su formulario y decide si son adecuados para usted."
+          },
+          {
+            "q": "¿Cuánto cuesta?",
+            "a": "De $96 a $119 cada 4 semanas, según el tratamiento. Usted ve el precio antes de empezar."
+          }
+        ]
+      },
+      "womens": {
+        "heading": "Preguntas sobre **salud femenina**",
+        "items": [
+          {
+            "q": "¿Cómo elijo entre crema, parche y tableta?",
+            "a": "Contienen las mismas hormonas en distintas formas. La crema se aplica una vez al día, el parche se cambia dos veces por semana y la tableta se toma una vez al día. Su profesional le ayuda a decidir."
+          },
+          {
+            "q": "¿Hay una opción sin hormonas?",
+            "a": "Sí. La paroxetina oral (o desvenlafaxina) es una tableta no hormonal que se toma una vez al día."
+          },
+          {
+            "q": "¿Por qué se cobra cada 12 semanas?",
+            "a": "El programa de menopausia tiene precio por periodos de 12 semanas, así que se le cobra y se le resurte con menos frecuencia. Cuesta $237 por periodo."
+          },
+          {
+            "q": "¿Necesito receta?",
+            "a": "Sí. Un profesional con licencia revisa su formulario y decide si un tratamiento es adecuado para usted."
+          }
+        ]
+      },
+      "shared": {
+        "heading": "Preguntas sobre **estos tratamientos**",
+        "items": [
+          {
+            "q": "¿Qué diferencia hay entre el programa de pérdida de peso y la microdosis?",
+            "a": "Ambos usan semaglutida o tirzepatida. La microdosis usa una dosis más baja para un progreso más lento y suave, y cuesta $179 cada 4 semanas. El programa completo empieza en $249."
+          },
+          {
+            "q": "¿Tengo que inyectarme?",
+            "a": "No siempre. La semaglutida existe en tableta diaria, y el NAD+ en aerosol nasal o liposomal oral. Las inyecciones incluyen instrucciones escritas y en video."
+          },
+          {
+            "q": "¿Puedo combinar tratamientos?",
+            "a": "Algunos pacientes añaden la inyección de B12 a un plan de control de peso. Si se pueden combinar dos tratamientos lo decide su profesional."
+          },
+          {
+            "q": "¿Necesito receta?",
+            "a": "Sí. Un profesional con licencia revisa su formulario y decide si un tratamiento es adecuado para usted."
+          }
+        ]
+      }
+    }
+  }
+}
+

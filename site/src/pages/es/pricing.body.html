@@ -1,18 +1,18 @@
 <!-- meta
 title: Precios | Restore Vitality Health
-description: Todos los precios de Restore Vitality Health en un solo lugar, desde $96 cada 4 semanas. Un precio por periodo incluye la revisión, el medicamento si se receta y el apoyo.
+description: Todos los precios de Restore Vitality Health en un solo lugar, desde {{ P.all.min }} cada 4 semanas. Un precio por periodo incluye la revisión, el medicamento si se receta y el apoyo.
 -->
 {%- set T = {
   'title': '**Precios**',
   'line': 'Un precio por periodo de cobro, visible antes de empezar, en cada programa que ofrecemos.',
   'from': 'Desde',
   'cards': [
-    {'key': 'men', 'pill': 'Salud masculina', 'name': 'Salud **masculina**', 'blurb': 'Siete tratamientos para la disfunción eréctil, en tabletas o viales liposomales.', 'price': '$96', 'period': 'cada 4 semanas', 'cta': 'Ver tratamientos', 'href': 'mens-health.html',
-     'programs': ['Disfunción eréctil, de $96 a $119 cada 4 semanas']},
-    {'key': 'women', 'pill': 'Salud femenina', 'name': 'Salud **femenina**', 'blurb': 'Atención para la menopausia, con opciones hormonales y no hormonales.', 'price': '$237', 'period': 'cada 12 semanas', 'cta': 'Ver tratamientos', 'href': 'womens-health.html',
-     'programs': ['Terapia hormonal para la menopausia, $237 cada 12 semanas', 'Opción no hormonal, $237 cada 12 semanas']},
-    {'key': 'shared', 'pill': 'Para todos', 'name': '**Para todos**', 'blurb': 'Pérdida de peso, microdosis de GLP-1 y longevidad, para hombres y mujeres.', 'price': '$145', 'period': 'cada 4 semanas', 'cta': 'Ver tratamientos', 'href': 'shared-treatments.html',
-     'programs': ['Pérdida de peso médica, de $249 a $339 cada 4 semanas', 'Microdosis de GLP-1, $179 cada 4 semanas', 'Longevidad, de $145 a $229 cada 4 semanas']}],
+    {'key': 'men', 'pill': 'Salud masculina', 'name': 'Salud **masculina**', 'blurb': 'Siete tratamientos para la disfunción eréctil, en tabletas o viales liposomales.', 'price': P.ed.min, 'period': 'cada 4 semanas', 'cta': 'Ver tratamientos', 'href': 'mens-health.html',
+     'programs': ['Disfunción eréctil, de ' ~ P.ed.min ~ ' a ' ~ P.ed.max ~ ' cada 4 semanas']},
+    {'key': 'women', 'pill': 'Salud femenina', 'name': 'Salud **femenina**', 'blurb': 'Atención para la menopausia, con opciones hormonales y no hormonales.', 'price': P.menopause.min, 'period': 'cada 12 semanas', 'cta': 'Ver tratamientos', 'href': 'womens-health.html',
+     'programs': ['Terapia hormonal para la menopausia, ' ~ P.menopause.min ~ ' cada 12 semanas', 'Opción no hormonal, ' ~ P.menopause.min ~ ' cada 12 semanas']},
+    {'key': 'shared', 'pill': 'Para todos', 'name': '**Para todos**', 'blurb': 'Pérdida de peso, microdosis de GLP-1 y longevidad, para hombres y mujeres.', 'price': P.shared.min, 'period': 'cada 4 semanas', 'cta': 'Ver tratamientos', 'href': 'shared-treatments.html',
+     'programs': ['Pérdida de peso médica, de ' ~ P.weight.min ~ ' a ' ~ P.weight.max ~ ' cada 4 semanas', 'Microdosis de GLP-1, ' ~ P.micro.min ~ ' cada 4 semanas', 'Longevidad, de ' ~ P.longevity.min ~ ' a ' ~ P.longevity.max ~ ' cada 4 semanas']}],
   'includes': 'Todos los planes incluyen',
   'include_items': ['Revisión de un profesional con licencia en su estado', 'Su medicamento, si su profesional se lo receta', 'Apoyo en línea a través de Mi portal'],
   'covers_title': 'Qué incluye **su precio**',
@@ -28,11 +28,11 @@ description: Todos los precios de Restore Vitality Health en un solo lugar, desd
   'compare_title': 'Compare **los programas**',
   'cols': ['Programa', 'Grupo', 'Formas', 'Se cobra cada', 'Desde'],
   'rows': [
-    ['Disfunción eréctil', 'Salud masculina', 'Tableta, vial liposomal', '4 semanas', '$96', 'mens-health.html'],
-    ['Menopausia', 'Salud femenina', 'Crema, parche, tableta', '12 semanas', '$237', 'womens-health.html'],
-    ['Pérdida de peso médica', 'Para todos', 'Tableta, inyección semanal', '4 semanas', '$249', 'shared-treatments.html'],
-    ['Microdosis de GLP-1', 'Para todos', 'Inyección semanal', '4 semanas', '$179', 'shared-treatments.html'],
-    ['Longevidad', 'Para todos', 'Inyección, aerosol nasal, liposomal', '4 semanas', '$145', 'shared-treatments.html']],
+    ['Disfunción eréctil', 'Salud masculina', 'Tableta, vial liposomal', '4 semanas', P.ed.min, 'mens-health.html'],
+    ['Menopausia', 'Salud femenina', 'Crema, parche, tableta', '12 semanas', P.menopause.min, 'womens-health.html'],
+    ['Pérdida de peso médica', 'Para todos', 'Tableta, inyección semanal', '4 semanas', P.weight.min, 'shared-treatments.html'],
+    ['Microdosis de GLP-1', 'Para todos', 'Inyección semanal', '4 semanas', P.micro.min, 'shared-treatments.html'],
+    ['Longevidad', 'Para todos', 'Inyección, aerosol nasal, liposomal', '4 semanas', P.longevity.min, 'shared-treatments.html']],
   'see': 'Ver tratamientos',
   'caption': 'Programas de Restore Vitality Health comparados por grupo, formas, periodo de cobro y precio inicial',
   'faq': 'Preguntas sobre **pagos**'

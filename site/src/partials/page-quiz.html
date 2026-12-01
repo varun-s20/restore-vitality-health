@@ -1,14 +1,11 @@
-{#- Quiz page (spec 2b, site standard 10 Nov): one question per screen, records nothing. The page source sets T.
-    Critic fix pass (10 Nov): the utility banner holds the title and line; the start screen pairs a faceless photo
-    with the start pill and the three program rows. Question screens keep the question beside its answer rows.
-    The result names the program beside its people photo (4:5, faceless picks seen from behind; no face sits beside
-    an ED or menopause price). Without JS the quiz stays hidden and the three program pages are listed instead.
-    Hooks for global.js (data-quiz*, data-go) are unchanged. -#}
+{#- Quiz page: one question per screen, records nothing. The page source sets T. Question screens keep the
+    question beside its answer rows. The result names the program beside its people photo (4:5, faceless picks
+    seen from behind; no face sits beside an ED or menopause price). Without JS the quiz stays hidden and the
+    three program pages are listed instead. Hooks for global.js (data-quiz*, data-go) are unchanged. -#}
 {% from "partials/macros.html" import photo_cell with context %}
 {%- set RESULT_PHOTO = {'r-ed': 'quiz-mens', 'r-meno': 'quiz-womens', 'r-weight': 'quiz-shared', 'r-micro': 'quiz-shared', 'r-longevity': 'quiz-shared', 'r-unsure': 'quiz-unsure'} -%}
 <div class="t-quiz">
-{#- the utility banner (cream, no photo) holds the h1; it shows with the start screen only. Critic round 3: the line
-    moves down beside the photo, above Start, so the start column opens with words instead of empty space -#}
+{#- the utility banner (cream, no photo) holds the h1; it shows with the start screen only. -#}
 {{ banner(T.title, None, 'quiz', kind='text') }}
 <div class="o-quiz__progress" aria-hidden="true"><div class="o-quiz__bar" data-quiz-bar></div></div>
 <section class="o-quiz" aria-labelledby="page-title" data-header-theme="light">
@@ -24,7 +21,7 @@
     </div>
 
     <div class="o-quiz__app" data-quiz hidden>
-      <!-- intro: on plum-deep (so the cream banner never meets a cream band): the start pill, then the three programs as the quiz band's route rows, beside a faceless photo -->
+      {# intro: on plum-deep (so the cream banner never meets a cream band): the start pill, then the three programs as the quiz band's route rows, beside a faceless photo #}
       <div class="o-quiz__screen o-quiz__begin" data-quiz-screen="intro" data-progress="0">
         {{ photo_cell('quiz-start', 'm-photoCell o-quiz__beginPhoto', '(min-width: 1025px) 34vw, (min-width: 641px) 60vw, calc(100vw - 32px)') }}
         <div class="o-quiz__beginCopy">
@@ -72,7 +69,7 @@
           <p class="o-quiz__resultNote">{{ T.note }}</p>
           <div class="o-quiz__nav"><button class="a-textLink" type="button" data-quiz-back>{{ T.back }}</button></div>
         </div>
-        <div class="o-quiz__lead o-quiz__photo" aria-hidden="true">{{ photo(RESULT_PHOTO[r.id], '(min-width: 1025px) 34vw, (min-width: 641px) 60vw, 100vw', cls='o-quiz__img', alt='') }}</div>
+        <div class="o-quiz__lead o-quiz__photo" aria-hidden="true">{{ photo_html(RESULT_PHOTO[r.id], '(min-width: 1025px) 34vw, (min-width: 641px) 60vw, 100vw', cls='o-quiz__img', alt='') }}</div>
       </div>
       {%- endfor %}
     </div>

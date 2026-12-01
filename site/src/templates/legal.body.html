@@ -1,7 +1,7 @@
 {#- Legal page template: the client's text verbatim (assets/legal/existing-site-legal.md), one reading column.
     Spanish pages show the English text under a Spanish note, lang="en" on the text, until the client supplies
     Spanish legal text (copy-es.md, Legal pages).
-    Site standard (10 Nov): The Protocole's split. The title and a contents list on the gutter, the text on the 40%
+    Site standard: split. The title and a contents list on the gutter, the text on the 40%
     line at 68ch. build.py marks every short line without closing punctuation as a heading; the rules below only
     change how a line is shown, never its words: empty lines (zero-width joiners) are dropped, the first heading
     is hidden when it repeats the H1, "Last updated" lines read as a date line, bullet lines and the short
@@ -25,7 +25,6 @@
 {%- set PARA_START = ('Automated System', 'Des Moines', 'Support:', 'Contact Novo Nordisk', 'Contact FDA MedWatch', 'Other products for weight loss') -%}
 {%- set es = L == 'es' -%}
 
-{#- pass 1: one row per shown line, with its role -#}
 {%- set rows = [] -%}
 {%- for kind, raw in Lp.blocks -%}
   {%- set t = raw|replace('‍', '')|trim -%}
@@ -54,17 +53,13 @@
 </ol>
 {%- endmacro %}
 
-{#- critic fix pass (10 Nov): the utility banner (cream, no photo) carries the title and the first "Last updated"
-    line (in Spanish, the English-only note); the contents list follows as a
-    plum band under the banner (columns at 1025 and up, a fold on phones), and the text runs on the gutter at 68ch,
-    so the page reads as a document, not as the FAQ's split -#}
 {%- set metas = rows|selectattr('role', 'equalto', 'meta')|list -%}
 {%- set lead_meta = metas[0].t if metas and not es else '' -%}
 {%- set es_note = 'Este documento legal está disponible solo en inglés por ahora. Si tiene preguntas, escríbanos a support@rx.restorevitality.health.' -%}
 <div class="t-legal">
 {{ banner(Lp.h1, es_note if es else lead_meta, 'legal', kind='text', lang='en' if es else None) }}
 {%- if heads|length > 1 %}
-<!-- the contents list as the plum band under the cream banner (an index, as on How it works), so cream never meets cream -->
+{# the contents list as the plum band under the cream banner (an index, as on How it works), so cream never meets cream #}
 <nav class="o-band -plum o-legal__index" aria-label="{{ 'En esta página' if es else 'On this page' }}">
   <details class="o-legal__toc -phone">
     <summary class="o-legal__tocSummary t-label">{{ 'En esta página' if es else 'On this page' }}<span class="m-faqItem__icon" aria-hidden="true"></span></summary>
@@ -80,8 +75,7 @@
   <div class="o-legal__layout">
     <div class="o-legal__body">
       {%- if es %}
-      <!-- CLIENT COPY REQUIRED: Spanish legal text (the English-only note shows in the banner) -->
-      {%- endif %}
+            {%- endif %}
       <div class="m-legal"{% if es %} lang="en"{% endif %}>
         {%- for r in rows %}
         {%- set prev = loop.previtem.role if not loop.first else '' %}

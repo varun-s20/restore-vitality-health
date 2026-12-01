@@ -1,0 +1,114 @@
+<!-- meta
+title: Design system | Restore Vitality Health
+description: The Restore Vitality Health design system: colour, type scale, spacing, buttons, cards and form states.
+noindex: 1
+alt_page: index.html
+-->
+{#- Design system reference, for whoever works on the site next. Built from the live stylesheet (assets/global.css)
+    and the same macros as every page, so it always shows the current state. Hidden from search and the sitemap. -#}
+{%- set colours = [
+  ('plum', '#4A2E3D', 'Main dark ground; text on cream (10.50:1). Cream on it 10.50:1, gold 5.34:1.'),
+  ('plum-deep', '#2E1B26', 'Scrims and the footer legal tier. Cream on it 14.12:1.'),
+  ('cream', '#F5EFE6', 'Main light ground; text on dark grounds.'),
+  ('charcoal', '#3A3530', 'Body text on cream (10.61:1).'),
+  ('gold', '#D9A441', 'Accent: button fill on plum, focus ring, chips on dark. Never text on cream (1.97:1).'),
+  ('gold-ink', '#8A5F14', 'Gold for small text on cream only (4.93:1).'),
+  ('sage', '#6B8F71', 'Quiet tint for fills and large shapes only, never body text.'),
+  ('terracotta', '#C97B5C', 'Quiet tint for fills and large shapes only, never text.'),
+] -%}
+<div class="t-ds">
+
+{{ banner('Design **system**', 'Colour, type, spacing, buttons, cards and form states, as the website uses them. Everything on this page comes from assets/global.css.', 'ds', kind='text') }}
+
+<section class="o-band -light o-ds" aria-labelledby="ds-colour" data-header-theme="light">
+  <h2 class="t-h2" id="ds-colour">Colour</h2>
+  <p class="o-ds__lead t-lead">The client palette, used as tokens (--c-plum, --c-cream and so on). Contrast ratios are WCAG 2 figures for text.</p>
+  <ul class="o-ds__swatches">
+    {%- for name, hex, use in colours %}
+    <li class="o-ds__swatch"><span class="o-ds__chip -{{ name }}" aria-hidden="true"></span><span class="o-ds__name">--c-{{ name }} <code>{{ hex }}</code></span><span class="o-ds__use">{{ use }}</span></li>
+    {%- endfor %}
+  </ul>
+</section>
+
+<section class="o-band -tint o-ds" aria-labelledby="ds-type" data-header-theme="light">
+  <h2 class="t-h2" id="ds-type">Type</h2>
+  <p class="o-ds__lead t-lead">Display: Carbona (licence needed before launch), in capitals, light with <strong>bold</strong> words marked in the copy as **words**. Body: Albert Sans, 17 to 18px, line height 1.6 or more, for readers over 45.</p>
+  <dl class="o-ds__type">
+    <div><dt class="t-label">Heading 2 (.t-h2)</dt><dd class="t-h2">Restored for <strong>what's next</strong></dd></div>
+    <div><dt class="t-label">Heading 3 (.t-h3)</dt><dd class="t-h3">Clinical <strong>standards</strong></dd></div>
+    <div><dt class="t-label">Heading 4 (.t-h4)</dt><dd class="t-h4">What it <strong>is for</strong></dd></div>
+    <div><dt class="t-label">Card title (.t-card)</dt><dd class="t-card">Semaglutide injections</dd></div>
+    <div><dt class="t-label">Lead (.t-lead)</dt><dd class="t-lead">Prescription care for men and women in midlife, reviewed online by a licensed provider in your state.</dd></div>
+    <div><dt class="t-label">Body</dt><dd>Your provider decides, in their own professional judgment, whether a prescription is right for you, which treatment and at what dose.</dd></div>
+    <div><dt class="t-label">Label (.t-label)</dt><dd class="t-label">Live customer service</dd></div>
+  </dl>
+</section>
+
+<section class="o-band -light o-ds" aria-labelledby="ds-space" data-header-theme="light">
+  <h2 class="t-h2" id="ds-space">Spacing and layout</h2>
+  <dl class="o-ds__tokens">
+    <div><dt><code>--space-section</code></dt><dd>Band padding, top and bottom: 80 to 120px with the screen width.</dd></div>
+    <div><dt><code>--space-content</code></dt><dd>From a section's intro to its content: 40 to 60px.</dd></div>
+    <div><dt><code>--space-intro</code></dt><dd>From a heading to its paragraph: 24 to 40px.</dd></div>
+    <div><dt><code>--gutter</code></dt><dd>Page edge: 16px on phones, 24px on wide screens. Full-bleed bands, no boxed container.</dd></div>
+    <div><dt>Bands</dt><dd>Cream (.o-band.-light), tint (.-tint), plum (.-plum) and plum-deep (.-deep) alternate, never three dark bands in a row.</dd></div>
+    <div><dt>Breakpoints</dt><dd>Phones up to 640px, tablets 641 to 1024px, desktop from 1025px.</dd></div>
+  </dl>
+</section>
+
+<section class="o-band -plum o-ds" aria-labelledby="ds-buttons">
+  <h2 class="t-h2" id="ds-buttons">Buttons and links</h2>
+  <p class="o-ds__lead t-lead">Pills in sentence case with an arrow. Gold on dark grounds, plum on light grounds. Minimum tap target 48px.</p>
+  <div class="o-ds__row">
+    {{ button('Get started', '#ds-buttons') }}
+    {{ button('Find your program', '#ds-buttons', '-outline') }}
+    {{ text_link('Text link', '#ds-buttons') }}
+    <span class="a-chip">Chip on dark</span>
+  </div>
+</section>
+
+<section class="o-band -light o-ds" aria-labelledby="ds-buttons-light" data-header-theme="light">
+  <h2 class="sr-only" id="ds-buttons-light">Buttons on light grounds</h2>
+  <div class="o-ds__row">
+    {{ button('Request a callback', '#ds-buttons-light', '-plum') }}
+    {{ button('See every price', '#ds-buttons-light', '-outline -outlineDark') }}
+    {{ text_link('Read our privacy policy', '#ds-buttons-light') }}
+    <span class="a-chip -meta -onLight">Chip on light</span>
+  </div>
+</section>
+
+<section class="o-band -plum o-ds" aria-labelledby="ds-cards">
+  <h2 class="t-h2" id="ds-cards">Cards</h2>
+  <p class="o-ds__lead t-lead">Treatment cards: the product photo first, the name in capitals, chips, one line, the price on a shared baseline, then the two actions.</p>
+  <div class="o-cardGrid -pair">
+    {{ card(product('semaglutide-injections'), 'h3', '(min-width: 1025px) 30vw, (min-width: 641px) 46vw, calc(100vw - 32px)') }}
+    {{ card(product('estradiol-tablet'), 'h3', '(min-width: 1025px) 30vw, (min-width: 641px) 46vw, calc(100vw - 32px)') }}
+  </div>
+</section>
+
+<section class="o-band -light o-ds" aria-labelledby="ds-forms" data-header-theme="light">
+  <h2 class="t-h2" id="ds-forms">Form states</h2>
+  <p class="o-ds__lead t-lead">Labels above fields, errors in words under the field (never colour alone), and a status line that takes focus after sending.</p>
+  <div class="o-ds__forms">
+    <div class="m-field">
+      <label class="m-field__label" for="ds-default">Default</label>
+      <input class="m-field__input" id="ds-default" type="text" autocomplete="off">
+    </div>
+    <div class="m-field">
+      <label class="m-field__label" for="ds-filled">Filled</label>
+      <input class="m-field__input" id="ds-filled" type="text" value="Maria Lopez" autocomplete="off">
+    </div>
+    <div class="m-field">
+      <label class="m-field__label" for="ds-error">Error</label>
+      <input class="m-field__input" id="ds-error" type="email" value="maria@" aria-invalid="true" aria-describedby="ds-error-msg" autocomplete="off">
+      <p class="m-field__error" id="ds-error-msg">Please enter a valid email address.</p>
+    </div>
+    <div class="m-field">
+      <label class="m-field__label" for="ds-disabled">Disabled</label>
+      <input class="m-field__input" id="ds-disabled" type="text" value="Not editable" disabled>
+    </div>
+  </div>
+  <p class="o-ds__note">Focus: every control shows a 2px ring in the band's focus colour (plum on light grounds, gold on dark), on keyboard focus only.</p>
+</section>
+
+</div>

@@ -1,20 +1,44 @@
-{#- Resources index. Varun, 10 Nov: "the resources coming soon design also needs update not like this where it has a
-    whole big section of nothing. that can come once we have some resources." Until articles exist the page is one
-    composed screen: the cream text banner holds the title and the standfirst, and beside them (under them on phones)
-    a plum panel with the empty-state sentence and the sign-up it points to. Then the closing band and the footer, so
-    the page runs cream, then two dark bands (closing, footer), never three.
-    Later: when articles arrive, their index grid goes in a plum band between the banner and the closing band, in
-    place of the panel (the article page is src/templates/article.body.html, kept). The page source sets T. -#}
+{#- Resources index. Articles come from content/articles/<lang>/ (written in the content editor), newest first.
+    With no articles yet, the page is one composed screen: the cream text banner holds the title and the standfirst,
+    and beside it (under it on phones) a plum panel with the empty-state sentence and the newsletter sign-up.
+    With articles, the banner is followed by the article grid on plum and the sign-up on cream, then the closing
+    band. The page source sets T. -#}
+{%- set es = L == 'es' -%}
 <div class="t-resources">
 
-<!-- ===== Resources: banner with the coming-soon panel ===== -->
-<!-- CLIENT COPY REQUIRED: articles (none supplied yet) -->
+{%- if articles %}
+{{ banner(T.title, T.stand, 'resources', kind='text') }}
+
+<section class="o-band -plum o-articles" aria-labelledby="articles-title">
+  <h2 class="sr-only" id="articles-title">{{ 'Artículos' if es else 'Articles' }}</h2>
+  <ul class="o-articles__grid">
+    {%- for a in articles %}
+    <li class="m-articleCard">
+      <a class="m-articleCard__link" href="{{ a.slug }}.html">
+        {%- if a.image %}
+        <span class="m-articleCard__media"><img class="m-articleCard__img" src="{{ a.image }}" alt="{{ a.image_alt }}" width="1600" height="1000" loading="lazy" decoding="async"></span>
+        {%- endif %}
+        {%- if a.category %}<span class="a-chip -meta">{{ a.category }}</span>{% endif %}
+        <span class="m-articleCard__title t-card">{{ a.title }}</span>
+        <span class="m-articleCard__stand">{{ a.standfirst }}</span>
+        <span class="m-articleCard__meta">{{ a.date_text }} / {{ a.minutes }} {{ 'min de lectura' if es else 'min read' }}</span>
+      </a>
+    </li>
+    {%- endfor %}
+  </ul>
+</section>
+
+<section class="o-band -tint o-newsletter -light" aria-labelledby="newsletter-title" data-header-theme="light">
+  {{ newsletter('newsletter', light=True) }}
+</section>
+{%- else %}
 {% call banner(T.title, T.stand, 'resources', kind='text') %}
   <section class="o-resources__soon" aria-labelledby="resources-soon">
     <p class="o-resources__soonText" id="resources-soon">{{ T.empty }}</p>
     {{ newsletter('resources-newsletter', form_only=True) }}
   </section>
 {% endcall %}
+{%- endif %}
 
 {{ closing(photo='band-closing-utility') }}
 

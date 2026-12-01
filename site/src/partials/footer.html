@@ -1,19 +1,15 @@
-<!-- ===== Footer partial: footer, sticky CTA, cookie notice. Opens and closes its own elements. ===== -->
-<!-- Footer (clean-up, 10 Nov): rebuilt away from The Protocole's (text block left, columns right, brand image last).
-     Margaux: the lockup alone, small and first, centred, with clear air; caps-headed columns on one pitch; one gold
-     accent, used once (the email). Sollis: tones instead of lines, so the index sits on plum and the legal tier on
-     plum-deep, no hairlines inside. Neko: every part placed on one 12-column grid. Margaux again: one bottom row on a
-     single line. Content unchanged (design/homepage-cleanup.md, footer). -->
+{# ===== Footer partial: footer, sticky CTA, cookie notice. Opens and closes its own elements. ===== #}
+{# Footer: the brand lockup, then the contact details and link columns on one grid, then the legal tier. #}
 <footer class="o-footer" data-sticky-stop>
   <div class="o-footer__main">
-    <img class="o-footer__mark" src="{{ ROOT }}assets/images/brand/rvh-lockup-full-cream-480.webp" srcset="{{ ROOT }}assets/images/brand/rvh-lockup-full-cream-240.webp 240w, {{ ROOT }}assets/images/brand/rvh-lockup-full-cream-480.webp 480w" sizes="(min-width: 1441px) 14vw, (min-width: 1025px) 200px, 160px" width="{{ media['rvh-lockup-full-cream'][0][0] }}" height="{{ media['rvh-lockup-full-cream'][0][1] }}" alt="{{ S.lockup_alt }}" loading="lazy" decoding="async">
+    <img class="o-footer__mark" src="{{ ROOT }}assets/images/brand/rvh-lockup-full-cream-480.webp" srcset="{{ ROOT }}assets/images/brand/rvh-lockup-full-cream-240.webp 240w, {{ ROOT }}assets/images/brand/rvh-lockup-full-cream-480.webp 480w" sizes="(min-width: 1441px) 14vw, (min-width: 1025px) 200px, 160px" width="480" height="297" alt="{{ S.lockup_alt }}" loading="lazy" decoding="async">
     <div class="o-footer__grid">
       <div class="o-footer__contact">
         <a class="o-footer__email" href="mailto:{{ S.email }}">{{ S.email }}</a>
         <p class="o-footer__hours">{{ S.hours }}</p>
-        <!-- CLIENT COPY REQUIRED: phone number (kept visible as a placeholder for this round, Varun's note) -->
+        {%- if S.phone %}
         <p class="o-footer__phone">{{ S.phone }}</p>
-        <!-- CLIENT COPY REQUIRED: a "We reply within" line, once the client gives a support reply time -->
+        {%- endif %}
       </div>
       <nav class="o-footer__cols" aria-label="{{ S.footer_label }}">
         {%- for head, links in S.footer_cols %}
@@ -61,10 +57,10 @@
   <p class="m-cookie__text">{{ S.cookie_text }}</p>
   <div class="m-cookie__actions">
     <button class="a-button -plum" type="button" data-cookie-accept>{{ S.cookie_accept }}</button>
-    <!-- Settings goes to the client's opt-out page until a consent tool with its own preference panel is chosen -->
+    {# Settings goes to the client's opt-out page until a consent tool with its own preference panel is chosen #}
     <a class="a-button -outline -outlineDark" href="do-not-sell.html">{{ S.cookie_settings }}</a>
   </div>
 </div>
-<!-- ===== /Footer partial ===== -->
+{# ===== /Footer partial ===== #}
 </body>
 </html>
