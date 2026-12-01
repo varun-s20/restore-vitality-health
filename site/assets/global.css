@@ -1462,7 +1462,7 @@ button { font-variation-settings: "wght" var(--wght), "mono" 0, "slnt" 0; }
 :root { --hero-pin: .4; --hero-inset-x: 4rem; --hero-inset-y: 2.4rem; }
 .o-homeHero.-sky .o-homeHero__frame { background: #C9CED0; }
 .o-homeHero.-sky .o-homeHero__img { object-position: 50% 0%; }  /* the couple stays whole; any crop comes off the sand */
-.o-homeHero.-sky .o-homeHero__content { justify-content: flex-start; padding-top: calc(var(--header-h) + 6vh); }
+.o-homeHero.-sky .o-homeHero__content { justify-content: flex-start; padding-top: calc(var(--header-h) + 12vh); }
 .o-homeHero.-sky .o-homeHero__content::before { top: 0; bottom: auto; height: 70%;
   background: radial-gradient(50% 60% at 50% 40%, rgba(245, 239, 230, .62) 0%, rgba(245, 239, 230, .36) 58%, rgba(245, 239, 230, 0) 100%); }
 .o-homeHero.-sky .o-homeHero__cue { margin-top: auto; }
@@ -1484,7 +1484,7 @@ button { font-variation-settings: "wght" var(--wght), "mono" 0, "slnt" 0; }
 .o-newsletter__ground::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgba(46, 27, 38, .58), rgba(46, 27, 38, .72)); }
 .o-newsletter__ground::after { background: radial-gradient(60% 70% at 50% 45%, rgba(46, 27, 38, .74), rgba(46, 27, 38, .5)); }
 @media (max-width: 640px) {
-  .o-homeHero.-sky .o-homeHero__content { padding-top: calc(var(--header-h) + 1.6rem); }
+  .o-homeHero.-sky .o-homeHero__content { padding-top: calc(var(--header-h) + 1.6rem + 7vh); }
   .o-homeHero.-sky .o-homeHero__img { object-position: 50% 0%; }
   .o-homeHero.-sky .o-homeHero__actions { margin-top: 2.4rem; gap: 1.2rem; }
 }
@@ -2932,10 +2932,10 @@ body:has(.o-catCover) .o-header::before { opacity: 1; }
 .o-homeHero.-sky .o-homeHero__actions .a-chip.-fact { display: none; }
 @media (min-width: 1025px) {
   .o-homeHero.-sky .o-homeHero__title { font-size: min(11rem, 8.5cqi, 12.4vh); }
-  .o-homeHero.-sky .o-homeHero__content { padding-top: calc(var(--header-h) + 13.8vh); }
+  .o-homeHero.-sky .o-homeHero__content { padding-top: calc(var(--header-h) + 20vh); }
 }
 @media (min-width: 1025px) and (min-aspect-ratio: 151/100) {
-  .o-homeHero.-sky .o-homeHero__content { padding-top: 0; padding-bottom: calc(40vh + 2.52vw - 4.1rem); } /* the pill's foot sits 41px below the line of the heads at every wide size, as in the option B render */
+  .o-homeHero.-sky .o-homeHero__content { padding-top: 0; padding-bottom: calc(32vh + 2.52vw - 4.1rem); } /* copy anchored from the bottom, so it scales with the screen height */
 }
 
 /* ===== Design system reference page (design-system.html, not linked, not indexed) ===== */
