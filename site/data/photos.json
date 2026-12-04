@@ -1168,21 +1168,17 @@
    "files": [
     [
      640,
-     800
+     801
     ],
     [
-     960,
-     1201
-    ],
-    [
-     1228,
-     1536
+     921,
+     1152
     ]
    ],
    "focus": "50% 35%",
-   "alt_en": "A woman at her laptop at home, starting an online consultation",
-   "alt_es": "Una mujer frente a su portátil en casa, empezando una consulta en línea",
-   "src": "ref/rvh_image_library_new_website_photos_white_woman_home_office_laptop.png"
+   "alt_en": "A smiling man on a video consultation with his provider at home",
+   "alt_es": "Un hombre sonriente en una videoconsulta con su profesional desde casa",
+   "src": "ref/affiliate_image13.jpg"
   },
   "step-labs": {
    "files": [
@@ -1265,20 +1261,13 @@
     ],
     [
      960,
-     1200
-    ],
-    [
-     1280,
-     1600
-    ],
-    [
-     1600,
-     2001
+     1201
     ]
    ],
-   "focus": "50% 52%",
-   "alt_en": "Hands holding a phone, reading a message",
-   "alt_es": "Unas manos sosteniendo un teléfono, leyendo un mensaje"
+   "focus": "50% 38%",
+   "alt_en": "A smiling woman checking her account on a laptop at home",
+   "alt_es": "Una mujer sonriente revisando su cuenta en el portátil desde casa",
+   "src": "ref/affiliate_image30.png"
   }
  },
  "products": {
